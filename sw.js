@@ -1,5 +1,5 @@
 // Veyra PWA: arquivos de aplicativo, nunca dados financeiros.
-const CACHE = 'veyra-static-v26';
+const CACHE = 'veyra-static-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-180.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
