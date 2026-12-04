@@ -200,36 +200,8 @@ body{overflow-x:hidden}
 /* Veyra 2.5 – galeria de temas */
 .v25-theme-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 10px;flex-wrap:wrap}.v25-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:17px}.v25-theme-option{min-width:0;text-align:left;display:flex;flex-direction:column;gap:5px;background:var(--surface2);border:1px solid var(--stroke);border-radius:14px;padding:8px;color:var(--text)}.v25-theme-option.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.v25-theme-name{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:750;gap:3px}.v25-check{visibility:hidden;color:var(--accent);font-weight:900}.active .v25-check{visibility:visible}.v25-preview{display:flex;flex-direction:column;gap:5px;width:100%;height:78px;background:var(--pbg);border:1px solid var(--pline);padding:7px;border-radius:8px}.v25-preview-head{display:flex;justify-content:space-between}.v25-preview-head i{width:25%;height:4px;background:var(--paccent);border-radius:4px}.v25-preview-head i:last-child{width:8%}.v25-preview-card{display:flex;flex-direction:column;gap:4px;background:var(--pcard);border:1px solid var(--pline);padding:6px;border-radius:5px}.v25-preview-card i{width:32%;height:3px;background:var(--pline)}.v25-preview-card b{width:55%;height:6px;background:var(--paccent);border-radius:3px}.v25-preview-card em{height:3px;width:85%;background:var(--pline);border-radius:3px}.v25-preview-bottom{display:flex;gap:5px;flex:1}.v25-preview-bottom i{flex:1;border-radius:3px;background:var(--palt);border:1px solid var(--pline)}
 
-
-/* Veyra cleanup + relatórios simplificados */
-#v26ReportHistory{display:grid;gap:14px}
-.v26-period{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
-.v26-period .small{margin-top:4px}
-.v26-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.v26-metric{padding:14px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.v26-metric .label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px}
-.v26-metric strong{font-size:1.15rem}
-.v26-chart-wrap{display:grid;gap:10px}
-.v26-chart-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.v26-svg{width:100%;height:auto;display:block}
-.v26-bars{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(42px,1fr));gap:10px;align-items:end}
-.v26-bar-col{display:grid;gap:8px;justify-items:center}
-.v26-bar-pair{height:120px;display:flex;align-items:flex-end;gap:7px}
-.v26-bar{width:14px;border-radius:999px;background:rgba(255,255,255,.18)}
-.v26-bar.in{background:var(--accent)}
-.v26-bar.out{background:rgba(255,255,255,.34)}
-.v26-bar-col small{color:var(--muted)}
-.v26-month-list{display:grid;gap:10px}
-.v26-month-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(72px,.8fr));gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
-.v26-month-row:first-child{border-top:none;padding-top:0}
-.v26-month-row .muted{display:block;margin-top:2px}
-.v26-empty{padding:24px 0;text-align:center;color:var(--muted)}
-@media (max-width:720px){
-  .v26-metrics{grid-template-columns:1fr}
-  .v26-month-row{grid-template-columns:1fr;gap:6px}
-  .v26-month-values{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-}
-
+/* Veyra: ajustes de visualização sem remover dados salvos */
+.veyra-removed{display:none!important}.veyra-boxes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:12px 0 20px}.veyra-boxes-grid>.card{margin:0;min-width:0}.veyra-report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 0}.veyra-report-kpis>div{min-width:0;background:var(--surface2);padding:12px;border-radius:12px}.veyra-report-kpis small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.veyra-report-kpis strong{font-size:clamp(12px,2.5vw,17px);overflow-wrap:anywhere}.veyra-trend svg{width:100%;height:145px;display:block;margin-top:16px}.veyra-chart-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:12px}.veyra-bars{display:flex;align-items:end;gap:8px;overflow-x:auto;padding:20px 0 12px;min-height:165px}.veyra-pair{flex:1;min-width:34px;max-width:85px;text-align:center}.veyra-columns{height:115px;display:flex;align-items:end;justify-content:center;gap:4px;border-bottom:1px solid var(--stroke)}.veyra-columns span{display:block;width:34%;border-radius:5px 5px 0 0;min-height:3px}.veyra-pair small{display:block;margin-top:8px;font-size:10px;color:var(--muted);white-space:nowrap}.veyra-report-details{margin-top:12px}.veyra-report-details summary{cursor:pointer;font-weight:650}.screen#insights>.card{max-width:100%}#v11Toast{font-size:14px!important;font-weight:650!important;text-align:center;border:1px solid var(--accent);width:min(92vw,460px)!important;z-index:9999!important}@media(max-width:540px){.veyra-report-kpis{gap:6px}.veyra-report-kpis>div{padding:10px 7px}.veyra-boxes-grid{grid-template-columns:1fr}.veyra-bars{gap:5px}.veyra-pair{min-width:39px}.veyra-trend svg{height:120px}}
 </style>
 </head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -268,7 +240,7 @@ body{overflow-x:hidden}
 <div id="v5HomeSummaryWrap"><div class="section-head v24-summary-title"><h2>Resumo deste mês</h2><button class="link-button" onclick="goto('transactions')">Ver extrato <svg class="icon sm"><use href="#i-chevron"></use></svg></button></div>
 <div class="card soft"><div class="report-mini"><div><span class="small muted">Entradas</span><span class="editor-value-wrap"><strong class="accent" id="homeIncome">R$ 0,00</strong><button aria-label="Editar Entradas do mês" class="editor-pencil" onclick="editFigure('income','current')" title="Alterar Entradas do mês" type="button"><svg class="icon"><use href="#i-edit"></use></svg></button></span></div><div><span class="small muted">Saídas</span><span class="editor-value-wrap"><strong id="homeExpense">R$ 0,00</strong><button aria-label="Editar Saídas do mês" class="editor-pencil" onclick="editFigure('expense','current')" title="Alterar Saídas do mês" type="button"><svg class="icon"><use href="#i-edit"></use></svg></button></span></div></div><div class="progress"><span id="homeProgress" style="width:0"></span></div><p class="micro" id="homeMonthHint">Registre seus movimentos para acompanhar o mês.</p></div>
 </div><div id="v5HomeBillsWrap"><div class="section-head"><h2>Próximos pagamentos</h2><button class="link-button" onclick="goto('debts')">Ver contas</button></div><div class="card soft"><div class="list" id="upcomingBills"></div></div>
-</div><div id="v5HomeForecastWrap"><div class="section-head"><h2>Seu mês à frente</h2><button class="link-button" onclick="goto('insights')">Ver relatórios <svg class="icon sm"><use href="#i-chevron"></use></svg></button></div>
+</div><div id="v5HomeForecastWrap"><div class="section-head"><h2>Seu mês à frente</h2><button class="link-button" onclick="goto('insights')">Ver gráficos e calendário <svg class="icon sm"><use href="#i-chevron"></use></svg></button></div>
 <div class="card soft"><div class="flex"><div><div class="small muted">Saldo previsto após contas cadastradas</div><strong class="money-large" id="homeForecast">R$ 0,00</strong></div><span class="tag">Estimativa</span></div><p class="micro" id="forecastCaption" style="margin-top:10px"></p></div>
 </div><div id="homeAlerts"></div><div class="v7-home-alerts hidden"><span id="v5AlertPreview"></span></div>
 <div id="v5HomeActivityWrap"><div class="section-head"><h2>Últimas movimentações</h2><button class="link-button" onclick="goto('transactions')">Ver todas <svg class="icon sm"><use href="#i-chevron"></use></svg></button></div>
@@ -297,22 +269,31 @@ body{overflow-x:hidden}
 <div class="section-head"><h2>Caixinha principal</h2></div>
 <p class="small muted" style="margin-bottom:16px">Separe seu dinheiro para imprevistos, acompanhe sua meta e retire quando precisar.</p>
 <div class="card"><div class="flex"><div><span class="small muted" style="display:block;margin-bottom:6px">Saldo guardado</span><span class="editor-value-wrap"><div class="money-large" id="reserveBalance">R$ 0,00</div><button aria-label="Editar Caixinha" class="editor-pencil" onclick="editFigure('reserve','selected')" title="Alterar Caixinha" type="button"><svg class="icon"><use href="#i-edit"></use></svg></button></span></div><div class="stat-icon"><svg class="icon lg"><use href="#i-target"></use></svg></div></div><div class="flex" style="margin-top:14px"><span class="small muted" id="reserveTargetText">Meta ainda não definida</span><strong class="small" id="reservePercent">0%</strong></div><div class="progress"><span id="reserveBar"></span></div><div class="actions-row"><button class="btn" onclick="openTxn('transfer','reserve','deposit')">Guardar</button><button class="btn secondary" onclick="openTxn('transfer','reserve','withdraw')">Retirar</button></div><button class="link-button" onclick="editTarget('reserve')">Definir meta da Caixinha <svg class="icon sm"><use href="#i-chevron"></use></svg></button></div>
-<details class="card soft" style="margin-top:12px"><summary>Histórico das Caixinhas</summary><div class="list" id="v22BoxHistory"></div></details>
-<div class="section-head"><h2>Minhas outras Caixinhas</h2><button class="btn sm" onclick="openBoxForm()">＋ Criar</button></div><div id="boxesList"></div>
+<div class="section-head veyra-removed"><h2>Distribuir dinheiro</h2></div>
+<button class="btn secondary full v10-transfer-launch veyra-removed" onclick="v10OpenBoxTransfer()">↔ Transferir entre Caixinhas</button><div id="v9BoxTransferHistory" class="v10-transfer-history veyra-removed"></div><details class="card soft" style="margin-top:12px"><summary>Histórico das Caixinhas</summary><div class="list" id="v22BoxHistory"></div></details>
+<div class="section-head"><h2>Minhas outras Caixinhas</h2><button class="btn sm" onclick="openBoxForm()">＋ Criar</button></div><div id="boxesList" class="veyra-boxes-grid" aria-live="polite"></div>
 
 
 
+<div class="section-head veyra-removed" id="caixinhaObjetivos"><h2>Objetivos e lista de desejos</h2></div>
+<div class="card veyra-removed"><div class="flex"><div><span class="small muted" style="display:block;margin-bottom:6px">Dinheiro para objetivos</span><span class="editor-value-wrap"><div class="money-large" id="goalBalance">R$ 0,00</div><button aria-label="Editar Outros objetivos" class="editor-pencil" onclick="editFigure('goal','selected')" title="Alterar Outros objetivos" type="button"><svg class="icon"><use href="#i-edit"></use></svg></button></span></div><div class="stat-icon"><svg class="icon lg"><use href="#i-spark"></use></svg></div></div><p class="small">Valor reservado para outros objetivos pessoais.</p><div class="actions-row"><button class="btn" onclick="openTxn('transfer','goal','deposit')">Guardar</button><button class="btn secondary" onclick="openTxn('transfer','goal','withdraw')">Retirar</button></div></div>
+<div class="section-head veyra-removed"><h2>Lista de desejos</h2><button class="link-button" onclick="openWish()">Adicionar <svg class="icon sm"><use href="#i-plus"></use></svg></button></div><div class="card soft veyra-removed"><div class="small muted" style="margin-bottom:10px">Planeje compras antes de decidir.</div><div class="list" id="wishList"></div></div>
 
 </section>
 
 <section class="screen" id="insights">
+<div class="section-head"><h2>Histórico e gráficos</h2><span class="micro muted">Dados reais do seu extrato</span></div>
+<div class="card veyra-report-head"><div class="small muted">Período analisado</div><strong id="veyraPeriodLabel">Nenhuma movimentação</strong><div id="veyraReportTotals" class="veyra-report-kpis"></div></div>
+<div class="card"><div class="flex"><h3>Evolução do saldo registrado</h3><span class="tag">Linha do tempo</span></div><div id="veyraBalanceGraph" class="veyra-trend"></div></div>
+<div class="card"><h3>Entradas × gastos</h3><div id="veyraIncomeExpenseGraph"></div></div>
+
 <div class="section-head"><h2>Resumo anual</h2></div><div class="card soft"><div class="flex"><button class="btn sm secondary" onclick="v9YearShift(-1)">‹</button><strong id="v9YearLabel"></strong><button class="btn sm secondary" onclick="v9YearShift(1)">›</button></div><div id="v9Annual"></div></div>
 <div class="section-head"><h2>Diário financeiro</h2><button class="btn sm" onclick="v9JournalForm()">＋ Anotação</button></div><div class="card soft"><p class="v9-note">Registre observações e ideias financeiras. Anotações não alteram o saldo.</p><div id="v9JournalList"></div></div>
 
 <div class="section-head"><h2>Relatórios</h2></div><div class="card soft"><div class="flex"><div><h3>Fechamento do mês</h3><p class="small">Revisão sem alterar registros.</p></div><button class="btn sm" onclick="v8MonthlyClose()">Conferir mês</button></div><div id="v8ClosingPreview" class="v8-hint"></div></div>
 <div class="card soft"><div class="flex"><button class="btn sm secondary" onclick="shiftInsights(-1)">‹</button><strong id="insightsMonth"></strong><button class="btn sm secondary" onclick="shiftInsights(1)">›</button></div><div class="divider"></div><h3>Gastos por categoria</h3><div id="spendingChart"></div><p class="micro" id="chartLegend"></p></div>
 <div class="card soft"><h3>Entradas e gastos dos últimos 6 meses</h3><div id="sixMonthChart"></div></div>
-<div class="card soft"><h3>Calendário financeiro</h3><div id="financeCalendar"></div><p class="micro">Contas previstas, dívidas e lançamentos já registrados. Toque em um dia para ver detalhes.</p><div id="calendarDetails"></div></div>
+<div class="card soft veyra-removed"><h3>Calendário financeiro</h3><div id="financeCalendar"></div><p class="micro">Contas previstas, dívidas e lançamentos já registrados. Toque em um dia para ver detalhes.</p><div id="calendarDetails"></div></div>
 <div class="card soft"><h3>Previsão financeira</h3><p>Calcule um cenário com entradas mensais esperadas, contas fixas e compromissos registrados.</p><div class="form-row"><label class="field-label" for="forecastIncome">Total mensal de renda esperado (opcional)</label><input class="field" id="forecastIncome" inputmode="decimal" placeholder="0,00"/></div><button class="btn full secondary" onclick="setForecastIncome()">Salvar previsão mensal</button><div id="forecastDetails" style="margin-top:14px"></div></div>
 <div class="card soft"><h3>Limite de gastos e avisos</h3><div class="form-row"><label class="field-label" for="spendingCap">Limite mensal de gastos</label><input class="field" id="spendingCap" inputmode="decimal" placeholder="0,00"/></div><button class="btn full secondary" onclick="saveSpendingCap()">Salvar limite</button><div id="budgetStatus" style="margin-top:12px"></div></div>
 <h3 class="organize-heading">Saúde financeira</h3><div class="card soft"><div id="v5Health"></div></div></section>
@@ -667,7 +648,7 @@ function submitTxn(){if(!currentForm||currentForm.form!=='txn')return;const {kin
  if(kind==='income')next={id:old?.id||uid('inc'),date,value,type:$('txnDesc').value,kind:old?.kind||'income'};
  else if(kind==='expense')next={id:old?.id||uid('exp'),date,value,name:$('txnDesc').value.trim()||'Gasto',category:$('txnCategory').value,...(old?.debtId?{debtId:old.debtId}:{})};
  else {const target=old?.target||$('txnTarget')?.value||currentForm.target||'reserve',direction=old?.kind||$('txnDirection')?.value||currentForm.direction||'deposit';next={id:old?.id||uid('mov'),date,value,kind:direction,target,title:(direction==='deposit'?'Depósito em ':'Retirada de ')+(target==='goal'?'objetivos':String(target).startsWith('box:')?(data.boxes.find(b=>'box:'+b.id===target)?.name||'Caixinha'):'Caixinha')}}
- if(persistTransaction(kind,next,old)){closeModal();toast(edit?'Registro corrigido.':'Movimentação registrada com sucesso.')} }
+ if(persistTransaction(kind,next,old)){closeModal();toast(edit?'Registro atualizado com sucesso!':kind==='transfer'?(next.kind==='withdraw'?'Retirada registrada com sucesso!':'Dinheiro guardado com sucesso!'):kind==='income'?'Entrada registrada com sucesso!':'Gasto registrado com sucesso!')} }
 function editTransaction(kind,id){if(!historyUnlocked){goto('settings');toast('Digite confirmar em Ajustes antes de editar.');return}const e=lookupTx(kind,id);if(!e)return;openTxn(kind,e.target||'reserve',e.kind||'deposit',id)}
 function deleteTransaction(kind,id){if(!historyUnlocked){goto('settings');toast('O histórico precisa estar liberado em Ajustes.');return}const old=lookupTx(kind,id);if(!old)return;if(!confirm('Cancelar esta movimentação de '+money(old.value)+'? O saldo será recalculado automaticamente.'))return;if(persistTransaction(kind,null,old))toast('Registro cancelado e valores ajustados.')}
 
@@ -960,7 +941,7 @@ function renderBoxes(){const el=$('boxesList');if(!el)return;
 
 
 function openBoxForm(id){const b=data.boxes.find(x=>x.id===id);currentForm={form:'box',id:id||null};modal(b?'Editar Caixinha':'Nova Caixinha','Cada Caixinha tem seu próprio saldo e meta.',`<div class="form-row"><label class="field-label">Nome</label><input id="boxName" class="field" maxlength="45" value="${escapeHtml(b?.name||'')}" placeholder="Ex.: Viagem"></div><div class="form-row"><label class="field-label">Meta (opcional)</label><input id="boxTarget" class="field" inputmode="decimal" value="${escapeHtml(b?.target?String(b.target).replace('.',','):'')}" placeholder="0,00"></div><div class="form-row"><label class="field-label">Quanto pretende guardar por mês? (opcional)</label><input class="field" id="v10BoxMonthly" inputmode="decimal" placeholder="0,00" value="${b?.v10Monthly?escapeHtml(String(b.v10Monthly).replace('.',',')):''}"></div><div class="actions-row"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveBox()">Salvar</button>${b?'<button class="btn danger" onclick="deleteBox()">Excluir</button>':''}</div>`)}
-function saveBox(){const name=$('boxName').value.trim(),raw=$('boxTarget').value.trim(),target=raw?parseMoney(raw):0;if(!name||!Number.isFinite(target)||target<0)return toast('Preencha o nome e uma meta válida.');const b=data.boxes.find(x=>x.id===currentForm?.id);const monthlyRaw=$('v10BoxMonthly')?.value||'';const monthly=monthlyRaw.trim()?parseMoney(monthlyRaw):0;if(!Number.isFinite(monthly)||monthly<0)return toast('Informe uma contribuição mensal válida.');if(b){b.name=name;b.target=target;b.v10Monthly=monthly}else data.boxes.push({id:uid('box'),name,target,balance:0,v10Monthly:monthly});saved();closeModal();toast('Caixinha salva.')}
+function saveBox(){const name=$('boxName').value.trim(),raw=$('boxTarget').value.trim(),target=raw?parseMoney(raw):0;if(!name||!Number.isFinite(target)||target<0)return toast('Preencha o nome e uma meta válida.');const b=data.boxes.find(x=>x.id===currentForm?.id);const monthlyRaw=$('v10BoxMonthly')?.value||'';const monthly=monthlyRaw.trim()?parseMoney(monthlyRaw):0;if(!Number.isFinite(monthly)||monthly<0)return toast('Informe uma contribuição mensal válida.');if(b){b.name=name;b.target=target;b.v10Monthly=monthly}else data.boxes.push({id:uid('box'),name,target,balance:0,v10Monthly:monthly});saved();closeModal();renderBoxes();toast(b?'Caixinha atualizada com sucesso!':'Caixinha criada com sucesso!')}
 function deleteBox(){const b=data.boxes.find(x=>x.id===currentForm?.id);if(!b)return;if(cents(b.balance)!==0)return toast('Retire o saldo desta Caixinha antes de excluí-la.');if(data.movements.some(t=>t.target==='box:'+b.id))return toast('Esta Caixinha tem transferências no histórico. Para preservar o extrato, mantenha-a cadastrada.');if(!confirm('Excluir esta Caixinha?'))return;data.boxes=data.boxes.filter(x=>x.id!==b.id);saved();closeModal()}
 function renderFixedBills(){
  const el=$('fixedBillList');if(!el)return;const k=localDay().slice(0,7);
@@ -1231,9 +1212,16 @@ function v9ApplyAllocation(){const o=v9AllocationOffer;if(!o)return;const r=cent
  data.cash=amount(cents(data.cash)-r-g);v9AllocationOffer=null;closeModal();saved();toast('Valores separados com confirmação.');
 }
 function v9YearShift(n){v9Year=Math.min(2100,Math.max(2000,v9Year+n));v9RenderYear()}
-function v9RenderYear(){const root=$('v9Annual');if(!root)return;put('v9YearLabel',String(v9Year));let income=0,expense=0;const series=[];
- for(let i=1;i<=12;i++){const key=v9Year+'-'+String(i).padStart(2,'0'),inc=amount(data.incomes.filter(x=>monthKey(x.date)===key).reduce((a,x)=>a+cents(x.value),0)),exp=amount(data.expenses.filter(x=>monthKey(x.date)===key).reduce((a,x)=>a+cents(x.value),0));income+=cents(inc);expense+=cents(exp);series.push({month:new Date(v9Year,i-1,1).toLocaleDateString('pt-BR',{month:'short'}),inc,exp})}
- root.innerHTML=`<div class="v9-grid" style="margin-top:12px"><div class="v9-kpi"><span class="micro muted">Recebido no ano</span><strong>${secret(amount(income))}</strong></div><div class="v9-kpi"><span class="micro muted">Gasto no ano</span><strong>${secret(amount(expense))}</strong></div></div><p class="small" style="margin:14px 0">Resultado: <strong>${secret(amount(income-expense))}</strong></p><div>${series.map(x=>`<div class="v9-line"><span>${escapeHtml(x.month)}</span><span class="small">+${secret(x.inc)} / −${secret(x.exp)}</span></div>`).join('')}</div><p class="v9-note">Transferências internas e movimentações de Caixinhas não são despesas.</p>`;
+function v9RenderYear(){const root=$('v9Annual');if(!root)return;put('v9YearLabel',String(v9Year));
+ const first=veyraFirstRecordedDay(),today=localDay(),start=first&&first.slice(0,4)===String(v9Year)?first:String(v9Year)+'-01-01';
+ const rows=[];for(let m=1;m<=12;m++){
+  const key=v9Year+'-'+String(m).padStart(2,'0');if(!first||key<first.slice(0,7)||key>today.slice(0,7))continue;
+  const inc=data.incomes.filter(x=>monthKey(x.date)===key&&x.date>=start&&x.date<=today).reduce((a,x)=>a+cents(x.value),0),exp=data.expenses.filter(x=>monthKey(x.date)===key&&x.date>=start&&x.date<=today).reduce((a,x)=>a+cents(x.value),0);
+  if(inc||exp)rows.push({label:new Date(v9Year,m-1,1).toLocaleDateString('pt-BR',{month:'short'}),inc,exp});
+ }
+ if(!rows.length){root.innerHTML='<div class="empty">Sem entradas ou gastos registrados neste ano.</div>';return}
+ const inc=rows.reduce((a,x)=>a+x.inc,0),exp=rows.reduce((a,x)=>a+x.exp,0),peak=Math.max(1,...rows.flatMap(x=>[x.inc,x.exp]));
+ root.innerHTML=`<p class="micro muted" style="margin:12px 0">Desde ${sortDate(start)} · somente meses com registros</p><div class="veyra-report-kpis"><div><small>Entradas</small><strong>${secret(amount(inc))}</strong></div><div><small>Gastos</small><strong>${secret(amount(exp))}</strong></div><div><small>Resultado</small><strong>${secret(amount(inc-exp))}</strong></div></div>${privacy?'<p class="micro muted">Gráfico oculto no modo privacidade.</p>':`<div class="veyra-bars">${rows.map(x=>`<div class="veyra-pair"><div class="veyra-columns"><span style="height:${Math.max(3,x.inc/peak*100)}%;background:var(--accent)"></span><span style="height:${Math.max(3,x.exp/peak*100)}%;background:var(--muted)"></span></div><small>${x.label}</small></div>`).join('')}</div><p class="micro muted">Verde: entradas · Cinza: gastos</p>`}`;
 }
 function v9CalendarShift(n){v9CalendarOffset=Math.max(-48,Math.min(48,v9CalendarOffset+n));v9RenderCalendar()}
 function v9RenderCalendar(){const root=$('v9IncomeCalendar');if(!root)return;const ref=new Date();ref.setDate(1);ref.setMonth(ref.getMonth()+v9CalendarOffset);const y=ref.getFullYear(),m=ref.getMonth(),key=y+'-'+String(m+1).padStart(2,'0'),days=new Date(y,m+1,0).getDate();put('v9CalendarTitle',ref.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}));
@@ -1305,14 +1293,14 @@ function v11RenderReview(){const r=v11Review();$('v11Review').innerHTML=`<div cl
 function v11SaveReview(){const r=v11Review();if(!data.v11Reviews.some(x=>x.start===r.start)){data.v11Reviews.push({start:r.start,date:localDay()});saved()}toast('Revisão registrada. Nenhum saldo foi alterado.')}
 function v11Achievements(){const list=[...v5Badges().map((b,i)=>({id:'old'+i,name:b.name,done:b.done,desc:b.desc})),{id:'agenda',name:'Primeiro compromisso',done:data.v11Events.some(e=>e.done),desc:'Conclua um compromisso'},{id:'review',name:'Semana revisada',done:data.v11Reviews.length>0,desc:'Faça uma revisão semanal'},{id:'stages',name:'Um passo a mais',done:Object.values(data.v11GoalExtras).some(x=>x.steps?.some(s=>s.done)),desc:'Conclua uma etapa de um objetivo'}];list.forEach(b=>{if(b.done&&!data.v11Medals[b.id])data.v11Medals[b.id]=localDay()});const count=list.filter(b=>data.v11Medals[b.id]).length,pts=count*50,level=1+Math.floor(pts/100);$('v11Achievements').innerHTML=`<div class="card v11-hero"><span class="overline">EVOLUÇÃO PESSOAL</span><div class="flex"><div><strong class="money-large">Nível ${level}</strong><p class="small muted">${pts} pontos · ${count}/${list.length} conquistas</p></div><div class="v11-level">${level}</div></div><div class="progress"><span style="width:${pts%100}%"></span></div><p class="micro muted">Pontos simbólicos, sem valor financeiro. Não há perda por inatividade.</p></div>${list.map(b=>`<div class="card v11-line"><div class="entry-icon">${elIcon(data.v11Medals[b.id]?'spark':'target')}</div><div class="v11-grow"><strong>${escapeHtml(b.name)}</strong><small>${escapeHtml(b.desc)}</small></div><span class="tag ${data.v11Medals[b.id]?'done':''}">${data.v11Medals[b.id]?'Conquistada':'Pendente'}</span></div>`).join('')}`}
 function v11Integrated(){const now=new Date(),k=v5Month(),r=v11Review(),t=v11Totals(k+'-01',localDay(new Date(now.getFullYear(),now.getMonth()+1,0))),events=v11AgendaItems(now.getFullYear(),now.getMonth());$('v11Integrated').innerHTML=`<div class="v11-line"><span class="v11-grow">Resultado registrado no mês</span><strong>${secret(amount(cents(t.inc)-cents(t.out)))}</strong></div><div class="v11-line"><span class="v11-grow">Compromissos concluídos</span><strong>${events.filter(e=>e.paid).length}/${events.length}</strong></div><div class="v11-line"><span class="v11-grow">Caixinhas e reservas</span><strong>${secret(Number(data.reserve)+Number(data.goal)+boxesTotal())}</strong></div><div class="v11-line"><span class="v11-grow">Revisões semanais</span><strong>${data.v11Reviews.length}</strong></div>`}
-function v11Tabs(target,groups){const root=$(target);if(!root)return;const bar=document.createElement('div');bar.className='v11-tabs';for(const [name,ids] of groups){const b=document.createElement('button');b.textContent=name;b.type='button';b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));for(const [n,keys] of groups)for(const key of keys)$(key)?.classList.toggle('v11-tab-hidden',n!==name)};bar.append(b)}root.prepend(bar);bar.firstChild.click()}
-function v11Setup(){v11Ready();const menu=$('sideMenu');const settings=menu.querySelector('[data-side="settings"]');for(const [id,name,icon] of [['agenda11','Agenda','calendar']]){const b=document.createElement('button');b.className='side-item';b.dataset.side=id;b.innerHTML=elIcon(icon)+' '+name;b.onclick=()=>sideGo(id);menu.insertBefore(b,settings)}const names={home:['Início','home'],transactions:['Movimentações','wallet'],debts:['Contas','wallet'],caixinha:['Metas e Caixinhas','target'],insights:['Relatórios','calendar'],settings:['Configurações','settings']};for(const [id,[title,icon]] of Object.entries(names)){const b=menu.querySelector(`[data-side="${id}"]`);if(b)b.innerHTML=elIcon(icon)+' '+title}$('homeBalance').closest('.balance-card').insertAdjacentHTML('beforeend','<div id="v11BalanceGraph"></div>');v25ThemeGallery();$('insights').insertAdjacentHTML('afterbegin',`<div id="v11ReportOverview"><div class="card"><h3>Projeção de gastos</h3><div id="v11Projection"></div></div><div class="card"><h3>Comparar períodos</h3><div class="v11-tabs">${[['week','Semana'],['month','Mês'],['year','Ano']].map(([k,n])=>`<button data-v11period="${k}" onclick="v11Compare('${k}')">${n}</button>`).join('')}</div><div id="v11Compare"></div></div><div class="card"><h3>Resumo integrado</h3><div id="v11Integrated"></div></div></div><div id="v11ReportBudget"><div class="card"><div class="flex"><h3>Tipos de gastos</h3><button class="btn sm secondary" onclick="v11ExpenseClassForm()">Classificar</button></div><div id="v11ExpenseClass"></div></div></div>`);const root=$('insights'),legacy=document.createElement('div');legacy.id='v11ReportLegacy';[...root.children].filter(n=>!['v11ReportOverview','v11ReportBudget'].includes(n.id)).forEach(n=>legacy.append(n));root.append(legacy);v11Tabs('insights',[['Visão geral',['v11ReportOverview','v11ReportBudget']],['Histórico e gráficos',['v11ReportLegacy']]]);document.querySelector('main').insertAdjacentHTML('beforeend',`<section class="screen" id="agenda11"><div class="section-head"><h2>Agenda</h2><button class="btn sm" onclick="v11EventForm()">＋ Novo</button></div><div class="card"><div class="flex"><button class="btn sm secondary" onclick="v11AgendaShift(-1)">‹</button><strong id="v11MonthTitle"></strong><button class="btn sm secondary" onclick="v11AgendaShift(1)">›</button></div><div id="v11Calendar" class="v11-calendar"></div><div class="flex"><small class="muted"><i class="v11-dot bill"></i> Contas · <i class="v11-dot income"></i> Receitas · <i class="v11-dot event"></i> Pessoal</small><button class="link-button" onclick="v11Today()">Hoje</button></div></div><div class="section-head"><h2 id="v11DayTitle"></h2></div><div class="card" id="v11DayList"></div><div class="section-head"><h2>Revisão semanal</h2></div><div class="card"><div id="v11Review"></div><button class="btn full secondary" onclick="v11SaveReview()">Concluir revisão</button></div></section>`);}
+function v11Tabs(target,groups){const root=$(target);if(!root)return;const bar=document.createElement('div');bar.className='v11-tabs';for(const [name,ids] of groups){const b=document.createElement('button');b.textContent=name;b.type='button';b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));for(const [n,keys] of groups)for(const key of keys)$(key)?.classList.toggle('v11-tab-hidden',n!==name)};bar.append(b)}root.prepend(bar);bar.lastChild.click()}
+function v11Setup(){v11Ready();const menu=$('sideMenu');const settings=menu.querySelector('[data-side="settings"]');for(const [id,name,icon] of []){const b=document.createElement('button');b.className='side-item';b.dataset.side=id;b.innerHTML=elIcon(icon)+' '+name;b.onclick=()=>sideGo(id);menu.insertBefore(b,settings)}const names={home:['Início','home'],transactions:['Movimentações','wallet'],debts:['Contas','wallet'],caixinha:['Metas e Caixinhas','target'],insights:['Relatórios','calendar'],settings:['Configurações','settings']};for(const [id,[title,icon]] of Object.entries(names)){const b=menu.querySelector(`[data-side="${id}"]`);if(b)b.innerHTML=elIcon(icon)+' '+title}$('homeBalance').closest('.balance-card').insertAdjacentHTML('beforeend','<div id="v11BalanceGraph"></div>');v25ThemeGallery();$('insights').insertAdjacentHTML('afterbegin',`<div id="v11ReportOverview"><div class="card"><h3>Projeção de gastos</h3><div id="v11Projection"></div></div><div class="card"><h3>Comparar períodos</h3><div class="v11-tabs">${[['week','Semana'],['month','Mês'],['year','Ano']].map(([k,n])=>`<button data-v11period="${k}" onclick="v11Compare('${k}')">${n}</button>`).join('')}</div><div id="v11Compare"></div></div><div class="card"><h3>Resumo integrado</h3><div id="v11Integrated"></div></div></div><div id="v11ReportBudget"><div class="card"><div class="flex"><h3>Tipos de gastos</h3><button class="btn sm secondary" onclick="v11ExpenseClassForm()">Classificar</button></div><div id="v11ExpenseClass"></div></div></div>`);const root=$('insights'),legacy=document.createElement('div');legacy.id='v11ReportLegacy';[...root.children].filter(n=>!['v11ReportOverview','v11ReportBudget'].includes(n.id)).forEach(n=>legacy.append(n));root.append(legacy);v11Tabs('insights',[['Resumo',['v11ReportOverview','v11ReportBudget']],['Detalhes',['v11ReportLegacy']]]);document.querySelector('main').insertAdjacentHTML('beforeend',`<section class="screen" id="agenda11"><div class="section-head"><h2>Agenda</h2><button class="btn sm" onclick="v11EventForm()">＋ Novo</button></div><div class="card"><div class="flex"><button class="btn sm secondary" onclick="v11AgendaShift(-1)">‹</button><strong id="v11MonthTitle"></strong><button class="btn sm secondary" onclick="v11AgendaShift(1)">›</button></div><div id="v11Calendar" class="v11-calendar"></div><div class="flex"><small class="muted"><i class="v11-dot bill"></i> Contas · <i class="v11-dot income"></i> Receitas · <i class="v11-dot event"></i> Pessoal</small><button class="link-button" onclick="v11Today()">Hoje</button></div></div><div class="section-head"><h2 id="v11DayTitle"></h2></div><div class="card" id="v11DayList"></div><div class="section-head"><h2>Revisão semanal</h2></div><div class="card"><div id="v11Review"></div><button class="btn full secondary" onclick="v11SaveReview()">Concluir revisão</button></div></section>`);}
 const v11RenderBase=renderAll;renderAll=function(){v11Ready();v11RenderBase();v11Trend();v11RenderDay();v11Projection();v11Compare(v11CompareMode);v11RenderClasses();v11RenderAgenda();v11RenderReview();v11Integrated();};
 const v11GotoBase=goto;goto=function(name){if(name==='achievements11')name='home';document.querySelector('.app-header').classList.toggle('home-header',name==='home');v11GotoBase(name);if(name==='agenda11'){put('pageTitle','Agenda');put('pageSubtitle','Compromissos, contas e recebimentos.')}else if(name==='home'){put('pageTitle','Seu dinheiro em ordem.');put('pageSubtitle','Uma visão simples do que importa.')}};
 const v11ContextBase=v10ContextSuggestions;v10ContextSuggestions=function(){v11ContextBase();const extra={home:['O que tenho hoje?','Como estão meus gastos?'],agenda11:['O que tenho hoje?','Quais os compromissos da semana?'],caixinha:['Quais compromissos das minhas metas?'],insights:['Qual a projeção de gastos?','Como foi minha semana?']};for(const q of extra[tab]||[]){const b=document.createElement('button');b.className='v10-chat-chip';b.textContent=q;b.onclick=()=>askQuick(q);$('v6QuickChat').append(b)}};
 const v11SendBase=sendChat;sendChat=function(){const s=$('chatInput').value.trim(),q=norm(s);let answer=null;if(/(?:quero|pretendo|posso|vou|se eu|quanto sobra).*(?:gastar|comprar)/.test(q)&&/\d/.test(q)){const raw=s.match(/(?:R\$\s*)?(\d[\d.,]*)/i);const v=raw?parseMoney(raw[1]):NaN;if(Number.isFinite(v)&&v>0)answer='Se você gastar '+secret(v)+', o saldo disponível ficará em '+secret(amount(cents(data.cash)-cents(v)))+'. '+(cents(v)>cents(data.cash)?'O valor supera o saldo disponível. ':'')+'Confira as contas previstas antes de decidir. Nenhum gasto foi registrado.';}else if(/(compromissos|agenda|o que tenho hoje)/.test(q)){const today=localDay(),end=q.includes('semana')?v11DateAdd(today,6):today;const months=[new Date(today+'T12:00:00'),new Date(end+'T12:00:00')];const list=[...new Set(months.map(d=>d.getFullYear()+'-'+d.getMonth()))].flatMap(k=>{const [y,m]=k.split('-').map(Number);return v11AgendaItems(y,m)}).filter(e=>e.date>=today&&e.date<=end&&!e.paid);answer=list.length?list.slice(0,8).map(e=>`${sortDate(e.date)} · ${e.title}`).join('\n'):'Não há compromissos pendentes cadastrados nesse período.'}else if(/projecao de gastos/.test(q)){const d=new Date(),spent=v11Totals(localDay(new Date(d.getFullYear(),d.getMonth(),1)),localDay()).out;answer='Pelo ritmo de gastos registrados, a estimativa até o fim do mês é '+secret(amount(Math.round(cents(spent)*new Date(d.getFullYear(),d.getMonth()+1,0).getDate()/d.getDate())))+'. É apenas uma projeção.'}else if(/como foi minha semana/.test(q)){const r=v11Review();answer=`Nesta semana: entradas ${secret(r.t.inc)}, gastos ${secret(r.t.out)} e ${r.done} compromissos concluídos.`}if(answer!==null){$('chatInput').value='';chatAppend('user',s);chatAppend('bot',answer);return}v11SendBase()};
 // Replace browser alert for status feedback; existing confirmation dialogs preserved.
-let v11ToastTimer;toast=function(text){let el=$('v11Toast');if(!el){el=document.createElement('div');el.id='v11Toast';el.setAttribute('role','status');document.body.append(el)}el.textContent=String(text);el.classList.add('on');clearTimeout(v11ToastTimer);v11ToastTimer=setTimeout(()=>el.classList.remove('on'),4800)};
+let v11ToastTimer;toast=function(text){let el=$('v11Toast');if(!el){el=document.createElement('div');el.id='v11Toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.append(el)}el.textContent=String(text);el.classList.add('on');clearTimeout(v11ToastTimer);v11ToastTimer=setTimeout(()=>el.classList.remove('on'),4800)};
 const v11PutBase=put;put=function(id,v){const e=$(id),before=e?.textContent;v11PutBase(id,v);if(e&&before!==String(v)&&['homeBalance','homeIncome','homeExpense','homeSaved','homeDebt','reserveBalance','goalBalance'].includes(id)&&e.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)e.animate([{opacity:.45,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:240});};
 
 // Veyra Connected — ações sobre os registros originais e resumo compartilhado.
@@ -1333,167 +1321,45 @@ $('v24Favorite').innerHTML=`<div class="section-head"><h2>Meta favorita</h2><but
 }
 const v24RenderBase=renderAll;renderAll=function(){v24RenderBase();v24HomeRender()};
 
+
+// Veyra: análise cronológica. Não modifica nem migra nenhum registro armazenado.
+function veyraFirstRecordedDay(){
+ const dates=[...data.incomes,...data.expenses,...data.movements].map(x=>String(x.date||''))
+   .filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x));
+ return dates.length?dates.sort()[0]:null;
+}
+function veyraRenderTimeline(){
+ const label=$('veyraPeriodLabel'),totals=$('veyraReportTotals'),graph=$('veyraBalanceGraph'),comparison=$('veyraIncomeExpenseGraph');
+ if(!label||!totals||!graph||!comparison)return;
+ const first=veyraFirstRecordedDay(),today=localDay();
+ if(!first){label.textContent='Ainda não há movimentações';totals.innerHTML='';graph.innerHTML='<div class="empty">Registre uma entrada para começar seu gráfico.</div>';comparison.innerHTML='';return}
+ const start=first>today?today:first;
+ label.textContent=sortDate(start)+' até '+sortDate(today);
+ const inc=data.incomes.filter(x=>x.date>=start&&x.date<=today).reduce((n,x)=>n+cents(x.value),0);
+ const exp=data.expenses.filter(x=>x.date>=start&&x.date<=today).reduce((n,x)=>n+cents(x.value),0);
+ totals.innerHTML=[['Entradas',amount(inc)],['Gastos',amount(exp)],['Resultado',amount(inc-exp)]].map(([name,val])=>`<div><small>${name}</small><strong>${secret(val)}</strong></div>`).join('');
+ if(privacy){graph.innerHTML='<p class="small muted">Gráfico oculto no modo privacidade.</p>';comparison.innerHTML='<p class="small muted">Gráfico oculto no modo privacidade.</p>';return}
+ // Build monthly points from the first movement until today; avoid months without activity in the secondary comparison.
+ const [sy,sm]=start.split('-').map(Number),[ey,em]=today.split('-').map(Number),months=[];
+ for(let y=sy,m=sm;y<ey||(y===ey&&m<=em);){
+  const k=y+'-'+String(m).padStart(2,'0');const monthInc=data.incomes.filter(t=>monthKey(t.date)===k&&t.date>=start&&t.date<=today).reduce((n,t)=>n+cents(t.value),0),monthExp=data.expenses.filter(t=>monthKey(t.date)===k&&t.date>=start&&t.date<=today).reduce((n,t)=>n+cents(t.value),0);
+  months.push({k,label:new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}),inc:monthInc,exp:monthExp});if(++m>12){y++;m=1;}if(months.length>=180)break;
+ }
+ // An inferred starting balance is labelled as such, since historic changes can include manual adjustments.
+ const delta=amount(inc-exp);
+ const opening=amount(cents(data.cash)-inc+exp);
+ let running=cents(opening);
+ const points=[running,...months.map(x=>running+=x.inc-x.exp)],lowest=Math.min(...points),highest=Math.max(...points),range=Math.max(1,highest-lowest);
+ const coords=points.map((v,i)=>`${(i/Math.max(1,points.length-1)*620).toFixed(1)},${(115-(v-lowest)/range*96).toFixed(1)}`).join(' ');
+ graph.innerHTML=`<svg viewBox="0 0 620 135" preserveAspectRatio="none" role="img" aria-label="Evolução mensal estimada do saldo"><line x1="0" y1="115" x2="620" y2="115" stroke="currentColor" opacity=".15"/><polyline points="${coords}" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="veyra-chart-axis"><span>${escapeHtml(months[0]?.label||'Início')}</span><span>${escapeHtml(months[months.length-1]?.label||'Hoje')}</span></div><p class="micro muted">Evolução estimada a partir dos lançamentos. Ajustes manuais anteriores podem alterar o saldo real.</p>`;
+ const active=months.filter(x=>x.inc!==0||x.exp!==0),shown=active.slice(-12),peak=Math.max(1,...shown.flatMap(x=>[x.inc,x.exp]));
+ comparison.innerHTML=shown.length?`<div class="veyra-bars">${shown.map(x=>`<div class="veyra-pair"><div class="veyra-columns"><span style="height:${Math.max(3,x.inc/peak*100)}%;background:var(--accent)" title="Entradas: ${money(amount(x.inc))}"></span><span style="height:${Math.max(3,x.exp/peak*100)}%;background:var(--muted)" title="Gastos: ${money(amount(x.exp))}"></span></div><small>${escapeHtml(x.label)}</small></div>`).join('')}</div><p class="micro muted">Verde: entradas · Cinza: gastos · Até 12 meses com movimento.</p>`:'<div class="empty">Sem entradas ou gastos no período.</div>';
+}
+const veyraRenderBase=renderAll;
+renderAll=function(){veyraRenderBase();veyraRenderTimeline();};
+
 v11Setup();for(const id of ['transactions','debts']){const bar=document.createElement('div');bar.className='v11-tabs';for(const [key,name] of [['transactions','Movimentações'],['debts','Contas'],['insights','Relatórios']]){const b=document.createElement('button');b.type='button';b.textContent=name;b.classList.toggle('active',id===key);b.onclick=()=>goto(key);bar.append(b)}$(id).prepend(bar)}applyTheme();goto('home');renderChat();v7MaybeGuide();if(!editorSnapshot)persistLocal();
 
-</script>
-
-
-<script>
-(function(){
-  function v26MonthLabel(dateStr){
-    const d = new Date(dateStr + 'T12:00:00');
-    return d.toLocaleDateString('pt-BR',{month:'short',year:'numeric'}).replace('.', '');
-  }
-  function v26AllFlowDates(){
-    return [...data.incomes, ...data.expenses, ...data.movements]
-      .map(x=>x && x.date)
-      .filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(String(x||'')))
-      .sort();
-  }
-  function v26FirstRecordDate(){
-    const dates = v26AllFlowDates();
-    return dates[0] || localDay();
-  }
-  function v26MonthSeries(){
-    const start = v26FirstRecordDate();
-    const first = new Date(start + 'T12:00:00');
-    const now = new Date();
-    const list = [];
-    let cursor = new Date(first.getFullYear(), first.getMonth(), 1);
-    let running = 0;
-    while(cursor <= new Date(now.getFullYear(), now.getMonth(), 1)){
-      const key = cursor.getFullYear() + '-' + String(cursor.getMonth()+1).padStart(2,'0');
-      const inc = amount(data.incomes.filter(t => monthKey(t.date)===key).reduce((s,t)=>s + cents(t.value),0));
-      const out = amount(data.expenses.filter(t => monthKey(t.date)===key).reduce((s,t)=>s + cents(t.value),0));
-      running = amount(cents(running) + cents(inc) - cents(out));
-      list.push({
-        key,
-        label: cursor.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),
-        labelFull: cursor.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),
-        inc,
-        out,
-        net: amount(cents(inc)-cents(out)),
-        running
-      });
-      cursor = new Date(cursor.getFullYear(), cursor.getMonth()+1, 1);
-    }
-    return list;
-  }
-  function v26LineSvg(values){
-    if(!values.length) return '';
-    const min = Math.min(...values), max = Math.max(...values), range = Math.max(1, max-min);
-    const pts = values.map((v,i)=>{
-      const x = values.length===1 ? 180 : (i * 360 / (values.length-1));
-      const y = 116 - ((v-min) / range) * 86;
-      return [x.toFixed(1), y.toFixed(1)];
-    });
-    const poly = pts.map(p=>p.join(',')).join(' ');
-    const area = 'M' + pts[0].join(',') + ' L' + pts.slice(1).map(p=>p.join(',')).join(' L') + ' L360,130 L0,130 Z';
-    const last = pts[pts.length-1];
-    return `<svg class="v26-svg" viewBox="0 0 360 140" role="img" aria-label="Evolução financeira do período"><path d="${area}" fill="var(--accent)" opacity=".12"></path><polyline points="${poly}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="var(--accent)"></circle></svg>`;
-  }
-  function v26RenderHistory(){
-    const host = $('v26ReportHistory');
-    if(!host) return;
-    const allDates = v26AllFlowDates();
-    if(!allDates.length){
-      host.innerHTML = `<div class="card soft"><div class="v26-empty">Ainda não há movimentações suficientes para montar os gráficos.</div></div>`;
-      return;
-    }
-    const firstDate = v26FirstRecordDate();
-    const today = localDay();
-    const totals = v11Totals(firstDate, today);
-    const series = v26MonthSeries();
-    const recent = series.slice(-Math.min(6, series.length));
-    const activityMonths = series.filter(m => cents(m.inc)!==0 || cents(m.out)!==0);
-    const balanceValues = series.map(m => m.running);
-    const barMax = Math.max(1, ...recent.flatMap(m => [cents(m.inc), cents(m.out)]));
-
-    host.innerHTML = `
-      <div class="card soft">
-        <div class="v26-period">
-          <div>
-            <h3>Período analisado</h3>
-            <p class="small muted">De ${sortDate(firstDate)} até ${sortDate(today)} · usando seu histórico real, sem meses vazios antes do início.</p>
-          </div>
-          <span class="tag">${series.length} ${series.length===1?'mês':'meses'}</span>
-        </div>
-        <div class="v26-metrics" style="margin-top:14px">
-          <div class="v26-metric"><span class="label">Entradas no período</span><strong>${secret(totals.inc)}</strong></div>
-          <div class="v26-metric"><span class="label">Gastos no período</span><strong>${secret(totals.out)}</strong></div>
-          <div class="v26-metric"><span class="label">Resultado acumulado</span><strong>${secret(amount(cents(totals.inc)-cents(totals.out)))}</strong></div>
-        </div>
-      </div>
-
-      <div class="card soft">
-        <div class="v26-chart-wrap">
-          <div class="v26-chart-head"><div><h3>Evolução financeira</h3><p class="small muted">Linha do resultado acumulado desde a primeira movimentação.</p></div><span class="tag">${v26MonthLabel(firstDate)}</span></div>
-          ${v26LineSvg(balanceValues)}
-          <div class="flex micro muted"><span>${v26MonthLabel(firstDate)}</span><span>Hoje</span></div>
-        </div>
-      </div>
-
-      <div class="card soft">
-        <div class="v26-chart-wrap">
-          <div class="v26-chart-head"><div><h3>Entradas x gastos</h3><p class="small muted">Comparação dos últimos ${recent.length} meses com movimentação no período atual.</p></div><span class="tag">Últimos meses</span></div>
-          <div class="v26-bars" style="--cols:${recent.length}">
-            ${recent.map(m=>`<div class="v26-bar-col"><div class="v26-bar-pair"><span class="v26-bar in" style="height:${Math.max(6, cents(m.inc)/barMax*120)}px" title="Entradas: ${money(m.inc)}"></span><span class="v26-bar out" style="height:${Math.max(6, cents(m.out)/barMax*120)}px" title="Gastos: ${money(m.out)}"></span></div><small>${escapeHtml(m.label)}</small></div>`).join('')}
-          </div>
-          <div class="flex micro muted"><span>Barra verde: entradas</span><span>Barra clara: gastos</span></div>
-        </div>
-      </div>
-
-      <div class="card soft">
-        <div class="v26-chart-head"><div><h3>Resumo por mês</h3><p class="small muted">Mostra só os meses que realmente tiveram movimentação.</p></div><span class="tag">${activityMonths.length} registros mensais</span></div>
-        <div class="v26-month-list" style="margin-top:10px">
-          ${activityMonths.slice(-6).reverse().map(m=>`<div class="v26-month-row"><div><strong>${escapeHtml(m.labelFull)}</strong><span class="muted">Resultado ${secret(m.net)}</span></div><div class="v26-month-values"><div><small class="muted">Entradas</small><strong>${secret(m.inc)}</strong></div><div><small class="muted">Gastos</small><strong>${secret(m.out)}</strong></div><div><small class="muted">Acumulado</small><strong>${secret(m.running)}</strong></div></div></div>`).join('') || '<div class="v26-empty">Sem meses com movimentação.</div>'}
-        </div>
-        ${activityMonths.length > 6 ? `<details style="margin-top:12px"><summary>Ver meses anteriores</summary><div class="v26-month-list" style="margin-top:12px">${activityMonths.slice(0,-6).reverse().map(m=>`<div class="v26-month-row"><div><strong>${escapeHtml(m.labelFull)}</strong><span class="muted">Resultado ${secret(m.net)}</span></div><div class="v26-month-values"><div><small class="muted">Entradas</small><strong>${secret(m.inc)}</strong></div><div><small class="muted">Gastos</small><strong>${secret(m.out)}</strong></div><div><small class="muted">Acumulado</small><strong>${secret(m.running)}</strong></div></div></div>`).join('')}</div></details>` : ''}
-      </div>
-    `;
-  }
-  function v26SimplifyOverview(){
-    const overview = $('v11ReportOverview');
-    if(!overview || overview.dataset.v26Simplified === '1') return;
-    const proj = $('v11Projection')?.closest('.card');
-    const comp = $('v11Compare')?.closest('.card');
-    const integ = $('v11Integrated')?.closest('.card');
-    overview.innerHTML = '';
-    if(proj) overview.append(proj);
-    if(comp) overview.append(comp);
-    if(integ) overview.append(integ);
-    overview.dataset.v26Simplified = '1';
-  }
-  function v26ApplyCleanup(){
-    document.querySelector('[data-side="agenda11"]')?.remove();
-    const budget = $('v11ReportBudget'); if(budget) budget.remove();
-    const legacy = $('v11ReportLegacy');
-    if(legacy && !legacy.querySelector('#v26ReportHistory')) legacy.innerHTML = '<div id="v26ReportHistory"></div>';
-    const tabs = $('insights')?.querySelector('.v11-tabs');
-    if(tabs){
-      const btns = tabs.querySelectorAll('button');
-      if(btns[0]) btns[0].textContent = 'Visão geral';
-      if(btns[1]) btns[1].textContent = 'Histórico e gráficos';
-    }
-    v26SimplifyOverview();
-  }
-  const v26RenderBase = renderAll;
-  renderAll = function(){
-    v26RenderBase();
-    v26ApplyCleanup();
-    v26RenderHistory();
-  };
-  const v26GotoBase = goto;
-  goto = function(name){
-    v26GotoBase(name === 'agenda11' ? 'insights' : name);
-    if(name === 'insights' || name === 'agenda11'){
-      v26ApplyCleanup();
-      v26RenderHistory();
-    }
-  };
-  v26ApplyCleanup();
-  renderAll();
-})();
 </script>
 
 <script>
