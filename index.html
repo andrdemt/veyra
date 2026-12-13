@@ -912,6 +912,81 @@ body.light .vd-transaction-name small,body.light .vd-transaction-row{color:#6477
 #veyraAuth button:not(.va-alt){background:var(--accent)!important}
 .vd-avatar{border-color:rgba(var(--accent-rgb),.45)!important;background:rgba(var(--accent-rgb),.12)!important;color:var(--accent)!important}
 </style>
+
+<style id="veyra-global-theme-fix">
+/* The selected preset now controls every surface, not only the preview cards. */
+html,body{background:var(--vd-bg)!important;color:var(--vd-text)!important}
+body{
+ background:
+  radial-gradient(ellipse 900px 460px at 56% -240px,rgba(var(--accent-rgb),.12),transparent 72%),
+  radial-gradient(ellipse 520px 300px at 100% 45%,rgba(var(--accent-rgb),.045),transparent 72%),
+  var(--vd-bg)!important;
+ color:var(--vd-text)!important;
+}
+.side-menu{background:linear-gradient(180deg,var(--vd-panel),var(--vd-bg))!important;border-right-color:var(--vd-line)!important}
+.side-title{color:var(--vd-text)!important}
+.side-title::before{background:var(--accent)!important;box-shadow:0 7px 22px rgba(var(--accent-rgb),.18)!important;color:#06150f!important}
+.vd-side-label{color:var(--vd-muted)!important}
+.side-item{color:var(--vd-muted)!important}
+.side-item .icon{color:var(--vd-muted)!important}
+.side-item:hover{background:rgba(var(--accent-rgb),.075)!important;color:var(--vd-text)!important;border-color:rgba(var(--accent-rgb),.16)!important}
+.side-item.active{color:var(--vd-green)!important;background:var(--vd-green-soft)!important;border-color:rgba(var(--accent-rgb),.2)!important;box-shadow:inset 2px 0 0 var(--vd-green)!important}
+.side-item.active .icon{color:var(--vd-green)!important}
+.vd-side-note{background:var(--vd-panel-2)!important;border-color:var(--vd-line)!important}
+.vd-side-note strong,.vd-side-note small{color:var(--vd-text)!important}
+.vd-side-note small{opacity:.72}
+.vd-live-dot{background:var(--vd-green)!important;box-shadow:0 0 12px rgba(var(--accent-rgb),.45)!important}
+.app-header{background:color-mix(in srgb,var(--vd-bg) 93%,transparent)!important;border-bottom-color:var(--vd-line)!important}
+.app-header .page-title{color:var(--vd-text)!important}
+.app-header .page-sub{color:var(--vd-muted)!important}
+.app-header .eyebrow,.vd-eyebrow{color:var(--vd-green)!important}
+.vd-searchbox,.app-header .top-icon{background:var(--vd-panel)!important;color:var(--vd-muted)!important;border-color:var(--vd-line)!important}
+.vd-searchbox input{color:var(--vd-text)!important}
+.vd-searchbox input::placeholder,.vd-searchbox kbd{color:var(--vd-muted)!important}
+.vd-searchbox kbd{border-color:var(--vd-line)!important}
+.vd-add-button{background:var(--accent)!important;color:#06150f!important;box-shadow:0 7px 22px rgba(var(--accent-rgb),.16)!important}
+.vd-avatar{border-color:rgba(var(--accent-rgb),.5)!important;background:var(--vd-green-soft)!important;color:var(--vd-green)!important}
+.vd-period-pill{background:var(--vd-panel-2)!important;border-color:var(--vd-line)!important;color:var(--vd-muted)!important}
+.vd-kpi{background:linear-gradient(145deg,rgba(255,255,255,.028),rgba(255,255,255,.008)),var(--vd-panel)!important;border-color:var(--vd-line)!important}
+.vd-kpi-featured{background:linear-gradient(135deg,color-mix(in srgb,var(--vd-green) 78%,white),var(--vd-green))!important;border-color:rgba(var(--accent-rgb),.55)!important;color:#06150f!important}
+.vd-kpi-featured .vd-kpi-top,.vd-kpi-featured .vd-kpi-foot{color:#06150f!important}
+.vd-kpi>strong{color:var(--vd-text)!important}
+.vd-kpi-featured>strong{color:#06150f!important}
+.vd-kpi-top,.vd-kpi-foot{color:var(--vd-muted)!important}
+.vd-kpi-icon{background:var(--vd-panel-2)!important;color:var(--vd-text)!important}
+.vd-kpi-icon.vd-green{background:var(--vd-green-soft)!important;color:var(--vd-green)!important}
+.vd-quick-actions button{background:var(--vd-panel)!important;border-color:var(--vd-line)!important;color:var(--vd-text)!important}
+.vd-quick-actions button:hover{border-color:rgba(var(--accent-rgb),.35)!important;background:var(--vd-green-soft)!important}
+.vd-quick-icon,.vd-goal-icon,.vd-mini-icon{background:var(--vd-green-soft)!important;color:var(--vd-green)!important}
+.vd-panel{background:linear-gradient(150deg,rgba(255,255,255,.022),rgba(255,255,255,.006)),var(--vd-panel)!important;border-color:var(--vd-line)!important}
+.vd-panel-heading h3,.vd-transaction-name strong,.vd-goal-title strong,.vd-mini-panel strong{color:var(--vd-text)!important}
+.vd-panel-heading p,.vd-panel-more,.vd-legend-list,.vd-legend-list small,.vd-chart-legend,.vd-transaction-name small,.vd-transaction-row,.vd-empty,.vd-chart-locked,.vd-table-head,.vd-goal-amount,.vd-mini-panel span,.vd-mini-panel small,.vd-mini-panel>button{color:var(--vd-muted)!important}
+.vd-donut:before{background:var(--vd-panel-2)!important}
+.vd-donut-center strong{color:var(--vd-text)!important}
+.vd-donut-center span,.vd-legend-list>div strong,.vd-transaction-row .vd-transaction-value{color:var(--vd-text)!important}
+.vd-legend-list>div strong{color:var(--vd-text)!important}
+.vd-legend-dot.income{background:var(--vd-green)!important}
+.vd-goal-title span,.vd-text-link{color:var(--vd-green)!important}
+.vd-goal-track{background:var(--vd-panel-2)!important}
+.vd-goal-track span{background:linear-gradient(90deg,var(--vd-green),color-mix(in srgb,var(--vd-green),white 25%))!important}
+.vd-goal-add{border-color:rgba(var(--accent-rgb),.38)!important;background:var(--vd-green-soft)!important;color:var(--vd-green)!important}
+.vd-transaction-row{border-color:var(--vd-line)!important}
+.vd-donut{box-shadow:0 0 28px rgba(var(--accent-rgb),.07)!important}
+.vd-quick-icon,.vd-goal-icon,.vd-mini-icon{background:var(--vd-green-soft)!important;color:var(--vd-green)!important}
+body.light{background:radial-gradient(ellipse 900px 460px at 56% -240px,rgba(var(--accent-rgb),.10),transparent 72%),var(--vd-bg)!important}
+body.light .app-header{background:color-mix(in srgb,var(--vd-bg) 93%,transparent)!important}
+body.light .side-menu{background:linear-gradient(180deg,var(--vd-panel),var(--vd-bg))!important}
+body.light .side-title,body.light .vd-side-note strong,body.light .vd-panel-heading h3,body.light .vd-transaction-name strong,body.light .vd-goal-title strong,body.light .vd-mini-panel strong{color:var(--vd-text)!important}
+body.light .vd-panel,body.light .vd-kpi:not(.vd-kpi-featured){background:var(--vd-panel)!important}
+body.light .vd-donut:before{background:var(--vd-panel-2)!important}
+body.light .vd-kpi>strong{color:var(--vd-text)!important}
+body.light .vd-kpi-foot,body.light .vd-kpi-top,body.light .vd-panel-heading p{color:var(--vd-muted)!important}
+body.light .vd-searchbox{background:var(--vd-panel)!important;color:var(--vd-muted)!important}
+body.light .vd-searchbox input{color:var(--vd-text)!important}
+body.light .vd-transaction-row{border-color:var(--vd-line)!important;color:var(--vd-muted)!important}
+body.light .vd-transaction-name small{color:var(--vd-muted)!important}
+</style>
+
 </head><body>
 
 
@@ -2108,6 +2183,41 @@ function v25ThemeGallery(){if($('v25Themes'))return;const anchor=$('themeGallery
 function v25ThemeRefresh(){const key=data.v11Theme,p=v11Themes[key],active=p&&p[0]===data.themeMode;document.querySelectorAll('[data-v25-theme]').forEach(b=>{const on=!!active&&b.dataset.v25Theme===key;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});const label=$('v25ActiveTheme');if(label)label.textContent=active?v25Names[key][0]+(data.themeAccent.toLowerCase()!==p[1].toLowerCase()?' · cor personalizada':' · ativo'):'Personalizado';}
 const v25ApplyBase=applyTheme;applyTheme=function(){v25ApplyBase();const p=v11Themes[data.v11Theme];for(const k of ['--bg','--surface','--surface2','--stroke'])document.body.style.removeProperty(k);if(p&&p[0]===data.themeMode){['--bg','--surface','--surface2','--stroke'].forEach((k,i)=>document.body.style.setProperty(k,p[i+2]));}v25ThemeRefresh();};
 const v25ModeBase=setMode;setMode=function(mode){if(v11Themes[data.v11Theme]?.[0]!==mode)data.v11Theme='custom';v25ModeBase(mode)};
+// Veyra theme bridge: apply the selected preset to the entire interface,
+// including the custom desktop dashboard palette and the navigation shell.
+const veyraThemeApplyBase=applyTheme;
+applyTheme=function(){
+ veyraThemeApplyBase();
+ const preset=v11Themes[data.v11Theme]||v11Themes.emerald;
+ const light=preset[0]==='light';
+ const accent=preset[1];
+ const rgb=[1,3,5].map(i=>parseInt(accent.slice(i,i+2),16)).join(',');
+ const textColor=light?'#17241b':'#f3f8f4';
+ const mutedColor=light?'#64776a':'#8e9f94';
+ const themeVars={
+  '--vd-bg':preset[2],
+  '--vd-panel':preset[3],
+  '--vd-panel-2':preset[4],
+  '--vd-line':preset[5],
+  '--vd-green':accent,
+  '--vd-green-soft':`rgba(${rgb},.12)`,
+  '--vd-text':textColor,
+  '--vd-muted':mutedColor,
+  '--vd-gold':'#e8b65a',
+  '--vd-red':'#f07b86'
+ };
+ for(const [name,value] of Object.entries(themeVars)){
+  document.documentElement.style.setProperty(name,value);
+  document.body.style.setProperty(name,value);
+ }
+ document.documentElement.style.setProperty('--text',textColor);
+ document.documentElement.style.setProperty('--muted',mutedColor);
+ document.body.style.setProperty('--text',textColor);
+ document.body.style.setProperty('--muted',mutedColor);
+ document.body.dataset.v11theme=data.v11Theme||'emerald';
+ v25ThemeRefresh();
+};
+
 function v11DateAdd(day,n){const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return localDay(d)}
 function v11Rows(start,end){return data.expenses.filter(x=>x.date>=start&&x.date<=end)}
 function v11Totals(start,end){const sum=(arr)=>amount(arr.filter(x=>x.date>=start&&x.date<=end).reduce((n,x)=>n+cents(x.value),0));return {inc:sum(data.incomes),out:sum(data.expenses)}}
