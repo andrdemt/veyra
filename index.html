@@ -1044,23 +1044,18 @@ function v5Assistant(text){const q=norm(text),month=v5Month();const price=(text.
 function v5Install(){const s=$('v5BudgetCat');if(s&&!s.options.length)s.innerHTML=V5_CATS.map(c=>`<option>${escapeHtml(c)}</option>`).join('');const d=$('v5GoalDate');if(d&&!d.value){const future=new Date();future.setMonth(future.getMonth()+3);d.value=localDay(future)}v5Render()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v5-read],[data-v5-chal],[data-v5-chal-del],[data-v5-goal-del],[data-v5-goal-check],[data-v5-install]');if(!b)return;if(b.dataset.v5Read)v5NotifyRead(b.dataset.v5Read);else if(b.dataset.v5Chal)v5ToggleChallenge(b.dataset.v5Chal,Number(b.dataset.v5Week));else if(b.dataset.v5ChalDel)v5RemoveChallenge(b.dataset.v5ChalDel);else if(b.dataset.v5GoalDel)v5RemoveGoal(b.dataset.v5GoalDel);else if(b.dataset.v5GoalCheck)v5ToggleGoal(b.dataset.v5GoalCheck);else if(b.dataset.v5Install)v5EditInstallment(b.dataset.v5Install)});
 
-// VEYRA 6: módulos locais. Mantém as chaves do formato 5 intactas.
-for (const key of [
-  'v9Recurring',
-  'v9BoxTransfers',
-  'v9Journal'
-]) {
-  if (!Array.isArray(data[key])) {
-    data[key] = [];
-  }
-}
-
-if (!data.v9Allocation ||
-    typeof data.v9Allocation !== 'object') {
-  data.v9Allocation = {
-    reservePct: 10,
-    goalPct: 0
-  };
+// VEYRA 6: inicialização também usada ao trocar ou restaurar contas.
+function v6Init(){
+ v5Ready();
+ for(const k of ['debts','incomes','expenses','movements','pensei','reminders','boxes','fixedBills','v6Accounts','v6Transfers','v6Installments','v6Backups','v6Trash','v9Recurring','v9BoxTransfers','v9Journal']){
+  if(!Array.isArray(data[k]))data[k]=[];
+ }
+ const objectDefaults={v6Weekly:{limit:0},v6Theme:{density:'comfortable',radius:20},v9Allocation:{reservePct:10,goalPct:0},v8Salary:{amount:0,day:5,bills:0,boxes:0},manualMonthly:{},manualCategory:{},alertSettings:{bill:true,budget:true,monthly:true},checks:{}};
+ for(const [k,defaults] of Object.entries(objectDefaults)){
+  const value=data[k];data[k]={...defaults,...(value&&typeof value==='object'&&!Array.isArray(value)?value:{})};
+ }
+ for(const k of ['cash','reserve','goal','reserveTarget','goalTarget','monthlyIncomeForecast','spendingLimit'])data[k]=Number.isFinite(Number(data[k]))?Number(data[k]):0;
+ delete data.chatHistory;
 }
 function v6Safe(s){return escapeHtml(String(s||''))}
 function v6Balance(){return amount(cents(data.cash)-data.v6Accounts.reduce((s,a)=>s+cents(a.balance),0))}
@@ -1383,30 +1378,44 @@ function veyraRenderTimeline(){
 const veyraRenderBase=renderAll;
 renderAll=function(){veyraRenderBase();veyraRenderTimeline();};
 
-v11Setup();for(const id of ['transactions','debts']){const bar=document.createElement('div');bar.className='v11-tabs';for(const [key,name] of [['transactions','Movimentações'],['debts','Contas'],['insights','Relatórios']]){const b=document.createElement('button');b.type='button';b.textContent=name;b.classList.toggle('active',id===key);b.onclick=()=>goto(key);bar.append(b)}$(id).prepend(bar)}applyTheme();goto('home');renderChat();v7MaybeGuide();if(!editorSnapshot)persistLocal();
+v11Setup();for(const id of ['transactions','debts']){const bar=document.createElement('div');bar.className='v11-tabs';for(const [key,name] of [['transactions','Movimentações'],['debts','Contas'],['insights','Relatórios']]){const b=document.createElement('button');b.type='button';b.textContent=name;b.classList.toggle('active',id===key);b.onclick=()=>goto(key);bar.append(b)}$(id).prepend(bar)}applyTheme();goto('home');renderChat();v7MaybeGuide();
 
 </script>
 <script>
-// Integração de autenticação sem alterar a lógica das telas.
-window.veyraBridge = {
+// Integração de autenticação: normaliza os dados antes de desenhar as telas.
+function veyraApplyState(incoming){
+ data={...JSON.parse(JSON.stringify(DEFAULTS)),...JSON.parse(JSON.stringify(incoming||{}))};
+ v6Init();v11Ready();privacy=!!data.v5Privacy;
+ editorSnapshot=null;historyUnlocked=false;sessionChatHistory=[];chatProposal=null;lastChatIntent='';currentForm=null;filter='all';monthOffset=0;
+ document.body.classList.remove('editor-on');
+ if($('editorBanner'))$('editorBanner').classList.add('hidden');
+ window.__FINANCIAS_WIPE__=false;
+ renderAll();renderChat();goto('home');
+}
+window.veyraBridge={
  read:()=>JSON.parse(JSON.stringify(data)),
- load:(incoming)=>{data={...DEFAULTS,...incoming};v6Init();for(const k of ['debts','incomes','expenses','movements','pensei','reminders','boxes','fixedBills'])if(!Array.isArray(data[k]))data[k]=[];renderAll();persistLocal()},
- clear:()=>{data=JSON.parse(JSON.stringify(DEFAULTS));v6Init();renderAll()},
+ load:veyraApplyState,
+ clear:()=>veyraApplyState({}),
+ persist:()=>veyraOriginalPersist()
 };
 const veyraOriginalPersist=persistLocal;
-persistLocal=function(){veyraOriginalPersist();if(window.veyraCloudUser&&!window.veyraLoadingCloud&&!window.__FINANCIAS_WIPE__&&!editorSnapshot){window.dispatchEvent(new Event('veyra-finance-changed'))}};
-// Bloqueia a aplicação enquanto a identidade é verificada.
+persistLocal=function(){
+ if(!window.veyraCloudUser||window.veyraLoadingCloud)return;
+ veyraOriginalPersist();
+ if(!window.__FINANCIAS_WIPE__&&!editorSnapshot)window.dispatchEvent(new Event('veyra-finance-changed'));
+};
 window.veyraCloudUser=null;
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {getFirestore, doc, getDoc, setDoc, serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {getFirestore, doc, getDocFromServer, setDoc, serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const config={apiKey:'AIzaSyDlyOs1eJ_i_hOg1NX3xo_CAioLUJ71RqI',authDomain:'veyra-1708.firebaseapp.com',projectId:'veyra-1708',storageBucket:'veyra-1708.firebasestorage.app',messagingSenderId:'500062900520',appId:'1:500062900520:web:87c958046c83f4dae3001d'};
 const auth=getAuth(initializeApp(config)), db=getFirestore(auth.app);
 const gate=document.getElementById('veyraAuth'), status=document.getElementById('vaStatus'), cloud=document.getElementById('veyraCloudStatus');
 const form=document.getElementById('vaForm'),userInput=document.getElementById('vaUser'),passInput=document.getElementById('vaPass'), submit=document.getElementById('vaSubmit'),switchButton=document.getElementById('vaSwitch');
-let registering=false, loaded=false, busy=false, dirty=false, saving=false, timer=null, session=0, lastSaved='', initialLocal=null;
+let registering=false, loaded=false, busy=false, dirty=false, saving=false, timer=null, session=0, lastSaved='', initialLocal=null, initialOwner=null, loadingTask=null, loadedUid=null, saveTask=null;
+const cacheOwnerKey='veyra_cache_owner_uid';
 const normalizedUser=()=>userInput.value.trim().toLowerCase();
 const syntheticEmail=(nick)=>nick+'@users.veyra.app';
 const hasRecords=(d)=>!!d&&(Number(d.cash)||Number(d.reserve)||Number(d.goal)||['debts','incomes','expenses','movements','boxes','fixedBills','v9Journal'].some(k=>Array.isArray(d[k])&&d[k].length));
@@ -1414,26 +1423,77 @@ const showStatus=(msg)=>{status.textContent=msg};
 function setMode(create){registering=create;submit.textContent=create?'Criar conta':'Entrar';switchButton.textContent=create?'Já tenho conta':'Criar uma conta';passInput.autocomplete=create?'new-password':'current-password';document.getElementById('vaTitle').textContent=create?'Escolha seu nick e sua senha.':'Seu dinheiro, no seu controle.';showStatus('')}
 switchButton.onclick=()=>setMode(!registering);
 function errorMessage(e){const c=e?.code||'';if(c==='auth/operation-not-allowed')return 'O Firebase ainda não permite login por senha. Ative E-mail/senha em Authentication > Método de login.';if(c==='auth/email-already-in-use')return 'Este nick já está cadastrado.';if(['auth/invalid-credential','auth/user-not-found','auth/wrong-password'].includes(c))return 'Usuário ou senha incorretos.';if(c==='auth/weak-password')return 'Crie uma senha mais forte, com pelo menos 6 caracteres.';if(c==='permission-denied')return 'O Firestore bloqueou o acesso. As regras precisam permitir users/{uid}/private/finance para o próprio usuário.';if(c==='auth/network-request-failed'||e?.message?.includes('offline'))return 'Sem conexão. Tente de novo quando estiver online.';return 'Não foi possível concluir: '+(e?.message||c||'erro desconhecido')}
-setPersistence(auth,browserLocalPersistence).catch(e=>showStatus(errorMessage(e)));
-form.onsubmit=async(e)=>{e.preventDefault();if(busy)return;const username=normalizedUser();if(!/^[a-z0-9_]{3,25}$/.test(username)){showStatus('Use de 3 a 25 letras, números ou _.');return}busy=true;submit.disabled=true;showStatus('Autenticando…');try{const email=syntheticEmail(username);if(registering)await createUserWithEmailAndPassword(auth,email,passInput.value);else await signInWithEmailAndPassword(auth,email,passInput.value);passInput.value='';}catch(err){showStatus(errorMessage(err))}finally{busy=false;submit.disabled=false}};
-async function writeNow(){if(!loaded||!auth.currentUser||saving||!dirty)return;const token=session;const currentUser=auth.currentUser, snapshot=window.veyraBridge.read();const json=JSON.stringify(snapshot);if(json===lastSaved){dirty=false;cloud.textContent='Salvo na nuvem';return}saving=true;cloud.textContent='Salvando…';try{await setDoc(doc(db,'users',currentUser.uid,'private','finance'),{state:snapshot,updatedAt:serverTimestamp(),version:1});if(token===session&&auth.currentUser?.uid===currentUser.uid){lastSaved=json;dirty=JSON.stringify(window.veyraBridge.read())!==json;cloud.textContent=dirty?'Alterações pendentes':'Salvo na nuvem'}}catch(e){dirty=true;cloud.textContent='Não sincronizado';console.error(e);showStatus(errorMessage(e))}finally{saving=false;if(dirty&&loaded&&auth.currentUser?.uid===currentUser.uid){clearTimeout(timer);timer=setTimeout(writeNow,7000)}}}
-function queue(){if(!loaded||!auth.currentUser)return;dirty=true;cloud.textContent='Alterações pendentes';clearTimeout(timer);timer=setTimeout(writeNow,1000)}
-window.addEventListener('veyra-finance-changed',queue);
-async function switchAccount(user){const token=++session;clearTimeout(timer);loaded=false;dirty=false;lastSaved='';window.veyraCloudUser=null;gate.hidden=false;showStatus('Carregando seus registros…');cloud.textContent='Sincronizando…';window.veyraLoadingCloud=true;
-try{const ref=doc(db,'users',user.uid,'private','finance');const result=await getDoc(ref);if(token!==session)return;
-if(result.exists()&&result.data()?.state){const state=result.data().state;window.veyraBridge.load(state);lastSaved=JSON.stringify(window.veyraBridge.read());cloud.textContent='Salvo na nuvem';}
-else{const existing=initialLocal||window.veyraBridge.read();if(hasRecords(existing)){
- const importIt=window.confirm('Encontramos registros antigos neste navegador. Deseja vincular estes dados à sua nova conta?\n\nOK: enviar seus dados antigos para a conta.\nCancelar: iniciar uma conta vazia.');
- if(importIt){window.veyraBridge.load(existing);dirty=true;cloud.textContent='Ainda não sincronizado';}
- else{window.veyraBridge.clear();cloud.textContent='Conta vazia'}
-}else{window.veyraBridge.clear();cloud.textContent='Conta nova'}
+function deadline(promise,ms,message){let id;return Promise.race([promise,new Promise((_,reject)=>{id=setTimeout(()=>reject(new Error(message)),ms)})]).finally(()=>clearTimeout(id))}
+function lockForm(){submit.disabled=busy||!!loadingTask;switchButton.disabled=busy||!!loadingTask}
+const persistenceReady=setPersistence(auth,browserLocalPersistence).catch(e=>{console.warn('Persistência de login indisponível',e)});
+form.onsubmit=async(e)=>{
+ e.preventDefault();if(busy||loadingTask)return;
+ const username=normalizedUser();if(!/^[a-z0-9_]{3,25}$/.test(username)){showStatus('Use de 3 a 25 letras, números ou _.');return}
+ busy=true;lockForm();showStatus('Autenticando…');
+ try{
+  await deadline(persistenceReady,10000,'Não foi possível preparar o login. Tente novamente.');
+  const email=syntheticEmail(username);
+  const credential=await deadline(registering?createUserWithEmailAndPassword(auth,email,passInput.value):signInWithEmailAndPassword(auth,email,passInput.value),20000,'O login demorou demais. Confira a conexão e tente novamente.');
+  passInput.value='';
+  await ensureAccount(credential.user);
+ }catch(err){console.error(err);showStatus(errorMessage(err))}
+ finally{busy=false;lockForm()}
+};
+function writeNow(){
+ if(saveTask)return saveTask;
+ if(!loaded||!auth.currentUser||!dirty)return Promise.resolve();
+ const token=session,currentUser=auth.currentUser,snapshot=window.veyraBridge.read(),json=JSON.stringify(snapshot);
+ if(json===lastSaved){dirty=false;cloud.textContent='Salvo na nuvem';return Promise.resolve()}
+ saving=true;cloud.textContent='Salvando…';
+ saveTask=(async()=>{
+  try{
+   await setDoc(doc(db,'users',currentUser.uid,'private','finance'),{state:snapshot,updatedAt:serverTimestamp(),version:1});
+   if(token===session&&auth.currentUser?.uid===currentUser.uid){lastSaved=json;dirty=JSON.stringify(window.veyraBridge.read())!==json;cloud.textContent=dirty?'Alterações pendentes':'Salvo na nuvem'}
+  }catch(e){if(token===session){dirty=true;cloud.textContent='Não sincronizado';console.error(e);showStatus(errorMessage(e))}}
+  finally{saving=false;saveTask=null;if(dirty&&loaded){clearTimeout(timer);timer=setTimeout(writeNow,7000)}}
+ })();return saveTask;
 }
-window.veyraCloudUser=user.uid;loaded=true;gate.hidden=true;showStatus('');if(dirty)await writeNow();
-}catch(err){if(token===session){gate.hidden=false;showStatus('Não foi possível carregar os dados da conta. '+errorMessage(err));cloud.textContent='Falha na conexão';}}
-finally{window.veyraLoadingCloud=false}}
-initialLocal=window.veyraBridge.read();
-onAuthStateChanged(auth,async user=>{if(!user){session++;clearTimeout(timer);loaded=false;window.veyraCloudUser=null;window.veyraBridge.clear();gate.hidden=false;cloud.textContent='Faça login';showStatus('');return}await switchAccount(user)});
-document.getElementById('veyraLogout').onclick=async()=>{if(dirty||saving){showStatus('Salvando antes de sair…');await writeNow();if(dirty){alert('Seus dados ainda não foram enviados à nuvem. Confira sua conexão antes de sair.');return}}await signOut(auth)};
+function queue(){if(!loaded||!auth.currentUser||auth.currentUser.uid!==loadedUid)return;dirty=true;cloud.textContent='Alterações pendentes';clearTimeout(timer);timer=setTimeout(writeNow,1000)}
+window.addEventListener('veyra-finance-changed',queue);
+function ensureAccount(user){
+ if(!user||auth.currentUser?.uid!==user.uid)return Promise.resolve();
+ if(loaded&&loadedUid===user.uid)return Promise.resolve();
+ if(loadingTask?.uid===user.uid)return loadingTask.promise;
+ const task={uid:user.uid,promise:null};loadingTask=task;lockForm();
+ task.promise=switchAccount(user).finally(()=>{if(loadingTask===task){loadingTask=null;lockForm()}});
+ return task.promise;
+}
+async function switchAccount(user){
+ const token=++session;clearTimeout(timer);loaded=false;loadedUid=null;dirty=false;lastSaved='';window.veyraCloudUser=null;gate.hidden=false;showStatus('Carregando seus registros…');cloud.textContent='Sincronizando…';window.veyraLoadingCloud=true;
+ try{
+  const ref=doc(db,'users',user.uid,'private','finance');
+  const result=await deadline(getDocFromServer(ref),20000,'O carregamento demorou demais. Confira a conexão e entre novamente.');
+  if(token!==session||auth.currentUser?.uid!==user.uid)return;
+  if(result.exists()){
+   const state=result.data()?.state;
+   if(!state||typeof state!=='object'||Array.isArray(state))throw new Error('Os dados na nuvem estão em formato inesperado. Nenhum registro foi sobrescrito.');
+   window.veyraBridge.load(state);lastSaved=JSON.stringify(window.veyraBridge.read());cloud.textContent='Salvo na nuvem';
+  }else{
+   const existing=initialLocal;
+   if((!initialOwner||initialOwner===user.uid)&&hasRecords(existing)&&window.confirm('Encontramos registros antigos neste navegador. Deseja vincular estes dados à sua conta?\n\nOK: importar os registros.\nCancelar: iniciar uma conta vazia.')){window.veyraBridge.load(existing);dirty=true;cloud.textContent='Ainda não sincronizado'}
+   else{window.veyraBridge.clear();dirty=true;cloud.textContent='Conta nova'}
+  }
+  // Só grava o cache depois de confirmar que os dados pertencem à sessão atual.
+  loadedUid=user.uid;window.veyraCloudUser=user.uid;loaded=true;
+  try{localStorage.setItem(cacheOwnerKey,user.uid)}catch(_){}
+  window.veyraBridge.persist();initialLocal=null;initialOwner=user.uid;
+  gate.hidden=true;showStatus('');if(dirty)writeNow();
+ }catch(err){if(token===session){console.error(err);loaded=false;loadedUid=null;gate.hidden=false;showStatus('Não foi possível carregar os dados da conta. '+errorMessage(err));cloud.textContent='Falha na conexão'}}
+ finally{if(token===session)window.veyraLoadingCloud=false}
+}
+initialLocal=window.veyraBridge.read();try{initialOwner=localStorage.getItem(cacheOwnerKey)}catch(_){}
+onAuthStateChanged(auth,user=>{
+ if(!user){session++;clearTimeout(timer);loaded=false;loadedUid=null;dirty=false;loadingTask=null;window.veyraCloudUser=null;window.veyraLoadingCloud=false;gate.hidden=false;cloud.textContent='Faça login';try{window.veyraBridge.clear()}catch(e){console.error(e)}if(!busy)showStatus('');lockForm();return}
+ ensureAccount(user);
+},err=>{console.error(err);showStatus(errorMessage(err))});
+document.getElementById('veyraLogout').onclick=async()=>{
+ try{if(dirty||saving){cloud.textContent='Salvando antes de sair…';await deadline(writeNow(),15000,'Não foi possível concluir o salvamento. Confira sua conexão.');if(dirty){alert('Seus dados ainda não foram enviados à nuvem. Confira sua conexão antes de sair.');return}}await signOut(auth)}catch(e){alert(errorMessage(e))}
+};
 window.addEventListener('online',()=>{if(dirty)writeNow()});
 window.addEventListener('pagehide',()=>{if(dirty&&auth.currentUser&&!saving)writeNow()});
 </script>
