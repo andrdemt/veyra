@@ -1045,13 +1045,22 @@ function v5Install(){const s=$('v5BudgetCat');if(s&&!s.options.length)s.innerHTM
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v5-read],[data-v5-chal],[data-v5-chal-del],[data-v5-goal-del],[data-v5-goal-check],[data-v5-install]');if(!b)return;if(b.dataset.v5Read)v5NotifyRead(b.dataset.v5Read);else if(b.dataset.v5Chal)v5ToggleChallenge(b.dataset.v5Chal,Number(b.dataset.v5Week));else if(b.dataset.v5ChalDel)v5RemoveChallenge(b.dataset.v5ChalDel);else if(b.dataset.v5GoalDel)v5RemoveGoal(b.dataset.v5GoalDel);else if(b.dataset.v5GoalCheck)v5ToggleGoal(b.dataset.v5GoalCheck);else if(b.dataset.v5Install)v5EditInstallment(b.dataset.v5Install)});
 
 // VEYRA 6: módulos locais. Mantém as chaves do formato 5 intactas.
-function v6Init(){
- const array=['v6Installments','v6Accounts','v6Trash','v6Transfers'];
- array.forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
- if(!data.v6Weekly||typeof data.v6Weekly!=='object')data.v6Weekly={limit:0};
- if(!data.v6Theme||typeof data.v6Theme!=='object')data.v6Theme={radius:20,density:'comfortable'};
- if(!data.v6Lock||typeof data.v6Lock!=='object')data.v6Lock={enabled:false};
- if(!data.v6Backups||!Array.isArray(data.v6Backups))data.v6Backups=[];
+for (const key of [
+  'v9Recurring',
+  'v9BoxTransfers',
+  'v9Journal'
+]) {
+  if (!Array.isArray(data[key])) {
+    data[key] = [];
+  }
+}
+
+if (!data.v9Allocation ||
+    typeof data.v9Allocation !== 'object') {
+  data.v9Allocation = {
+    reservePct: 10,
+    goalPct: 0
+  };
 }
 function v6Safe(s){return escapeHtml(String(s||''))}
 function v6Balance(){return amount(cents(data.cash)-data.v6Accounts.reduce((s,a)=>s+cents(a.balance),0))}
