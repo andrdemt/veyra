@@ -13,14 +13,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.cloudfunctions.net https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://firestore.googleapis.com wss://*.firebaseio.com wss://firestore.googleapis.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 
 <meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" name="viewport"/>
 <meta content="#0a1014" name="theme-color"/>
 <title>Veyra · Organize. Planeje. Evolua.</title>
 <style>
 :root{--accent:#27d397;--accent-rgb:39,211,151;--bg:#080e13;--surface:#121b22;--surface2:#18242c;--stroke:#273640;--text:#f3f7fa;--muted:#91a0ab;--danger:#f47c86;--warn:#e6bd77;--shadow:0 16px 35px rgba(0,0,0,.2);--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.hidden{display:none!important} .shell{max-width:650px;margin:0 auto;padding:0 18px}.sr-only{position:absolute;left:-10000px}
 .icon{width:20px;height:20px;display:inline-block;vertical-align:middle;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}.icon.sm{width:16px;height:16px}.icon.lg{width:25px;height:25px}
-.app-header{padding:calc(20px + env(safe-area-inset-top,0px)) 0 22px;background:linear-gradient(180deg,rgba(var(--accent-rgb),.095),transparent 90%)}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:860;font-size:18px;letter-spacing:-.65px}.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--accent);color:#081611;display:grid;place-items:center}.brand-mark svg{stroke-width:2.5}.top-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--stroke);color:var(--text)}.overline{letter-spacing:1.2px;font-size:11px;text-transform:uppercase;font-weight:800;color:var(--muted)}.eyebrow{margin-top:27px;color:var(--muted);font-size:14px}.page-title{font-size:27px;line-height:1.15;letter-spacing:-.8px;margin:6px 0 1px;font-weight:850}.page-sub{margin:8px 0 0;color:var(--muted);font-size:13px}
+.app-header{padding:calc(20px + env(safe-area-inset-top,0px)) 0 22px;background:linear-gradient(180deg,rgba(var(--accent-rgb),.095),transparent 90%)}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:860;font-size:18px;letter-spacing:-.65px}.brand-mark{width:36px;height:36px;border-radius:12px;background:rgba(var(--accent-rgb),.14);color:var(--accent);border:1px solid rgba(var(--accent-rgb),.38);display:grid;place-items:center}.brand-mark svg{stroke-width:2.5}.top-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--stroke);color:var(--text)}.overline{letter-spacing:1.2px;font-size:11px;text-transform:uppercase;font-weight:800;color:var(--muted)}.eyebrow{margin-top:27px;color:var(--muted);font-size:14px}.page-title{font-size:27px;line-height:1.15;letter-spacing:-.8px;margin:6px 0 1px;font-weight:850}.page-sub{margin:8px 0 0;color:var(--muted);font-size:13px}
 body.light{--bg:#f4f7f8;--surface:#ffffff;--surface2:#eff3f5;--stroke:#dae4ea;--text:#17232c;--muted:#647784;--shadow:0 8px 20px rgba(10,25,35,.04)}body.light .bottom-nav{background:rgba(255,255,255,.96)}body.light .entry-icon{background:rgba(var(--accent-rgb),.13)}body.light .nav-btn{color:#788b96}body.light .nav-btn.active{color:var(--accent)}
 .screen{display:none;animation:fadeIn .18s ease}.screen.active{display:block}@keyframes fadeIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:23px 0 12px}.section-head h2{margin:0;font-size:17px;letter-spacing:-.3px}.section-head button,.link-button{background:none;border:0;color:var(--accent);font-weight:750;display:flex;align-items:center;gap:4px;padding:5px}
 .card{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius);padding:18px;margin-bottom:13px;box-shadow:var(--shadow)}.card.soft{box-shadow:none}.card h3{font-size:15px;margin:0 0 4px;letter-spacing:-.25px}.card p{margin:6px 0;color:var(--muted);line-height:1.55}.balance-card{background:linear-gradient(125deg,rgba(var(--accent-rgb),.19),rgba(var(--accent-rgb),.045) 56%,transparent),var(--surface);border-color:rgba(var(--accent-rgb),.25);padding:23px;overflow:hidden;position:relative}.balance-card:after{content:"";position:absolute;right:-65px;top:-80px;width:205px;height:205px;border:30px solid rgba(var(--accent-rgb),.055);border-radius:50%;pointer-events:none}.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}.end{display:flex;align-items:center;gap:7px}.money-xl{font-size:35px;font-weight:860;letter-spacing:-1.35px;margin:14px 0 16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.money-large{font-size:25px;font-weight:820;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.accent{color:var(--accent)}.danger-text{color:var(--danger)}.muted{color:var(--muted)}.small{font-size:12px}.micro{font-size:11px}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat-card{border-radius:18px;background:var(--surface);border:1px solid var(--stroke);padding:16px}.stat-card strong{display:block;font-size:18px;line-height:1.3;letter-spacing:-.3px;margin:7px 0}.stat-icon{border-radius:11px;width:33px;height:33px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.13);color:var(--accent);margin-bottom:13px}
@@ -157,7 +157,7 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){.btn,.card,.sheet,.screen.active{transition:none!important;animation:none!important}}
 
 #home .stat-grid,#home .v10-legacy-stat-head{display:none!important}
-:root{--bg:#0e1010;--surface:#181b1a;--surface2:#202523;--stroke:#303633;--text:#f3f5ef;--muted:#a2aaa4;--radius:18px;--shadow:none}body.light{--bg:#f3f5f4;--surface:#fff;--surface2:#edf2ef;--stroke:#d6e0dc;--text:#18231e;--muted:#5c6c64}body{font-size:14px;letter-spacing:-.13px;padding-bottom:30px}.card,.stat-card{box-shadow:none;border:1px solid var(--stroke);border-radius:18px}.card{padding:17px;margin-bottom:12px}.balance-card{background:var(--surface)!important;position:relative;overflow:hidden}.balance-card:before,.v11-hero:before,.v11-day-card:before{content:'';display:block;width:46px;height:3px;border-radius:8px;background:var(--accent);margin-bottom:12px}.v11-hero,.v11-day-card{position:relative}.app-header{background:var(--bg)!important;border-bottom:1px solid var(--stroke);box-shadow:none}.brand,.side-title{font-weight:700}.side-item{font-weight:560;min-height:44px}.side-item .icon{width:19px}.money-xl{font-size:34px;line-height:1.2;font-weight:760;letter-spacing:-1.4px}.money-large{font-weight:750}.btn{font-weight:650;border-radius:12px;min-height:44px}.btn.sm{font-size:12px;min-height:40px;padding:8px 12px}.section-head{gap:8px;flex-wrap:wrap}.section-head h2{font-size:20px;font-weight:700}.card h3{font-weight:700;font-size:16px}.flex>*{min-width:0}.v11-grow{flex:1;min-width:0;overflow-wrap:anywhere}.v11-line{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--stroke);flex-wrap:wrap}.v11-line:last-child{border-bottom:0}.v11-line small,.v11-kpis small{display:block;color:var(--muted);font-size:11px}.v11-line strong{font-weight:650}.v11-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.v11-kpis>div{background:var(--surface2);border-radius:12px;padding:10px;min-width:0}.v11-kpis strong{display:block;font-size:clamp(12px,3.6vw,18px);margin-top:6px;overflow-wrap:anywhere}.v11-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#e8b86d;flex:none}.v11-dot.income{background:var(--accent)}.v11-dot.event{background:#9ca9ff}.v11-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:15px 0;text-align:center}.v11-calendar>small{font-size:10px;color:var(--muted);padding-bottom:5px}.v11-day{border:0;background:transparent;color:var(--text);border-radius:12px;min-height:44px;padding:5px 0;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}.v11-day.selected{background:var(--text);color:var(--bg)}.v11-day span{height:10px;display:flex;gap:3px;margin-top:3px}.v11-tabs{display:flex;gap:5px;overflow:auto;background:var(--surface);border:1px solid var(--stroke);border-radius:99px;padding:4px;margin:0 0 14px;scrollbar-width:none}.v11-tabs button{border:0;background:none;color:var(--muted);white-space:nowrap;border-radius:99px;padding:9px 12px;font-weight:650;flex:1}.v11-tabs button.active{color:var(--bg);background:var(--text)}.v11-tab-hidden{display:none!important}.v11-budget,.v11-compare-row{padding:13px 0;border-bottom:1px solid var(--stroke)}.v11-budget .progress,.v11-compare-row .progress{margin:8px 0}.v11-out{background:var(--danger)!important}.v11-goal-card{border-top:3px solid var(--v11cover)!important}.v11-goal-actions,.v11-theme-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.v11-details{margin-top:12px}.v11-details>summary{cursor:pointer;padding:8px 0;font-weight:650}.v11-level{width:66px;height:66px;border-radius:50%;background:var(--accent);color:#0c1610;display:grid;place-items:center;font-weight:800;font-size:28px;flex:none}.v11-hero .progress{margin:15px 0 8px}#v11Toast{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:200;width:min(90vw,420px);background:var(--text);color:var(--bg);padding:13px 15px;border-radius:14px;font-size:13px;box-shadow:0 8px 24px #0003;transition:opacity .2s,transform .2s}#v11Toast.on{opacity:1;transform:translate(-50%,0)}#entrySplash .splashLogo{background:var(--surface);color:var(--accent);border:1px solid var(--stroke);border-radius:24px;box-shadow:0 0 36px rgba(var(--accent-rgb),.14)}#entrySplash strong{font-weight:650;letter-spacing:1.2px}.progress span{transition:width .5s ease}.overlay.open .sheet{animation:v11slide .25s ease both}@keyframes v11slide{from{transform:translateY(28px);opacity:.65}to{transform:translateY(0);opacity:1}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.side-menu{overflow:auto}.v11money{white-space:nowrap}.v11-goal-actions .btn{flex:1}.v11-day-card .progress{margin:12px 0}.v11-kpis .v11money{white-space:normal}
+:root{--bg:#0e1010;--surface:#181b1a;--surface2:#202523;--stroke:#303633;--text:#f3f5ef;--muted:#a2aaa4;--radius:18px;--shadow:none}body.light{--bg:#f3f5f4;--surface:#fff;--surface2:#edf2ef;--stroke:#d6e0dc;--text:#18231e;--muted:#5c6c64}body{font-size:14px;letter-spacing:-.13px;padding-bottom:30px}.card,.stat-card{box-shadow:none;border:1px solid var(--stroke);border-radius:18px}.card{padding:17px;margin-bottom:12px}.balance-card{background:var(--surface)!important;position:relative;overflow:hidden}.balance-card:before,.v11-hero:before,.v11-day-card:before{content:'';display:block;width:46px;height:3px;border-radius:8px;background:var(--accent);margin-bottom:12px}.v11-hero,.v11-day-card{position:relative}.app-header{background:var(--bg)!important;border-bottom:1px solid var(--stroke);box-shadow:none}.brand,.side-title{font-weight:700}.side-item{font-weight:560;min-height:44px}.side-item .icon{width:19px}.money-xl{font-size:34px;line-height:1.2;font-weight:760;letter-spacing:-1.4px}.money-large{font-weight:750}.btn{font-weight:650;border-radius:12px;min-height:44px}.btn.sm{font-size:12px;min-height:40px;padding:8px 12px}.section-head{gap:8px;flex-wrap:wrap}.section-head h2{font-size:20px;font-weight:700}.card h3{font-weight:700;font-size:16px}.flex>*{min-width:0}.v11-grow{flex:1;min-width:0;overflow-wrap:anywhere}.v11-line{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--stroke);flex-wrap:wrap}.v11-line:last-child{border-bottom:0}.v11-line small,.v11-kpis small{display:block;color:var(--muted);font-size:11px}.v11-line strong{font-weight:650}.v11-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.v11-kpis>div{background:var(--surface2);border-radius:12px;padding:10px;min-width:0}.v11-kpis strong{display:block;font-size:clamp(12px,3.6vw,18px);margin-top:6px;overflow-wrap:anywhere}.v11-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#e8b86d;flex:none}.v11-dot.income{background:var(--accent)}.v11-dot.event{background:#9ca9ff}.v11-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:15px 0;text-align:center}.v11-calendar>small{font-size:10px;color:var(--muted);padding-bottom:5px}.v11-day{border:0;background:transparent;color:var(--text);border-radius:12px;min-height:44px;padding:5px 0;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}.v11-day.selected{background:var(--text);color:var(--bg)}.v11-day span{height:10px;display:flex;gap:3px;margin-top:3px}.v11-tabs{display:flex;gap:5px;overflow:auto;background:var(--surface);border:1px solid var(--stroke);border-radius:99px;padding:4px;margin:0 0 14px;scrollbar-width:none}.v11-tabs button{border:0;background:none;color:var(--muted);white-space:nowrap;border-radius:99px;padding:9px 12px;font-weight:650;flex:1}.v11-tabs button.active{color:var(--bg);background:var(--text)}.v11-tab-hidden{display:none!important}.v11-budget,.v11-compare-row{padding:13px 0;border-bottom:1px solid var(--stroke)}.v11-budget .progress,.v11-compare-row .progress{margin:8px 0}.v11-out{background:var(--danger)!important}.v11-goal-card{border-top:3px solid var(--v11cover)!important}.v11-goal-actions,.v11-theme-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.v11-details{margin-top:12px}.v11-details>summary{cursor:pointer;padding:8px 0;font-weight:650}.v11-level{width:66px;height:66px;border-radius:50%;background:var(--accent);color:#0c1610;display:grid;place-items:center;font-weight:800;font-size:28px;flex:none}.v11-hero .progress{margin:15px 0 8px}#v11Toast{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:200;width:min(90vw,420px);background:var(--text);color:var(--bg);padding:13px 15px;border-radius:14px;font-size:13px;box-shadow:0 8px 24px #0003;transition:opacity .2s,transform .2s}#v11Toast.on{opacity:1;transform:translate(-50%,0)}#entrySplash .splashLogo{background:rgba(var(--accent-rgb),.14);color:var(--accent);border:1px solid rgba(var(--accent-rgb),.38);border-radius:24px;box-shadow:0 0 36px rgba(var(--accent-rgb),.14)}#entrySplash strong{font-weight:650;letter-spacing:1.2px}.progress span{transition:width .5s ease}.overlay.open .sheet{animation:v11slide .25s ease both}@keyframes v11slide{from{transform:translateY(28px);opacity:.65}to{transform:translateY(0);opacity:1}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.side-menu{overflow:auto}.v11money{white-space:nowrap}.v11-goal-actions .btn{flex:1}.v11-day-card .progress{margin:12px 0}.v11-kpis .v11money{white-space:normal}
 .brand-mark .icon{width:25px;height:25px}#entrySplash .splashLogo .icon{width:49px;height:49px}
 
 /* Veyra 2.3 — cabeçalho e início simplificados */
@@ -202,6 +202,7 @@ body{overflow-x:hidden}
 
 /* Veyra: ajustes de visualização sem remover dados salvos */
 .veyra-removed{display:none!important}.veyra-boxes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:12px 0 20px}.veyra-boxes-grid>.card{margin:0;min-width:0}.veyra-report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 0}.veyra-report-kpis>div{min-width:0;background:var(--surface2);padding:12px;border-radius:12px}.veyra-report-kpis small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.veyra-report-kpis strong{font-size:clamp(12px,2.5vw,17px);overflow-wrap:anywhere}.veyra-trend svg{width:100%;height:145px;display:block;margin-top:16px}.veyra-chart-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:12px}.veyra-bars{display:flex;align-items:end;gap:8px;overflow-x:auto;padding:20px 0 12px;min-height:165px}.veyra-pair{flex:1;min-width:34px;max-width:85px;text-align:center}.veyra-columns{height:115px;display:flex;align-items:end;justify-content:center;gap:4px;border-bottom:1px solid var(--stroke)}.veyra-columns span{display:block;width:34%;border-radius:5px 5px 0 0;min-height:3px}.veyra-pair small{display:block;margin-top:8px;font-size:10px;color:var(--muted);white-space:nowrap}.veyra-report-details{margin-top:12px}.veyra-report-details summary{cursor:pointer;font-weight:650}.screen#insights>.card{max-width:100%}#v11Toast{font-size:14px!important;font-weight:650!important;text-align:center;border:1px solid var(--accent);width:min(92vw,460px)!important;z-index:9999!important}@media(max-width:540px){.veyra-report-kpis{gap:6px}.veyra-report-kpis>div{padding:10px 7px}.veyra-boxes-grid{grid-template-columns:1fr}.veyra-bars{gap:5px}.veyra-pair{min-width:39px}.veyra-trend svg{height:120px}}
+.profile-access{border-radius:50%;overflow:hidden;font-weight:800;color:var(--accent);background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.35);padding:0}.profile-access img{width:100%;height:100%;object-fit:cover;display:block}.profile-photo-wrap{display:flex;align-items:center;gap:14px;padding:12px 0 4px}.profile-photo-preview{width:66px;height:66px;flex:none;border-radius:50%;object-fit:cover;background:var(--surface2);border:1px solid var(--stroke);display:block}.profile-photo-preview:not([src]),.profile-photo-preview[src=""]{visibility:hidden}.profile-photo-wrap p{margin:4px 0 8px}.profile-photo-wrap .link-button{font-size:12px;margin-top:4px}
 </style>
 </head><body>
 <style>
@@ -210,349 +211,6 @@ body{overflow-x:hidden}
 #veyraAuth[hidden]{display:none!important}#veyraAuth .va-card{width:min(100%,390px);background:#181b1a;border:1px solid #303633;border-radius:25px;padding:28px 23px;box-shadow:0 24px 90px #0005}#veyraAuth .va-mark{height:56px;width:56px;border-radius:19px;display:grid;place-items:center;background:#27d397;color:#06150f;font-weight:900;font-size:30px;margin-bottom:19px}#veyraAuth h1{font-size:29px;letter-spacing:-1px;margin:0 0 5px}#veyraAuth p{color:#a2aaa4;font-size:13px;line-height:1.5;margin:0 0 18px}#veyraAuth label{display:block;color:#cdd6d0;font-size:12px;font-weight:700;margin:14px 0 6px}#veyraAuth input{width:100%;padding:13px 14px;border:1px solid #39443f;border-radius:12px;background:#202523;color:white;font:inherit;font-size:15px;outline:none}#veyraAuth input:focus{border-color:#27d397}#veyraAuth button{width:100%;min-height:45px;border-radius:13px;border:0;background:#27d397;color:#07170f;font:inherit;font-weight:750;margin-top:16px;cursor:pointer}#veyraAuth button:disabled{opacity:.5}#veyraAuth .va-alt{color:#bfcfc5;background:transparent;border:1px solid #39443f;margin-top:9px}#veyraAuth #vaStatus{font-size:12px;color:#e6bd77;margin-top:14px;white-space:pre-wrap}#veyraAuth .va-caption{font-size:11px;margin:15px 0 0;color:#87978d}#veyraAuth .va-off{display:none}#veyraAuth .va-on{display:block}
 #veyraCloudStatus{font-size:11px;color:#a2aaa4;max-width:170px;text-align:right}#veyraLogout{background:transparent;color:var(--muted);border:1px solid var(--stroke);padding:6px 12px;border-radius:9px}
 </style>
-
-<!-- VEYRA RESPONSIVE REFRESH · desktop + mobile -->
-<style id="veyra-responsive-refresh">
-:root{
-  --bg:#090f13;
-  --surface:#111a20;
-  --surface2:#17232a;
-  --stroke:rgba(148,169,179,.16);
-  --accent:#2bd39a;
-  --accent-rgb:43,211,154;
-  --text:#f2f7f5;
-  --muted:#91a39f;
-  --shadow:0 12px 32px rgba(0,0,0,.16);
-  --radius:19px;
-}
-html{scroll-padding-top:100px}
-body{
-  background:
-    radial-gradient(900px 500px at 85% -15%,rgba(var(--accent-rgb),.075),transparent 60%),
-    var(--bg);
-  color:var(--text);
-  letter-spacing:.005em;
-}
-button,input,select,textarea{font-family:inherit}
-button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.card,.stat-card,.settings-quick,.settings-accordion{
-  border-color:var(--stroke);
-  box-shadow:0 8px 26px rgba(0,0,0,.10);
-}
-.card{border-radius:20px}
-.card h3{letter-spacing:-.35px}
-.section-head{margin-top:25px}
-.section-head h2{font-size:16px;letter-spacing:-.35px;font-weight:780}
-.btn{border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
-.btn:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
-.btn.secondary,.btn.ghost{box-shadow:none}
-.field{min-height:46px;border-radius:13px;font-size:15px}
-.field:focus{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.11)}
-.progress{height:8px}
-.tag{letter-spacing:.02em}
-
-/* Auth screen */
-#veyraAuth{
-  background:
-    radial-gradient(ellipse at 50% 5%,rgba(43,211,154,.12),transparent 42%),
-    #080e12;
-  padding:clamp(18px,4vw,42px);
-}
-#veyraAuth .va-card{
-  width:min(100%,420px);
-  padding:clamp(24px,4vw,34px);
-  border-radius:26px;
-  border-color:rgba(160,185,174,.17);
-  background:linear-gradient(155deg,#17211f 0%,#111817 65%,#101615 100%);
-  box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 0 1px rgba(43,211,154,.025);
-}
-#veyraAuth .va-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#37e2a9,#1fbd88);box-shadow:0 9px 25px rgba(43,211,154,.16)}
-#veyraAuth h1{font-size:30px;letter-spacing:-1.15px}
-#veyraAuth p{line-height:1.6}
-#veyraAuth input{min-height:49px;border-radius:13px;background:#1b2522;border-color:#35443d;font-size:16px}
-#veyraAuth button{min-height:48px;border-radius:13px;margin-top:15px}
-#veyraAuth button:hover{filter:brightness(1.06);transform:translateY(-1px)}
-#veyraAuth .va-alt{margin-top:9px}
-#veyraAuth #vaStatus{line-height:1.55}
-
-/* Drawer / shared navigation */
-.side-menu{
-  background:linear-gradient(180deg,#121d21 0%,#0e171b 100%);
-  border-right:1px solid var(--stroke);
-}
-.side-title{font-size:21px;letter-spacing:-.8px;font-weight:850}
-.side-title::before{
-  content:"V";
-  display:inline-grid;
-  place-items:center;
-  width:38px;height:38px;
-  margin-right:9px;
-  border-radius:12px;
-  color:#06150f;
-  background:linear-gradient(145deg,#39e3ae,#1dbb87);
-  font-size:21px;font-weight:950;
-  vertical-align:middle;
-}
-.side-item{min-height:46px;border:1px solid transparent;font-size:13px;letter-spacing:.005em}
-.side-item:hover{background:rgba(var(--accent-rgb),.075);border-color:rgba(var(--accent-rgb),.12)}
-.side-item.active{background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.18);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
-.side-shade{backdrop-filter:blur(3px)}
-
-/* Desktop: fixed sidebar + wide workspace */
-@media(min-width:1024px){
-  body{padding-bottom:28px}
-  .side-menu{
-    width:264px;
-    padding:30px 17px 22px;
-    transform:none;
-    box-shadow:none;
-    display:flex;
-    flex-direction:column;
-    gap:5px;
-  }
-  .side-title{display:flex;align-items:center;padding:2px 10px 28px;white-space:nowrap}
-  .side-title::before{flex:none}
-  .side-title button{display:none!important}
-  .side-item{padding:12px 14px;border-radius:13px;margin:2px 0}
-  .side-menu::after{
-    content:"Seu dinheiro, no seu controle.";
-    display:block;
-    margin-top:auto;
-    padding:18px 10px 5px;
-    border-top:1px solid var(--stroke);
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.5;
-  }
-  .side-shade{display:none!important}
-  .menu-trigger{display:none!important}
-  .app-header{
-    position:sticky;top:0;z-index:50;
-    width:calc(100% - 264px);
-    margin-left:264px;
-    padding:18px clamp(28px,3vw,48px) 20px;
-    background:rgba(9,15,19,.91)!important;
-    border-bottom:1px solid var(--stroke);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
-  }
-  .app-header .shell{
-    width:100%;max-width:1480px;margin:0 auto;padding:0;
-  }
-  .app-header .topbar{max-width:1480px}
-  .app-header .topbar .brand{margin-right:auto}
-  .app-header .topbar .top-icon{margin-left:8px!important}
-  .app-header.home-header #greeting{
-    margin-top:16px;font-size:12px;line-height:1.3;
-    letter-spacing:1.15px;text-transform:uppercase;color:var(--accent);
-  }
-  .app-header.home-header #pageTitle{
-    margin-top:7px;font-size:clamp(25px,2.1vw,32px);
-    line-height:1.18;letter-spacing:-1px;font-weight:820;color:var(--text);
-  }
-  .app-header.home-header #pageSubtitle{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
-  main.shell{
-    width:calc(100% - 264px);max-width:none;
-    margin:0 0 0 264px;
-    padding:28px clamp(28px,3vw,48px) 64px;
-  }
-  #v10HomeModules{
-    display:grid!important;
-    grid-template-columns:repeat(12,minmax(0,1fr));
-    align-items:stretch;gap:18px;
-  }
-  #v10HomeModules>.v10-home-module{min-width:0;margin:0}
-  #v10HomeModules>#v5HomeBalanceWrap{grid-column:span 7}
-  #v10HomeModules>#v24Actions{
-    grid-column:span 5;
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    align-content:center;gap:12px;margin:0;padding:18px;
-    border:1px solid var(--stroke);border-radius:20px;background:var(--surface);
-  }
-  #home #v24Actions button{
-    min-width:0;min-height:94px;padding:13px 8px;
-    border:1px solid var(--stroke);border-radius:16px;
-    background:var(--surface2);color:var(--text);
-    font-size:13px;font-weight:720;
-  }
-  #home #v24Actions button:hover{border-color:rgba(var(--accent-rgb),.4);background:rgba(var(--accent-rgb),.08);transform:translateY(-2px)}
-  #home #v24Actions button span{width:42px;height:42px;border-radius:14px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.12)}
-  #v10HomeModules>#v24Overview{
-    grid-column:span 6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;
-  }
-  #home #v24Overview button{
-    min-height:132px;padding:17px;border-radius:18px;
-    background:var(--surface);border-color:var(--stroke);
-    box-shadow:0 8px 22px rgba(0,0,0,.08);
-  }
-  #home #v24Overview button:hover{border-color:rgba(var(--accent-rgb),.38);transform:translateY(-2px)}
-  #home #v24Overview button strong{font-size:clamp(17px,1.6vw,22px)}
-  #v10HomeModules>#v24Favorite{grid-column:span 6;min-width:0}
-  #v10HomeModules>#v5HomeSummaryWrap{grid-column:span 6;min-width:0}
-  #v10HomeModules>#v5HomeBillsWrap{grid-column:1/-1;min-width:0}
-  #v10HomeModules>#v5HomeForecastWrap{grid-column:1/-1;min-width:0}
-  #v10HomeModules>#v5HomeActivityWrap{grid-column:1/-1;min-width:0}
-  #v5HomeBalanceWrap .balance-card{
-    height:100%;min-height:225px;padding:25px 28px;
-    display:flex;flex-direction:column;justify-content:space-between;
-  }
-  #v5HomeBalanceWrap .money-xl{font-size:clamp(38px,3.7vw,49px);margin:15px 0}
-  #v5HomeBalanceWrap .v24-summary-in{margin-top:19px!important}
-  #v5HomeBalanceWrap .v24-summary-in .report-mini{gap:10px}
-  #v5HomeBalanceWrap .v24-summary-in .report-mini>div{padding:11px 13px;border-radius:13px;background:var(--surface2)}
-  #v24Favorite .card{height:calc(100% - 40px);display:flex;align-items:center}
-  #v24Favorite .v24-fav-body{width:100%;min-height:90px}
-  #v5HomeActivityWrap .card{margin-bottom:0}
-  .screen:not(#home){max-width:1280px;margin:0 auto}
-  #debtCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  #debtCards>*{min-width:0;margin:0}
-  .fixedBillList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .fixedBillList>*{min-width:0}
-  .veyra-boxes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .settings-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .fab{right:32px;bottom:28px}
-  .bottom-nav{display:none!important}
-}
-
-/* Tablet: drawer navigation, roomy two-column dashboard */
-@media(min-width:620px) and (max-width:1023px){
-  .shell{max-width:850px;padding-left:24px;padding-right:24px}
-  .app-header{padding:22px 0 18px}
-  .app-header .shell{max-width:850px;padding:0 24px}
-  main.shell{max-width:850px;padding:20px 24px 42px}
-  #v10HomeModules{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-  #v10HomeModules>.v10-home-module{min-width:0;margin:0}
-  #v10HomeModules>#v5HomeBalanceWrap,#v10HomeModules>#v24Actions,#v10HomeModules>#v5HomeActivityWrap{grid-column:1/-1}
-  #v10HomeModules>#v24Overview,#v10HomeModules>#v24Favorite,#v10HomeModules>#v5HomeSummaryWrap,#v10HomeModules>#v5HomeBillsWrap,#v10HomeModules>#v5HomeForecastWrap{grid-column:span 1}
-  #home #v24Actions{grid-template-columns:repeat(4,minmax(0,1fr));padding:13px;gap:9px}
-  #home #v24Actions button{min-height:83px;font-size:12px}
-  #home #v24Overview{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #debtCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .veyra-boxes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-/* Mobile + tablet navigation */
-@media(max-width:1023px){
-  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
-  .side-menu{
-    z-index:90;
-    width:min(320px,88vw);
-    transform:translateX(-105%);
-    padding:calc(22px + env(safe-area-inset-top,0px)) 16px 22px;
-    box-shadow:18px 0 55px rgba(0,0,0,.42);
-  }
-  .side-menu.open{transform:translateX(0)}
-  .side-title{padding:5px 8px 24px}
-  .side-title button{display:grid;place-items:center;float:none!important;margin-left:auto}
-  .side-item{min-height:48px}
-  .side-shade{z-index:85}
-  .side-shade.open{display:block}
-  .menu-trigger{display:grid;width:40px;height:40px;border-radius:13px}
-  .app-header{width:100%;margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) 0 16px;position:relative}
-  .app-header .shell{width:100%;max-width:820px;margin:0 auto;padding:0 20px}
-  .app-header .topbar{gap:10px}
-  .app-header .brand{font-size:17px}
-  .app-header .top-icon{width:38px;height:38px}
-  .app-header.home-header #greeting{font-size:12px;margin-top:20px;letter-spacing:.25px;color:var(--muted)}
-  .app-header.home-header #pageTitle{font-size:clamp(22px,5.6vw,27px);line-height:1.16;letter-spacing:-.75px;margin-top:5px}
-  .app-header.home-header #pageSubtitle{display:block;font-size:12px;margin-top:6px}
-  main.shell{width:100%;max-width:820px;margin:0 auto;padding:16px 20px 35px}
-  .bottom-nav{
-    display:block!important;left:0;right:0;bottom:0;z-index:80;
-    padding:7px 0 calc(6px + env(safe-area-inset-bottom,0px));
-    background:rgba(12,19,23,.94);
-    border-top:1px solid var(--stroke);
-    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  }
-  .nav-items{width:100%;max-width:820px;margin:0 auto;padding:0 9px;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
-  .nav-btn{min-width:0;min-height:51px;padding:5px 2px;font-size:10px;gap:4px;border-radius:12px}
-  .nav-btn .icon{width:19px;height:19px}
-  .nav-btn.active{background:rgba(var(--accent-rgb),.085)}
-  .fab{bottom:calc(88px + env(safe-area-inset-bottom,0px));right:18px}
-  .v7-add-button{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
-  .overlay{padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
-  .sheet{width:100%;max-height:92dvh;border-radius:23px 23px 16px 16px}
-  .sheet-body{padding:16px 17px 22px}
-}
-
-/* Phone layout */
-@media(max-width:619px){
-  .shell{padding-left:16px;padding-right:16px}
-  .app-header .shell{padding-left:16px;padding-right:16px}
-  main.shell{padding:14px 16px 28px}
-  #v10HomeModules{display:grid!important;grid-template-columns:minmax(0,1fr);gap:13px}
-  #v10HomeModules>.v10-home-module{grid-column:1/-1!important;min-width:0;margin:0}
-  #home #v24Actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0;margin:1px 0 2px;background:transparent;border:0}
-  #home #v24Actions button{min-width:0;min-height:77px;padding:8px 3px;border-radius:14px;background:var(--surface);border:1px solid var(--stroke);font-size:11px;gap:6px}
-  #home #v24Actions button span{width:38px;height:38px;border-radius:12px}
-  #home #v24Overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
-  #home #v24Overview button{min-width:0;min-height:112px;padding:12px;border-radius:16px;gap:5px}
-  #home #v24Overview button strong{font-size:clamp(14px,4.2vw,18px);overflow-wrap:anywhere}
-  #home #v24Overview button small{font-size:10px}
-  #v5HomeBalanceWrap .balance-card{padding:18px;min-height:0}
-  #v5HomeBalanceWrap .money-xl{font-size:clamp(29px,8vw,37px);letter-spacing:-1px;margin:12px 0}
-  #v5HomeBalanceWrap .v24-summary-in{margin-top:14px!important}
-  #v5HomeBalanceWrap .v24-summary-in .report-mini{gap:8px}
-  #v5HomeBalanceWrap .v24-summary-in .report-mini>div{padding:10px 9px;border-radius:12px}
-  #v5HomeBalanceWrap .v24-summary-in #homeIncome,#v5HomeBalanceWrap .v24-summary-in #homeExpense{font-size:clamp(13px,4vw,17px)}
-  #v24Favorite .card{padding:15px}
-  .card{padding:15px;margin-bottom:10px;border-radius:17px}
-  .stat-grid{gap:9px}
-  .stat-card{padding:13px;border-radius:15px}
-  .stat-card strong{font-size:16px;overflow-wrap:anywhere}
-  .section-head{margin:20px 0 10px;gap:8px}
-  .section-head h2{font-size:15px}
-  .section-head .btn{min-height:36px}
-  .money-large{font-size:22px}
-  .entry-sum{min-width:72px;font-size:12px}
-  .entry-icon{width:36px;height:36px}
-  .form-cols,.v5grid,.v6layout,.v9-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .field{font-size:16px;min-width:0}
-  .actions-row{gap:8px}
-  .actions-row .btn{padding:10px 8px;font-size:12px}
-  .report-mini{gap:9px}
-  .report-mini strong{font-size:15px}
-  .settings-quick-grid{gap:8px}
-  .settings-quick{min-height:96px;padding:12px}
-  .settings-accordion>summary{padding:15px 13px}
-  .settings-accordion-content{padding:13px}
-  .v11-kpis{gap:6px}
-  .v11-kpis>div{padding:9px 7px}
-  .v11-kpis strong{font-size:13px}
-  .veyra-report-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .chart-line{grid-template-columns:75px minmax(0,1fr) 65px;gap:6px}
-  .sheet-header{padding:14px 16px}
-  .sheet-title{font-size:16px}
-  .chat-body{padding:14px 12px}
-  .chat-controls{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
-}
-
-@media(max-width:380px){
-  .app-header .top-icon{width:35px;height:35px}
-  .app-header .brand{font-size:16px;gap:7px}
-  .brand-mark{width:33px;height:33px}
-  .nav-btn{font-size:9px}
-  .nav-btn .icon{width:18px;height:18px}
-  #home #v24Actions button{font-size:10px}
-  #home #v24Overview button{padding:10px}
-  .form-cols,.v5grid,.v6layout,.v9-grid{grid-template-columns:minmax(0,1fr)}
-  .actions-row{flex-wrap:wrap}
-  .actions-row .btn{flex:1 1 42%}
-}
-
-body.light{
-  background:radial-gradient(900px 500px at 85% -15%,rgba(var(--accent-rgb),.07),transparent 60%),var(--bg);
-}
-body.light .side-menu{background:linear-gradient(180deg,#fff 0%,#f5f8f8 100%)}
-body.light .app-header{background:rgba(244,247,248,.92)!important}
-body.light .bottom-nav{background:rgba(255,255,255,.94)}
-body.light #home #v24Actions button{background:var(--surface)}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-</style>
-
 <div id="veyraAuth" role="dialog" aria-modal="true" aria-label="Acessar Veyra">
  <div class="va-card"><div class="va-mark">V</div><h1>Veyra<span style="color:#27d397">.</span></h1><p id="vaTitle">Seu dinheiro, no seu controle.</p>
   <form id="vaForm" autocomplete="on"><label for="vaUser">Nome de usuário</label><input id="vaUser" name="username" type="text" minlength="3" maxlength="25" autocapitalize="none" spellcheck="false" autocomplete="username" pattern="[a-zA-Z0-9_]{3,25}" placeholder="Seu nick" required>
@@ -587,131 +245,10 @@ body.light #home #v24Actions button{background:var(--surface)}
 <symbol id="i-veyra" viewBox="0 0 100 100"><path d="M13 22H35L51 61L67 22H89L59 84H43Z" fill="currentColor" stroke="none"/><path d="M73 8L78 17L87 22L78 27L73 36L68 27L59 22L68 17Z" fill="currentColor" stroke="none" opacity=".65"/></symbol></defs></svg>
 <div aria-hidden="true" id="entrySplash"><div class="splashLogo"><svg class="icon lg"><use href="#i-veyra"></use></svg></div><strong>Veyra</strong><span class="muted">Organize. Planeje. Evolua.</span></div>
 <div class="editor-banner hidden" id="editorBanner"><div class="flex"><strong>● MODO EDITOR ATIVO</strong><span class="small">Alterações ainda não confirmadas</span></div><div class="actions-row" style="margin-top:8px"><button class="btn" onclick="exitEditor(true)" type="button">Salvar e sair</button><button class="btn cancel" onclick="exitEditor(false)" type="button">Sair e cancelar</button></div></div>
-<div class="side-shade" id="sideShade" onclick="toggleMenu(false)"></div>
-<aside aria-label="Menu lateral" class="side-menu" id="sideMenu">
-  <div class="side-title">Veyra <button class="tiny-action" onclick="toggleMenu(false)" aria-label="Fechar menu">✕</button></div>
-  <div class="vd-side-label">ESPAÇO FINANCEIRO</div>
-  <button class="side-item active" data-side="home" onclick="sideGo('home')"><svg class="icon"><use href="#i-home"></use></svg><span>Visão geral</span></button>
-  <button class="side-item" data-side="transactions" onclick="sideGo('transactions')"><svg class="icon"><use href="#i-list"></use></svg><span>Movimentações</span></button>
-  <button class="side-item" data-side="debts" onclick="sideGo('debts')"><svg class="icon"><use href="#i-credit"></use></svg><span>Contas</span></button>
-  <button class="side-item" data-side="caixinha" onclick="sideGo('caixinha')"><svg class="icon"><use href="#i-target"></use></svg><span>Caixinhas e metas</span></button>
-  <button class="side-item" data-side="insights" onclick="sideGo('insights')"><svg class="icon"><use href="#i-spark"></use></svg><span>Relatórios</span></button>
-  <div class="vd-side-bottom">
-    <div class="vd-side-note"><span class="vd-live-dot"></span><div><strong>Seu controle financeiro</strong><small>Organize. Planeje. Evolua.</small></div></div>
-    <button class="side-item" data-side="settings" onclick="sideGo('settings')"><svg class="icon"><use href="#i-settings"></use></svg><span>Configurações</span></button>
-  </div>
-</aside>
-<header class="app-header home-header">
-  <div class="shell">
-    <div class="topbar vd-topbar">
-      <button aria-label="Abrir menu" class="menu-trigger" onclick="toggleMenu(true)">☰</button>
-      <div class="brand"><span class="brand-mark"><svg class="icon lg"><use href="#i-veyra"></use></svg></span> Veyra</div>
-      <label class="vd-searchbox" aria-label="Buscar movimentações">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-        <input id="vdSearchInput" type="search" placeholder="Buscar movimentações..." oninput="vdRenderDashboard()" autocomplete="off">
-        <kbd>⌘ K</kbd>
-      </label>
-      <button class="vd-add-button" type="button" onclick="v7AddMenu()"><span>＋</span> Adicionar</button>
-      <button aria-label="Abrir assistente Veyra" class="top-icon" onclick="openAssistant()" title="Assistente"><svg class="icon"><use href="#i-robot"></use></svg></button>
-      <button aria-label="Configurações" class="top-icon" onclick="goto('settings')" title="Configurações"><svg class="icon"><use href="#i-settings"></use></svg></button>
-      <button class="vd-avatar" type="button" id="vdAvatar" onclick="goto('settings')" aria-label="Abrir perfil">V</button>
-    </div>
-    <div class="eyebrow" id="greeting">Bom dia!</div>
-    <h1 class="page-title" id="pageTitle">Seu dinheiro em ordem.</h1>
-    <div class="page-sub" id="pageSubtitle">Uma visão simples do que importa.</div>
-  </div>
-</header>
+<div class="side-shade" id="sideShade" onclick="toggleMenu(false)"></div><aside aria-label="Menu lateral" class="side-menu" id="sideMenu"><div class="side-title">Veyra <button class="tiny-action" onclick="toggleMenu(false)" style="float:right">✕</button></div><button class="side-item" data-side="home" onclick="sideGo('home')">⌂   Início</button><button class="side-item" data-side="transactions" onclick="sideGo('transactions')">≡   Movimentações</button><button class="side-item" data-side="debts" onclick="sideGo('debts')">▤   Contas</button><button class="side-item" data-side="caixinha" onclick="sideGo('caixinha')">▣   Caixinhas</button><button class="side-item" data-side="insights" onclick="sideGo('insights')">◴   Relatórios</button><button class="side-item" data-side="settings" onclick="sideGo('settings')">⚙   Configurações</button></aside>
+<header class="app-header home-header"><div class="shell"><div class="topbar"><button aria-label="Abrir menu" class="menu-trigger" onclick="toggleMenu(true)">☰</button><div class="brand"><span class="brand-mark"><svg class="icon lg"><use href="#i-veyra"></use></svg></span> Veyra</div><button aria-label="Abrir assistente Veyra" class="top-icon" onclick="openAssistant()" title="Assistente"><svg class="icon"><use href="#i-robot"></use></svg></button><button aria-label="Minha conta e configurações" class="top-icon profile-access" id="headerAvatar" onclick="goto('settings')" title="Minha conta">A</button></div><div class="eyebrow" id="greeting">Bom dia!</div><h1 class="page-title" id="pageTitle">Seu dinheiro em ordem.</h1><div class="page-sub" id="pageSubtitle">Uma visão simples do que importa.</div></div></header>
 <main class="shell">
 <section class="screen active" id="home">
-<div class="vd-dashboard" id="vdDashboard">
-  <div class="vd-dashboard-heading">
-    <div>
-      <span class="vd-eyebrow">PAINEL FINANCEIRO</span>
-      <h2>Visão geral</h2>
-      <p>Acompanhe seus números e mantenha tudo em perspectiva.</p>
-    </div>
-    <div class="vd-period-pill"><span class="vd-period-dot"></span> Mês atual</div>
-  </div>
-
-  <div class="vd-kpi-grid">
-    <article class="vd-kpi vd-kpi-featured">
-      <div class="vd-kpi-top"><span>Saldo disponível</span><span class="vd-kpi-icon"><svg class="icon"><use href="#i-wallet"></use></svg></span></div>
-      <strong id="vdBalance">R$ 0,00</strong>
-      <div class="vd-kpi-foot"><span>Dinheiro para movimentar</span><button type="button" onclick="togglePrivacy()" aria-label="Ocultar ou mostrar valores"><svg class="icon sm"><use href="#i-eye"></use></svg></button></div>
-    </article>
-    <article class="vd-kpi">
-      <div class="vd-kpi-top"><span>Entradas do mês</span><span class="vd-kpi-icon vd-green"><svg class="icon"><use href="#i-arrowdown"></use></svg></span></div>
-      <strong id="vdIncome">R$ 0,00</strong>
-      <div class="vd-kpi-foot"><span><i class="vd-trend-up">↗</i> Recebimentos registrados</span></div>
-    </article>
-    <article class="vd-kpi">
-      <div class="vd-kpi-top"><span>Despesas do mês</span><span class="vd-kpi-icon vd-red"><svg class="icon"><use href="#i-arrowup"></use></svg></span></div>
-      <strong id="vdExpense">R$ 0,00</strong>
-      <div class="vd-kpi-foot"><span>Gastos registrados</span></div>
-    </article>
-    <article class="vd-kpi">
-      <div class="vd-kpi-top"><span>Total guardado</span><span class="vd-kpi-icon vd-gold"><svg class="icon"><use href="#i-target"></use></svg></span></div>
-      <strong id="vdSaved">R$ 0,00</strong>
-      <div class="vd-kpi-foot"><span>Caixinhas e objetivos</span></div>
-    </article>
-  </div>
-
-  <div class="vd-quick-actions">
-    <button type="button" onclick="openTxn('income')"><span class="vd-quick-icon"><svg class="icon"><use href="#i-arrowdown"></use></svg></span><span>Receber</span></button>
-    <button type="button" onclick="openTxn('expense')"><span class="vd-quick-icon"><svg class="icon"><use href="#i-arrowup"></use></svg></span><span>Gastar</span></button>
-    <button type="button" onclick="v24Pay()"><span class="vd-quick-icon"><svg class="icon"><use href="#i-credit"></use></svg></span><span>Pagar conta</span></button>
-    <button type="button" onclick="openTxn('transfer','reserve','deposit')"><span class="vd-quick-icon"><svg class="icon"><use href="#i-target"></use></svg></span><span>Guardar</span></button>
-  </div>
-
-  <div class="vd-analytics-grid">
-    <article class="vd-panel vd-cashflow-panel">
-      <div class="vd-panel-heading"><div><h3>Fluxo de caixa</h3><p>Entradas e despesas deste mês</p></div><span class="vd-panel-more">•••</span></div>
-      <div class="vd-donut-layout">
-        <div class="vd-donut" id="vdDonut">
-          <div class="vd-donut-center"><strong id="vdFlowTotal">R$ 0,00</strong><span>Movimentado</span></div>
-        </div>
-        <div class="vd-legend-list">
-          <div><span class="vd-legend-dot income"></span><span>Entradas</span><strong id="vdDonutIncome">R$ 0,00</strong></div>
-          <div><span class="vd-legend-dot expense"></span><span>Despesas</span><strong id="vdDonutExpense">R$ 0,00</strong></div>
-          <small id="vdFlowCaption">Resumo do mês atual</small>
-        </div>
-      </div>
-    </article>
-
-    <article class="vd-panel vd-trend-panel">
-      <div class="vd-panel-heading vd-trend-heading"><div><h3>Estatísticas</h3><p>Comparativo dos últimos seis meses</p></div><div class="vd-chart-legend"><span><i class="income"></i> Entradas</span><span><i class="expense"></i> Despesas</span></div></div>
-      <div id="vdTrendChart" class="vd-trend-chart" aria-label="Gráfico de entradas e despesas"></div>
-    </article>
-  </div>
-
-  <div class="vd-bottom-grid">
-    <article class="vd-panel vd-activity-panel">
-      <div class="vd-panel-heading"><div><h3>Movimentações recentes</h3><p>Últimos registros da sua conta</p></div><button class="vd-text-link" type="button" onclick="goto('transactions')">Ver todas <span>↗</span></button></div>
-      <div class="vd-table-head"><span>Descrição</span><span>Data</span><span>Categoria</span><span>Valor</span></div>
-      <div id="vdRecentRows" class="vd-recent-rows"><div class="vd-empty">Suas movimentações aparecerão aqui.</div></div>
-    </article>
-
-    <article class="vd-panel vd-goals-panel">
-      <div class="vd-panel-heading"><div><h3>Minhas metas</h3><p>Continue avançando no seu ritmo</p></div><button class="vd-text-link" type="button" onclick="goto('caixinha')">Ver todas <span>↗</span></button></div>
-      <div id="vdGoalsList" class="vd-goals-list"></div>
-      <button class="vd-goal-add" type="button" onclick="goto('caixinha')"><span>＋</span> Organizar minhas Caixinhas</button>
-    </article>
-  </div>
-
-  <div class="vd-footer-grid">
-    <article class="vd-panel vd-mini-panel">
-      <div class="vd-mini-icon"><svg class="icon"><use href="#i-calendar"></use></svg></div>
-      <div><span>Contas pendentes</span><strong id="vdPendingCount">0</strong><small id="vdPendingCaption">Nenhum pagamento pendente</small></div>
-      <button type="button" onclick="goto('debts')" aria-label="Ver contas">↗</button>
-    </article>
-    <article class="vd-panel vd-mini-panel">
-      <div class="vd-mini-icon"><svg class="icon"><use href="#i-spark"></use></svg></div>
-      <div><span>Previsão do mês</span><strong id="vdForecast">R$ 0,00</strong><small>Após os compromissos cadastrados</small></div>
-      <button type="button" onclick="goto('insights')" aria-label="Ver relatórios">↗</button>
-    </article>
-  </div>
-</div>
-
 
 <div id="v5HomeBalanceWrap"><div class="card balance-card"><div class="flex"><span class="overline">SALDO DISPONÍVEL</span><button aria-label="Ocultar saldo" class="tiny-action" id="privacyButton" onclick="togglePrivacy()"><svg class="icon"><use href="#i-eye"></use></svg></button></div><span class="editor-value-wrap"><div class="money-xl" id="homeBalance">R$ 0,00</div><button aria-label="Editar Saldo disponível" class="editor-pencil" onclick="editFigure('cash','selected')" title="Alterar Saldo disponível" type="button"><svg class="icon"><use href="#i-edit"></use></svg></button></span><div class="flex"><span class="small muted">Dinheiro para movimentar</span><span class="tag">Meu controle</span></div></div>
 </div><div class="quick-grid v7-compact-actions"><button class="quick" onclick="openTxn('income')"><svg class="icon lg"><use href="#i-arrowdown"></use></svg>Receber</button><button class="quick" onclick="openTxn('expense')"><svg class="icon lg"><use href="#i-arrowup"></use></svg>Gastar</button><button class="quick" onclick="openTxn('transfer')"><svg class="icon lg"><use href="#i-transfer"></use></svg>Transferir</button></div>
@@ -740,7 +277,7 @@ body.light #home #v24Actions button{background:var(--surface)}
 <div class="section-head"><h2>Contas</h2><span class="v9-priority">Priorize pagamentos importantes</span><button class="btn sm" onclick="openDebtForm()"><svg class="icon sm"><use href="#i-plus"></use></svg> Adicionar</button></div>
 <div class="card balance-card"><div class="overline">TOTAL A PAGAR</div><span class="editor-value-wrap"><div class="money-xl" id="debtRemainingTotal">R$ 0,00</div><button aria-label="Editar Total a pagar" class="editor-pencil" onclick="editFigure('debts','selected')" title="Alterar Total a pagar" type="button"><svg class="icon"><use href="#i-edit"></use></svg></button></span><div class="flex"><span class="small muted" id="debtStat">Nenhuma dívida cadastrada</span><span class="tag" id="debtPaidTag">0 pagas</span></div></div>
 <div class="v8-toolbar" id="v8DebtFilters"><button class="v8-chip active" data-v8filter="all">Todas</button><button class="v8-chip" data-v8filter="pending">Pendentes</button><button class="v8-chip" data-v8filter="paid">Quitadas</button></div><div id="v8PaymentShortage"></div><div id="debtCards"></div>
-<div class="section-head"><h2>Outras contas fixas</h2><button class="btn sm" onclick="openFixedBill()">＋ Adicionar</button></div>
+<div class="section-head"><h2>Outras contas fixas</h2><button class="btn sm" onclick="openExistingFixedPicker()">＋ Vincular conta</button></div>
 <div id="fixedBillList"></div>
 
 
@@ -787,13 +324,13 @@ body.light #home #v24Actions button{background:var(--surface)}
   <div class="settings-quick-grid">
     <button class="settings-quick" onclick="togglePrivacy()"><span class="settings-quick-icon">◉</span><strong id="settingsPrivacyLabel">Ocultar valores</strong><small>Privacidade</small></button>
     <button class="settings-quick" onclick="v7SettingsSummary()"><span class="settings-quick-icon">▤</span><strong>Meu resumo</strong><small>Visão geral</small></button>
-    <button class="settings-quick" onclick="v6CreateBackup()"><span class="settings-quick-icon">⎘</span><strong>Backup rápido</strong><small>Cópia local</small></button>
     <button class="settings-quick" onclick="v7StartGuide()"><span class="settings-quick-icon">?</span><strong>Como usar</strong><small>Guia rápido</small></button>
   </div>
 
   <div class="settings-group-title">Planejamento de salário</div><details class="card settings-card"><summary class="settings-row-title">Organizador de salário</summary><div style="padding:12px 0"><label class="field-label">Valor mensal esperado (R$)</label><input id="v8SalaryAmount" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Dia do recebimento (1–31)</label><input id="v8SalaryDay" class="field" type="number" min="1" max="31" value="5"/><label class="field-label">Separar para contas (R$)</label><input id="v8SalaryBills" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Separar para Caixinhas (R$)</label><input id="v8SalaryBoxes" class="field" inputmode="decimal" placeholder="0,00"/><button class="btn full" style="margin-top:10px" onclick="v8SaveSalary()">Salvar planejamento</button><div class="v8-hint" id="v8SalarySummary"></div><p class="small">Isso é um planejamento: nenhum valor será debitado ou transferido automaticamente.</p></div></details><div class="settings-group-title">Perfil e aparência</div>
   <div class="card settings-card">
     <div class="settings-row-title">Seu perfil</div>
+    <div class="profile-photo-wrap"><img id="profilePhotoPreview" class="profile-photo-preview" alt="Foto do perfil"/><div><strong>Foto de perfil</strong><p class="small muted">Escolha uma imagem da sua galeria.</p><label class="btn sm secondary" for="profilePhotoInput">Escolher foto</label><input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleProfilePhoto(this.files?.[0])"/><button type="button" class="link-button" onclick="removeProfilePhoto()">Remover foto</button></div></div>
     <div class="form-row"><label class="field-label" for="profileName">Seu nome</label><input class="field" id="profileName" maxlength="36" placeholder="Como prefere ser chamado(a)"/></div>
     <div class="form-row"><label class="field-label" for="assistantName">Nome do assistente</label><input class="field" id="assistantName" maxlength="36" placeholder="Assistente Veyra"/></div>
     <button class="btn full secondary" onclick="saveProfile()">Salvar perfil</button>
@@ -829,38 +366,13 @@ body.light #home #v24Actions button{background:var(--surface)}
     </div>
   </details>
 
-  <div class="settings-group-title">Dados e recuperação</div>
-  <details class="settings-accordion"><summary><span>⇩ &nbsp; Exportar ou importar dados</span><span class="settings-chevron">⌄</span></summary>
-    <div class="settings-accordion-content"><p class="small muted">Exporte uma cópia para os Arquivos do iPhone para proteger seus registros.</p>
-      <div class="settings-action-row"><strong>Exportar dados</strong><button class="btn sm secondary" onclick="exportData()">Exportar</button></div>
-      <div class="settings-action-row"><strong>Importar backup</strong><button class="btn sm secondary" onclick="openImport()">Importar</button></div>
-    </div>
-  </details>
-  <details class="settings-accordion"><summary><span>♻ &nbsp; Lixeira e restauração</span><span class="settings-chevron">⌄</span></summary>
-    <div class="settings-accordion-content"><div id="v6TrashList"></div></div>
-  </details>
-  <details class="settings-accordion"><summary><span>⎘ &nbsp; Cópias de recuperação</span><span class="settings-chevron">⌄</span></summary>
-    <div class="settings-accordion-content"><button class="btn full secondary" onclick="v6CreateBackup()">Criar cópia agora</button><div id="v6BackupList" style="margin-top:12px"></div></div>
-  </details>
-  <details class="settings-accordion"><summary><span>! &nbsp; Apagar dados do aplicativo</span><span class="settings-chevron">⌄</span></summary>
-    <div class="settings-accordion-content"><p class="small muted">Ação permanente. Exporte uma cópia antes de apagar.</p><button class="btn full danger" onclick="eraseAll()">Apagar todos os dados</button></div>
-  </details>
-
-  <div class="settings-group-title">Ajuda</div>
-  <details class="settings-accordion"><summary><span>? &nbsp; Perguntas frequentes</span><span class="settings-chevron">⌄</span></summary>
-    <div class="settings-accordion-content v6help">
-      <details><summary>Como registrar entradas e gastos?</summary><p>Use Receber ou Gastar na tela inicial e confira antes de confirmar.</p></details>
-      <details><summary>Como usar as Caixinhas?</summary><p>Na aba Caixinhas, crie objetivos e transfira parte do saldo disponível.</p></details>
-      <details><summary>Como recuperar um registro?</summary><p>Abra Dados e recuperação → Lixeira e restauração.</p></details>
-      <details><summary>Quando chegam as cobranças?</summary><p>Nesta versão web, as notificações automáticas ainda não estão disponíveis. Confira os próximos pagamentos no próprio Veyra.</p></details>
-      <details><summary>Como ativar Face ID?</summary><p>Use os recursos de bloqueio e privacidade disponíveis no seu iPhone. Esta versão web ainda não possui Face ID interno.</p></details>
-    </div>
-  </details>
+  <div class="settings-group-title">Dados do aplicativo</div>
+  <div class="card settings-card"><p class="small muted">Apague os registros financeiros desta conta. Seu nome e o tema escolhido serão mantidos.</p><button class="btn full danger" onclick="eraseAll()">Apagar dados financeiros</button></div>
   <div hidden><div id="reminderList"></div><input id="monthlyNotice" type="checkbox"/><input id="activityNotices" type="checkbox"/><select id="activityInterval"><option value="3">3</option></select></div>
   <p class="settings-footer">Veyra Web · Dados locais + sincronização na nuvem.</p>
 </section>
 </main>
-<nav aria-label="Navegação principal" class="bottom-nav"><div class="nav-items">
+<nav aria-label="Navegação principal" class="bottom-nav hidden"><div class="nav-items">
 <button class="nav-btn active" data-tab="home" onclick="goto('home')"><svg class="icon"><use href="#i-home"></use></svg>Início</button>
 <button class="nav-btn" data-tab="transactions" onclick="goto('transactions')"><svg class="icon"><use href="#i-list"></use></svg>Movimentações</button>
 <button class="nav-btn" data-tab="debts" onclick="goto('debts')"><svg class="icon"><use href="#i-credit"></use></svg>Contas</button>
@@ -869,7 +381,7 @@ body.light #home #v24Actions button{background:var(--surface)}
 </div></nav>
 
 <div class="overlay" id="modal" onclick="dismissOutside(event)"><div aria-labelledby="modalTitle" aria-modal="true" class="sheet" role="dialog"><div class="sheet-header"><div><div class="sheet-title" id="modalTitle">Nova movimentação</div><div class="sheet-sub" id="modalSubtitle">Preencha os detalhes.</div></div><button aria-label="Fechar" class="sheet-close" onclick="closeModal()"><svg class="icon"><use href="#i-close"></use></svg></button></div><div class="sheet-body" id="modalContent"></div></div></div>
-<div class="overlay" id="chatModal" onclick="dismissOutside(event)"><div aria-labelledby="chatTitle" aria-modal="true" class="sheet assistant-sheet" role="dialog"><div class="sheet-header"><div class="end"><span class="brand-mark" style="width:36px;height:36px"><svg class="icon"><use href="#i-robot"></use></svg></span><div><div class="sheet-title" id="chatTitle">Assistente Veyra</div><div class="sheet-sub">Respostas automáticas · Funciona offline</div></div></div><button aria-label="Fechar" class="sheet-close" onclick="closeAssistant()"><svg class="icon"><use href="#i-close"></use></svg></button></div><h3 class="organize-heading">Sugestões rápidas</h3><div class="v6quick" id="v6QuickChat"></div><div class="chat-body" id="chatMessages"></div><div class="hidden" id="chatProposal" style="padding:0 14px"></div><div class="chat-controls"><div class="chat-examples"><button onclick="askQuick('Quanto tenho de saldo?')">Meu saldo</button><button onclick="askQuick('Quanto gastei este mês?')">Gastos do mês</button><button onclick="askQuick('Como estão minhas dívidas?')">Minhas dívidas</button><button onclick="askQuick('Me dá uma motivação')">Motivação</button></div><div class="chat-input-row"><input class="field" id="chatInput" maxlength="260" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}" placeholder="Escreva sua mensagem..." type="text"/><button aria-label="Enviar" class="btn chat-send" onclick="sendChat()"><svg class="icon"><use href="#i-arrowup"></use></svg></button></div></div></div></div>
+<div class="overlay" id="chatModal" onclick="dismissOutside(event)"><div aria-labelledby="chatTitle" aria-modal="true" class="sheet assistant-sheet" role="dialog"><div class="sheet-header"><div class="end"><span class="brand-mark" style="width:36px;height:36px"><svg class="icon"><use href="#i-robot"></use></svg></span><div><div class="sheet-title" id="chatTitle">Assistente Veyra</div><div class="sheet-sub">Memória privada da sua conta · Funciona offline</div></div></div><button aria-label="Fechar" class="sheet-close" onclick="closeAssistant()"><svg class="icon"><use href="#i-close"></use></svg></button></div><h3 class="organize-heading">Sugestões rápidas</h3><div class="v6quick" id="v6QuickChat"></div><div class="chat-body" id="chatMessages"></div><div class="hidden" id="chatProposal" style="padding:0 14px"></div><div class="chat-controls"><div class="chat-examples"><button onclick="askQuick('Quanto tenho de saldo?')">Meu saldo</button><button onclick="askQuick('Quanto gastei este mês?')">Gastos do mês</button><button onclick="askQuick('Como estão minhas dívidas?')">Minhas dívidas</button><button onclick="askQuick('Me dá uma motivação')">Motivação</button></div><div class="chat-input-row"><input class="field" id="chatInput" maxlength="260" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}" placeholder="Escreva sua mensagem..." type="text"/><button aria-label="Enviar" class="btn chat-send" onclick="sendChat()"><svg class="icon"><use href="#i-arrowup"></use></svg></button></div></div></div></div>
 <div class="v7-guide" id="v7Guide" aria-modal="true" role="dialog" aria-label="Conheça o Veyra" style="display:none">
   <div class="v7-guide-card"><span class="v7-step" id="v7GuideStep">1 de 3</span><div class="v7-guide-icon" id="v7GuideIcon">↙</div><h2 id="v7GuideTitle">Receba dinheiro</h2><p id="v7GuideText">Registre salário, extras ou qualquer entrada pelo botão Adicionar.</p><div class="actions-row"><button class="btn secondary" onclick="v7CloseGuide()">Pular</button><button class="btn" onclick="v7NextGuide()" id="v7GuideNext">Próximo</button></div></div>
 </div>
@@ -878,7 +390,7 @@ body.light #home #v24Actions button{background:var(--surface)}
 
 'use strict';
 const $=id=>document.getElementById(id);
-const DEFAULTS={v8Salary:{amount:0,day:5,bills:0,boxes:0},cash:0,reserve:0,goal:0,reserveTarget:0,goalTarget:0,profileName:'',assistantName:'Assistente Veyra',themeAccent:'#27d397',themeMode:'dark',debts:[],incomes:[],expenses:[],movements:[],pensei:[],reminders:[],monthlyNotice:true,activityNotices:true,activityInterval:3,manualMonthly:{},manualCategory:{},boxes:[],fixedBills:[],monthlyIncomeForecast:0,spendingLimit:0,alertSettings:{bill:true,budget:true,monthly:true},checks:{},cons:0,phone:0,chair:0};
+const DEFAULTS={v8Salary:{amount:0,day:5,bills:0,boxes:0},cash:0,reserve:0,goal:0,reserveTarget:0,goalTarget:0,profileName:'',assistantName:'Assistente Veyra',profilePhoto:'',botMemory:[],themeAccent:'#27d397',themeMode:'dark',debts:[],incomes:[],expenses:[],movements:[],pensei:[],reminders:[],monthlyNotice:true,activityNotices:true,activityInterval:3,manualMonthly:{},manualCategory:{},boxes:[],fixedBills:[],monthlyIncomeForecast:0,spendingLimit:0,alertSettings:{bill:true,budget:true,monthly:true},checks:{},cons:0,phone:0,chair:0};
 const EXPENSE_CATS=['Alimentação','Moradia e contas','Transporte','Educação','Saúde','Compras','Lazer','Assinaturas','Dívidas e parcelas','Outros gastos'];
 const INCOME_CATS=['Saldo inicial','Salário','Trabalho extra','Vendas','Presentes','Reembolso','Outros recebimentos'];
 let v9Year=new Date().getFullYear(),v9CalendarOffset=0,v9AllocationOffer=null;
@@ -897,6 +409,9 @@ if(!Array.isArray(data.v9Journal))data.v9Journal=[];
 if(!data.v9Allocation||typeof data.v9Allocation!=='object')data.v9Allocation={reservePct:10,goalPct:0};
 // Descartar conversas antigas salvas por versoes anteriores.
 delete data.chatHistory;
+if(!Array.isArray(data.botMemory))data.botMemory=[];
+sessionChatHistory=data.botMemory.slice(-45).map(m=>({role:m.role==='user'?'user':'bot',text:String(m.text||''),date:m.date||new Date().toISOString()}));
+if(sessionChatHistory.slice(-2).some(m=>m.role==='bot'&&norm(m.text).includes('quanto voce esta pensando em gastar')))lastChatIntent='spend_planning';
 if(!data.manualMonthly||typeof data.manualMonthly!=="object"||Array.isArray(data.manualMonthly))data.manualMonthly={};
 if(!data.manualCategory||typeof data.manualCategory!=="object"||Array.isArray(data.manualCategory))data.manualCategory={};
 for(const key of ['debts','incomes','expenses','movements','pensei','reminders','boxes','fixedBills'])if(!Array.isArray(data[key]))data[key]=[];
@@ -1046,7 +561,7 @@ function v7SettingsSummary(){
 function v7RefreshSettingsPrivacy(){const node=document.getElementById('settingsPrivacyLabel');if(node)node.textContent=privacy?'Mostrar valores':'Ocultar valores';}
 
 function renderAll(){
- v5Ready();v10Prepare();v7RefreshSettingsPrivacy();document.body.classList.toggle('privacy-v5',privacy);applyTheme();put('greeting',greeting()+(data.profileName?', '+data.profileName:'')+'!');
+ v5Ready();v10Prepare();v7RefreshSettingsPrivacy();document.body.classList.toggle('privacy-v5',privacy);applyTheme();put('greeting',greeting()+(data.profileName?', '+data.profileName:'')+'!');const headerAvatar=$('headerAvatar');if(headerAvatar){headerAvatar.innerHTML=data.profilePhoto?`<img src="${data.profilePhoto}" alt="Foto do perfil">`:escapeHtml((String(data.profileName||'A').trim().charAt(0)||'A').toUpperCase());}
  const period=localDay().slice(0,7),stats=monthStats(period),recent=allTransactions();
  put('homeBalance',secret(data.cash));put('homeSaved',secret(Number(data.reserve)+Number(data.goal)+boxesTotal()));put('homeDebt',secret(pendingDebts()));put('homeDebtCount',data.debts.length?data.debts.filter(d=>cents(d.paidAmount)<cents(d.value)).length+' pendente(s)':'Nenhuma pendência');
  put('homeIncome',secret(stats.income));put('homeExpense',secret(stats.expense));const spentPct=stats.income>0?Math.min(100,Math.round(stats.expense/stats.income*100)):(stats.expense>0?100:0);$('homeProgress').style.width=spentPct+'%';put('homeMonthHint',stats.income?Math.round(spentPct)+'% das entradas registradas foram usadas em despesas.':'Adicione uma entrada para acompanhar seu mês.');
@@ -1058,7 +573,7 @@ function renderAll(){
  $('categoryBreakdown').innerHTML=Object.entries(catMap).sort((a,b)=>b[1]-a[1]).map(([name,v])=>`<div style="margin:0 0 15px"><div class="flex"><strong class="small">${escapeHtml(name)}</strong><span class="editor-value-wrap"><span class="small">${secret(amount(v))}</span><button type="button" class="editor-pencil" data-act="edit-category" data-id="${escapeHtml(name)}" title="Editar total da categoria" aria-label="Editar total da categoria">${elIcon('edit')}</button></span></div><div class="progress" style="margin-top:7px"><span style="width:${st.expense?Math.min(100,Math.round(v/cents(st.expense)*100)):0}%"></span></div></div>`).join('')||'<div class="empty">Nenhuma despesa neste mês.</div>';
  renderDebts();renderPlans();renderReminders();renderUpcoming();renderBoxes();renderFixedBills();renderInsights();renderCalendar();renderForecast();renderAlerts();v5Render();v6Render();v9Render();
  $('privacyButton').innerHTML=elIcon(privacy?'eyeoff':'eye');$('privacyButton').setAttribute('aria-label',privacy?'Mostrar saldo':'Ocultar saldo');
- if(tab==='settings'){$('profileName').value=String(data.profileName||'');$('assistantName').value=String(data.assistantName||'Assistente Veyra');$('monthlyNotice').checked=data.monthlyNotice!==false;$('activityNotices').checked=data.activityNotices!==false;$('activityInterval').value=String([2,3,5].includes(Number(data.activityInterval))?Number(data.activityInterval):3)}
+ if(tab==='settings'){$('profileName').value=String(data.profileName||'');$('assistantName').value=String(data.assistantName||'Assistente Veyra');const photo=$('profilePhotoPreview');if(photo){if(data.profilePhoto){photo.src=data.profilePhoto;photo.style.visibility='visible'}else{photo.removeAttribute('src');photo.style.visibility='hidden'}}$('monthlyNotice').checked=data.monthlyNotice!==false;$('activityNotices').checked=data.activityNotices!==false;$('activityInterval').value=String([2,3,5].includes(Number(data.activityInterval))?Number(data.activityInterval):3)}
 }
 function renderDebts(){
  const total=pendingDebts(),paid=paidCount(),open=data.debts.length-paid;
@@ -1081,6 +596,13 @@ function nextDebtDate(day){const now=new Date(),make=(year,month)=>new Date(year
 function copyMonthlySummary(){const m=activeMonth(),key=m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0'),s=monthStats(key);const message='Veyra · '+m.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+'\nEntradas: '+money(s.income)+'\nGastos: '+money(s.expense)+'\nResultado: '+money(s.net);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(message).then(()=>toast('Resumo copiado.')).catch(()=>prompt('Copie seu resumo:',message));else prompt('Copie seu resumo:',message)}
 function renderPlans(){put('reserveBalance',secret(data.reserve));put('goalBalance',secret(data.goal));const target=Number(data.reserveTarget)||0;const p=target?Math.min(100,Math.round(data.reserve/target*100)):0;put('reserveTargetText',target?'Meta: '+secret(target):'Defina a meta que faz sentido para você');put('reservePercent',p+'%');$('reserveBar').style.width=p+'%';$('wishList').innerHTML=data.pensei.length?data.pensei.map(w=>`<div class="list-row"><div class="entry-icon transfer">${elIcon('target')}</div><div class="entry-text"><div class="entry-title">${escapeHtml(w.name||'Compra planejada')}</div><div class="entry-sub">${w.status==='bought'?'Marcada como comprada':'Na lista'}${w.note?' · '+escapeHtml(w.note):''}</div></div><div class="entry-sum editor-value-wrap">${secret(w.value)}<button class="editor-pencil" data-act="edit-wish-value" data-id="${escapeHtml(w.id)}" title="Editar valor da compra">${elIcon('edit')}</button></div><button class="tiny-action" title="Alternar status" data-act="wish-toggle" data-id="${escapeHtml(w.id)}">${elIcon('edit')}</button><button class="tiny-action danger-text" title="Remover" data-act="wish-del" data-id="${escapeHtml(w.id)}">${elIcon('trash')}</button></div>`).join(''):'<div class="empty">Sem compras planejadas.</div>'}
 function renderReminders(){const arr=(data.reminders||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$('reminderList').innerHTML=arr.length?arr.map(r=>`<div class="list-row"><div class="entry-icon">${elIcon('bell')}</div><div class="entry-text"><div class="entry-title">${escapeHtml(r.title||'Lembrete')}</div><div class="entry-sub">${escapeHtml(r.type||'Lembrete')} · ${escapeHtml(r.repeat==='daily'?'Todo dia às '+r.time:sortDate(r.date)+' às '+r.time)}</div></div><button class="tiny-action danger-text" data-act="del-rem" data-id="${escapeHtml(r.id)}" aria-label="Excluir lembrete">${elIcon('trash')}</button></div>`).join(''):'<div class="empty">Nenhum lembrete criado.</div>'}
+function handleProfilePhoto(file){
+ if(!file)return;
+ if(!file.type||!file.type.startsWith('image/'))return toast('Escolha um arquivo de imagem.');
+ if(file.size>12*1024*1024)return toast('A imagem precisa ter até 12 MB.');
+ const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),side=320;canvas.width=side;canvas.height=side;const scale=Math.max(side/img.width,side/img.height),w=img.width*scale,h=img.height*scale;canvas.getContext('2d').drawImage(img,(side-w)/2,(side-h)/2,w,h);const encoded=canvas.toDataURL('image/jpeg',.7);if(encoded.length>320000)return toast('Essa foto ficou muito pesada. Escolha outra imagem.');data.profilePhoto=encoded;saved();toast('Foto de perfil atualizada.');};img.onerror=()=>toast('Não foi possível abrir essa imagem.');img.src=String(reader.result)};reader.onerror=()=>toast('Não foi possível ler a imagem.');reader.readAsDataURL(file);
+}
+function removeProfilePhoto(){data.profilePhoto='';saved();toast('Foto de perfil removida.')}
 function saveProfile(){data.profileName=$('profileName').value.trim().slice(0,36);data.assistantName=$('assistantName').value.trim().slice(0,36)||'Assistente Veyra';saved();toast('Perfil salvo com sucesso.')}
 function toast(text){alert(text)}
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-act]');if(!btn)return;const id=btn.dataset.id,k=btn.dataset.kind,act=btn.dataset.act;if(act==='edit-tx')editTransaction(k,id);else if(act==='del-tx')deleteTransaction(k,id);else if(act==='edit-debt')openDebtForm(id);else if(act==='pay-debt')openDebtPayment(id);else if(act==='delete-debt')removeDebt(id);else if(act==='del-rem')removeReminder(id);else if(act==='wish-toggle')toggleWish(id);else if(act==='wish-del')deleteWish(id);else if(act==='edit-debt-total')editDebtFigure('total',id);else if(act==='edit-debt-paid')editDebtFigure('paid',id);else if(act==='edit-debt-remaining')editDebtFigure('remaining',id);else if(act==='edit-category')editCategoryFigure(id);else if(act==='edit-wish-value')editWishValue(id)});
@@ -1324,32 +846,26 @@ function openImport(){currentForm={form:'import'};modal('Restaurar uma cópia','
 function importData(){let obj;try{obj=JSON.parse($('importArea').value)}catch(_){return toast('JSON inválido. Copie o backup completo.')}if(!obj||typeof obj!=='object'||Array.isArray(obj)||!Array.isArray(obj.incomes)||!Array.isArray(obj.expenses)||!Array.isArray(obj.debts))return toast('Este arquivo não parece ser um backup válido do Veyra.');if(!confirm('Tem certeza de que deseja substituir os dados atuais pelos dados do backup?'))return;
  data={...DEFAULTS,...obj};delete data.chatHistory;v6Init();for(const k of ['incomes','expenses','debts','movements','pensei','reminders'])if(!Array.isArray(data[k]))data[k]=[];for(const k of ['cash','reserve','goal','reserveTarget','goalTarget'])data[k]=Number.isFinite(Number(data[k]))?Number(data[k]):0;saved();closeModal();toast('Backup restaurado com sucesso.')}
 function eraseAll(){
- modal('Apagar todos os dados','Esta ação exclui os registros financeiros, Caixinhas, dívidas, perfil, lixeira e backups locais.',`<div style="display:grid;gap:13px"><p class="small muted">Para confirmar, digite <strong>APAGAR</strong>. Os dados desta versão web serão removidos do armazenamento local.</p><label for="eraseWord">Palavra de confirmação</label><input id="eraseWord" type="text" autocomplete="off" autocapitalize="characters" placeholder="Digite APAGAR"><div class="row" style="gap:9px"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn danger" onclick="confirmEraseAll()">Apagar definitivamente</button></div></div>`);
+ modal('Apagar todos os dados','Esta ação apaga os dados financeiros e a memória do assistente. Seu nome e tema serão preservados.',`<div style="display:grid;gap:13px"><p class="small muted">Para confirmar, digite <strong>APAGAR</strong>. Seu nome e tema serão mantidos; todos os registros financeiros serão apagados.</p><label for="eraseWord">Palavra de confirmação</label><input id="eraseWord" type="text" autocomplete="off" autocapitalize="characters" placeholder="Digite APAGAR"><div class="row" style="gap:9px"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn danger" onclick="confirmEraseAll()">Apagar definitivamente</button></div></div>`);
 }
 function confirmEraseAll(){
  const answer=String($('eraseWord')?.value||'').trim().toUpperCase();
  if(answer!=='APAGAR'){toast('Digite APAGAR para confirmar.');return;}
- // O WebView não tem acesso direto ao FileManager. Sinalizar a exclusão para
- // o Scriptable efetuar assim que a janela for fechada normalmente.
- data=JSON.parse(JSON.stringify(DEFAULTS));
- sessionChatHistory=[];chatProposal=null;lastChatIntent='';historyUnlocked=false;editorSnapshot=null;
- window.__FINANCIAS_DATA__=JSON.parse(JSON.stringify(data));
- window.__FINANCIAS_WIPE__=true;
- // PWA: exclusão do armazenamento local, sem ponte com Scriptable.
- try{
-  localStorage.removeItem('fanControlData');
-  localStorage.removeItem('financias_pro_v2');
-  localStorage.setItem('financias_wipe_pending','1');
- }catch(e){console.error('Erro no cache ao limpar:',e)}
- closeModal();privacy=false;goto('home');renderAll();
- // A flag fica ativa até o JS do Scriptable apagar os arquivos no encerramento.
- window.__FINANCIAS_WIPE__=true;
- modal('Dados limpos nesta sessão','Os dados desta versão web foram apagados.',`<p>Os dados foram limpos nesta tela. <strong>Os dados desta versão web são removidos do armazenamento local do navegador</strong> para remover os arquivos financeiros e as cópias locais.</p><p class="small muted" style="margin-top:12px">Reabra o Veyra para confirmar que os dados foram apagados.</p><button class="btn full" onclick="closeModal()">Entendi</button>`);
+ const keep={profileName:String(data.profileName||''),themeMode:data.themeMode==='light'?'light':'dark',themeAccent:/^#[0-9a-fA-F]{6}$/.test(data.themeAccent||'')?data.themeAccent:'#27d397'};
+ data={...JSON.parse(JSON.stringify(DEFAULTS)),...keep};
+ sessionChatHistory=[];chatProposal=null;lastChatIntent='';historyUnlocked=false;editorSnapshot=null;privacy=false;
+ window.__FINANCIAS_WIPE__=false;
+ try{localStorage.removeItem('fanControlData');localStorage.removeItem('financias_pro_v2');localStorage.removeItem('financias_wipe_pending');}catch(e){console.error('Erro ao limpar o cache:',e)}
+ applyTheme();
+ closeModal();
+ // Persiste o estado vazio localmente e sincroniza a limpeza na conta autenticada.
+ saved();
+ modal('Dados financeiros apagados','Seu perfil e tema foram preservados.',`<p>Todos os registros financeiros, históricos, pendências, metas, Caixinhas e memória do assistente foram apagados desta conta.</p><p class="small muted" style="margin-top:10px">Seu nome e o tema escolhido continuam salvos. A limpeza será sincronizada com a nuvem.</p><button class="btn full" onclick="closeModal()">Entendi</button>`);
 }
 // Assistente com intenções e respostas pré-escritas; nunca envia mensagens a serviços externos.
 function openAssistant(){v10ContextSuggestions();$('chatTitle').textContent=data.assistantName||'Assistente Veyra';$('chatModal').classList.add('open');document.body.style.overflow='hidden';renderChat();setTimeout(()=>{$('chatInput')?.focus()},170)}
 function closeAssistant(){$('chatModal').classList.remove('open');if(!$('modal').classList.contains('open'))document.body.style.overflow=''}
-function chatAppend(role,text){sessionChatHistory.push({role,text:String(text),date:new Date().toISOString()});sessionChatHistory=sessionChatHistory.slice(-45);renderChat()}
+function chatAppend(role,text){sessionChatHistory.push({role,text:String(text),date:new Date().toISOString()});sessionChatHistory=sessionChatHistory.slice(-45);data.botMemory=sessionChatHistory.filter(m=>m.role==='user'||m.role==='bot').slice(-40).map(m=>({role:m.role,text:m.text,date:m.date}));persistLocal();renderChat()}
 function renderChat(){const entries=sessionChatHistory;
  $('chatMessages').innerHTML=(entries.length?entries:[{role:'bot',text:'Olá! Posso consultar seu dinheiro, contas e Caixinhas. Por onde começamos?'}]).map(m=>m.role==='card'?v10ChatCardHTML(m):`<div class="bubble ${m.role==='user'?'user':'bot'}">${escapeHtml(m.text)}</div>`).join('');const node=$('chatMessages');node.scrollTop=node.scrollHeight;renderChatProposal();}
 
@@ -1431,6 +947,12 @@ function renderFixedBills(){
 }
 
 
+function openExistingFixedPicker(){
+ const available=data.debts.filter(d=>d.isFixed!==true&&cents(d.paidAmount)<cents(d.value));
+ if(!available.length)return modal('Nenhuma conta disponível','Cadastre primeiro uma conta em Contas. Depois você poderá vinculá-la aqui.',`<p class="small muted">As contas já cadastradas aparecem nesta lista. Vincular não cria uma segunda dívida nem duplica pagamentos.</p><button class="btn full" onclick="closeModal();goto('debts')">Ir para Contas</button>`);
+ modal('Vincular conta existente','Escolha uma conta que você já cadastrou. Ela continuará sendo a mesma dívida.',`<div class="form-row"><label class="field-label" for="fixedExistingDebt">Conta cadastrada</label><select id="fixedExistingDebt" class="field">${available.map(d=>`<option value="${escapeHtml(d.id)}">${escapeHtml(d.name||'Conta')} · ${money(Math.max(0,amount(cents(d.value)-cents(d.paidAmount))))} restante</option>`).join('')}</select></div><p class="small muted">Depois, você define parcela mensal, vencimento e duração. Nenhuma nova dívida será criada.</p><button class="btn full" onclick="chooseExistingFixedAccount()">Continuar</button>`);
+}
+function chooseExistingFixedAccount(){const id=$('fixedExistingDebt')?.value;if(!id)return;closeModal();openDebtFixedSettings(id)}
 function openFixedBill(id){const b=data.fixedBills.find(x=>x.id===id);currentForm={form:'fixed',id:id||null};modal(b?'Editar conta fixa':'Nova conta fixa','Avisos são preparados automaticamente um dia antes do vencimento.',`<div class="form-row"><label class="field-label">Nome da conta</label><input id="fixedName" class="field" maxlength="55" value="${escapeHtml(b?.name||'')}" placeholder="Ex.: Internet"></div><div class="form-row"><label class="field-label">Valor mensal</label><input id="fixedAmount" class="field" inputmode="decimal" value="${escapeHtml(b?String(b.value).replace('.',','):'')}" placeholder="0,00"></div><div class="form-row"><label class="field-label">Dia do vencimento (1 a 31)</label><input id="fixedDay" class="field" type="number" min="1" max="31" value="${Number(b?.day)||10}"></div><div class="form-row"><label class="field-label">Situação</label><select id="fixedActive" class="field"><option value="yes" ${b?.active===false?'':'selected'}>Ativa</option><option value="no" ${b?.active===false?'selected':''}>Pausada</option></select></div><div class="actions-row"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveFixedBill()">Salvar conta</button></div>`)}
 function saveFixedBill(){const name=$('fixedName').value.trim(),value=parseMoney($('fixedAmount').value),day=Number($('fixedDay').value),active=$('fixedActive').value==='yes';if(!name||!Number.isFinite(value)||value<=0||!Number.isInteger(day)||day<1||day>31)return toast('Preencha nome, valor e dia válido (1 a 31).');const b=data.fixedBills.find(x=>x.id===currentForm?.id);if(b){Object.assign(b,{name,value,day,active})}else data.fixedBills.push({id:uid('fixed'),name,value,day,active,paidMonths:[]});saved();closeModal();toast('Conta fixa salva.')}
 function removeFixedBill(id){if(!confirm('Retirar esta conta fixa? Os pagamentos anteriores permanecem no extrato.'))return;const old=data.fixedBills.find(x=>x.id===id);if(old)v6Trash('fixed',old);data.fixedBills=data.fixedBills.filter(x=>x.id!==id);saved()}
@@ -1508,18 +1030,23 @@ function v5Assistant(text){const q=norm(text),month=v5Month();const price=(text.
 function v5Install(){const s=$('v5BudgetCat');if(s&&!s.options.length)s.innerHTML=V5_CATS.map(c=>`<option>${escapeHtml(c)}</option>`).join('');const d=$('v5GoalDate');if(d&&!d.value){const future=new Date();future.setMonth(future.getMonth()+3);d.value=localDay(future)}v5Render()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v5-read],[data-v5-chal],[data-v5-chal-del],[data-v5-goal-del],[data-v5-goal-check],[data-v5-install]');if(!b)return;if(b.dataset.v5Read)v5NotifyRead(b.dataset.v5Read);else if(b.dataset.v5Chal)v5ToggleChallenge(b.dataset.v5Chal,Number(b.dataset.v5Week));else if(b.dataset.v5ChalDel)v5RemoveChallenge(b.dataset.v5ChalDel);else if(b.dataset.v5GoalDel)v5RemoveGoal(b.dataset.v5GoalDel);else if(b.dataset.v5GoalCheck)v5ToggleGoal(b.dataset.v5GoalCheck);else if(b.dataset.v5Install)v5EditInstallment(b.dataset.v5Install)});
 
-// VEYRA 6: inicialização também usada ao trocar ou restaurar contas.
-function v6Init(){
- v5Ready();
- for(const k of ['debts','incomes','expenses','movements','pensei','reminders','boxes','fixedBills','v6Accounts','v6Transfers','v6Installments','v6Backups','v6Trash','v9Recurring','v9BoxTransfers','v9Journal']){
-  if(!Array.isArray(data[k]))data[k]=[];
- }
- const objectDefaults={v6Weekly:{limit:0},v6Theme:{density:'comfortable',radius:20},v9Allocation:{reservePct:10,goalPct:0},v8Salary:{amount:0,day:5,bills:0,boxes:0},manualMonthly:{},manualCategory:{},alertSettings:{bill:true,budget:true,monthly:true},checks:{}};
- for(const [k,defaults] of Object.entries(objectDefaults)){
-  const value=data[k];data[k]={...defaults,...(value&&typeof value==='object'&&!Array.isArray(value)?value:{})};
- }
- for(const k of ['cash','reserve','goal','reserveTarget','goalTarget','monthlyIncomeForecast','spendingLimit'])data[k]=Number.isFinite(Number(data[k]))?Number(data[k]):0;
- delete data.chatHistory;
+// VEYRA 6: módulos locais. Mantém as chaves do formato 5 intactas.
+for (const key of [
+  'v9Recurring',
+  'v9BoxTransfers',
+  'v9Journal'
+]) {
+  if (!Array.isArray(data[key])) {
+    data[key] = [];
+  }
+}
+
+if (!data.v9Allocation ||
+    typeof data.v9Allocation !== 'object') {
+  data.v9Allocation = {
+    reservePct: 10,
+    goalPct: 0
+  };
 }
 function v6Safe(s){return escapeHtml(String(s||''))}
 function v6Balance(){return amount(cents(data.cash)-data.v6Accounts.reduce((s,a)=>s+cents(a.balance),0))}
@@ -1790,7 +1317,7 @@ const v11PutBase=put;put=function(id,v){const e=$(id),before=e?.textContent;v11P
 // Veyra Connected — ações sobre os registros originais e resumo compartilhado.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-connected-action]');if(!b)return;const id=b.dataset.connectedId,kind=b.dataset.connectedAction;if(kind==='debt'){openDebtPayment(id);const d=new Date(),row=connectedBills(d.getFullYear(),d.getMonth()).find(x=>x.kind==='debt'&&String(x.id)===id);if(row&&$('paymentInput'))$('paymentInput').value=String(row.outstanding).replace('.',',');}else if(kind==='fixed')payFixedBill(id);else if(kind==='income')v9ConfirmRecurring(id);});
 const connectedSuggestionsBase=v10ContextSuggestions;v10ContextSuggestions=function(){connectedSuggestionsBase();if(['home','debts','agenda11','insights'].includes(tab)){const b=document.createElement('button');b.className='v10-chat-chip';b.textContent='Quanto sobra depois das contas?';b.onclick=()=>askQuick(b.textContent);$('v6QuickChat')?.append(b)}};
-const connectedChatBase=sendChat;sendChat=function(){const s=$('chatInput').value.trim(),q=norm(s),m=projectedMonth();let answer=null;if(/\b(conquistas|medalhas|pontos de experiencia|meu nivel|receitas recorrentes|separacao sugerida|orcamento por categoria|limite por categoria)\b/.test(q)){ $('chatInput').value='';chatAppend('user',s);chatAppend('bot','Essa função foi retirada. Você pode consultar suas contas, saldo, Caixinhas ou Agenda.');return;}if(/compromissos.*metas|tarefas.*metas/.test(q)){const items=data.v11Events.filter(e=>e.goal&&!e.done);answer=items.length?items.map(e=>`${sortDate(e.date)} · ${e.title} (${connectedGoalName(e.goal)})`).join('\n'):'Nenhum compromisso pendente vinculado a metas.';}else if(/dinheiro livre|quanto sobra|quanto vai sobrar|previsao.*saldo|comprometido|contas.*restantes/.test(q)&&!/(gastar|comprar)/.test(q))answer=`Saldo disponível: ${secret(data.cash)}. Cobranças restantes deste mês: ${secret(m.fixed+m.debts)}. Livre após contas: ${secret(m.free)}. Receitas ainda previstas: ${secret(m.earnings)}. Saldo estimado: ${secret(m.estimate)}. Não inclui gastos futuros variáveis.`;else if(/(?:quero|pretendo|posso|vou|se eu|quanto sobra).*(?:gastar|comprar)/.test(q)){const raw=s.match(/(?:R\$\s*)?(\d[\d.,]*)/i),v=raw?parseMoney(raw[1]):NaN;if(Number.isFinite(v)&&v>0){const free=amount(cents(m.free)-cents(v));answer=`Após gastar ${secret(v)}, seu saldo seria ${secret(amount(cents(data.cash)-cents(v)))} e o valor livre após as contas cadastradas seria ${secret(free)}. ${free<0?'Esse gasto pode comprometer seus pagamentos.':'Confira outros gastos não cadastrados antes de decidir.'} Nenhuma movimentação foi registrada.`;}}if(answer!==null){$('chatInput').value='';chatAppend('user',s);chatAppend('bot',answer);return;}connectedChatBase();};
+const connectedChatBase=sendChat;sendChat=function(){const s=$('chatInput').value.trim(),q=norm(s),m=projectedMonth();let answer=null;const moneyMatch=s.match(/(?:R\$\s*)?(\d[\d.,]*)/i);const plannedValue=moneyMatch?parseMoney(moneyMatch[1]):NaN;if(lastChatIntent==='spend_planning'&&Number.isFinite(plannedValue)&&plannedValue>0){const free=amount(cents(m.free)-cents(plannedValue));answer=`Se você gastar ${secret(plannedValue)}, o saldo livre após as contas cadastradas ficará em ${secret(free)}. ${free<0?'Esse valor pode deixar suas contas comprometidas.':'Ainda vale considerar alimentação, transporte e outros gastos que não estejam cadastrados.'} Não registrei nenhuma movimentação.`;lastChatIntent='spend_checked';}else if(/\b(conquistas|medalhas|pontos de experiencia|meu nivel|receitas recorrentes|separacao sugerida|orcamento por categoria|limite por categoria)\b/.test(q)){ $('chatInput').value='';chatAppend('user',s);chatAppend('bot','Essa função foi retirada. Você pode consultar suas contas, saldo, Caixinhas ou Agenda.');return;}if(/compromissos.*metas|tarefas.*metas/.test(q)){const items=data.v11Events.filter(e=>e.goal&&!e.done);answer=items.length?items.map(e=>`${sortDate(e.date)} · ${e.title} (${connectedGoalName(e.goal)})`).join('\n'):'Nenhum compromisso pendente vinculado a metas.';}else if(/dinheiro livre|quanto sobra|quanto vai sobrar|previsao.*saldo|comprometido|contas.*restantes/.test(q)&&!/(gastar|comprar)/.test(q))answer=`Saldo disponível: ${secret(data.cash)}. Cobranças restantes deste mês: ${secret(m.fixed+m.debts)}. Livre após contas: ${secret(m.free)}. Receitas ainda previstas: ${secret(m.earnings)}. Saldo estimado: ${secret(m.estimate)}. Não inclui gastos futuros variáveis.`;else if(/(?:quero|pretendo|posso|vou|se eu|quanto sobra|to querendo|estou querendo).*(?:gastar|comprar)/.test(q)){const raw=s.match(/(?:R\$\s*)?(\d[\d.,]*)/i),v=raw?parseMoney(raw[1]):NaN;if(Number.isFinite(v)&&v>0){const free=amount(cents(m.free)-cents(v));answer=`Após gastar ${secret(v)}, seu saldo seria ${secret(amount(cents(data.cash)-cents(v)))} e o valor livre após as contas cadastradas seria ${secret(free)}. ${free<0?'Esse gasto pode comprometer seus pagamentos.':'Confira outros gastos não cadastrados antes de decidir.'} Nenhuma movimentação foi registrada.`;}else{lastChatIntent='spend_planning';answer='Vamos conferir antes de decidir. Quanto você está pensando em gastar hoje? Pode me dizer um valor aproximado. Vou comparar com seu saldo e com as contas que ainda faltam pagar, sem registrar nenhum gasto.';}}if(answer!==null){$('chatInput').value='';chatAppend('user',s);chatAppend('bot',answer);return;}connectedChatBase();};
 
 // Veyra 2.5: atalhos, resumo integrado e cartões personalizáveis.
 function v24Pay(){const now=new Date(),rows=connectedBills(now.getFullYear(),now.getMonth()).filter(b=>!b.paid&&b.outstanding>0);modal('Pagar conta','Selecione uma cobrança deste mês.',rows.length?rows.map((b,i)=>`<div class="list-row"><div class="entry-text"><strong>${escapeHtml(b.title)}</strong><div class="micro muted">${sortDate(b.date)} · ${secret(b.outstanding)}</div></div><button class="btn sm secondary" data-v24-pay="${i}">Pagar</button></div>`).join(''):'<p class="small muted">Nenhuma cobrança pendente neste mês.</p>');document.querySelectorAll('[data-v24-pay]').forEach(btn=>btn.onclick=()=>{const b=rows[Number(btn.dataset.v24Pay)];if(!b)return;if(b.kind==='fixed')payFixedBill(b.id);else {openDebtPayment(b.id);if($('paymentInput'))$('paymentInput').value=String(b.outstanding).replace('.',',')}})}
@@ -1839,158 +1366,33 @@ function veyraRenderTimeline(){
  const active=months.filter(x=>x.inc!==0||x.exp!==0),shown=active.slice(-12),peak=Math.max(1,...shown.flatMap(x=>[x.inc,x.exp]));
  comparison.innerHTML=shown.length?`<div class="veyra-bars">${shown.map(x=>`<div class="veyra-pair"><div class="veyra-columns"><span style="height:${Math.max(3,x.inc/peak*100)}%;background:var(--accent)" title="Entradas: ${money(amount(x.inc))}"></span><span style="height:${Math.max(3,x.exp/peak*100)}%;background:var(--muted)" title="Gastos: ${money(amount(x.exp))}"></span></div><small>${escapeHtml(x.label)}</small></div>`).join('')}</div><p class="micro muted">Verde: entradas · Cinza: gastos · Até 12 meses com movimento.</p>`:'<div class="empty">Sem entradas ou gastos no período.</div>';
 }
-
-// VEYRA DASHBOARD REFERENCE: apresentação baseada nos dados reais da conta.
-let vdSearchReady=false;
-function vdRenderDashboard(){
-  const root=$('vdDashboard');
-  if(!root)return;
-  document.body.classList.toggle('vd-home-active',tab==='home');
-  const key=localDay().slice(0,7);
-  const stats=monthStats(key);
-  const savedTotal=Number(data.reserve||0)+Number(data.goal||0)+boxesTotal();
-  const totalFlow=Math.max(0,Number(stats.income)||0)+Math.max(0,Number(stats.expense)||0);
-  const set=(id,value)=>{const node=$(id);if(node)node.textContent=value};
-  set('vdBalance',secret(data.cash));
-  set('vdIncome',secret(stats.income));
-  set('vdExpense',secret(stats.expense));
-  set('vdSaved',secret(savedTotal));
-  set('vdFlowTotal',secret(totalFlow));
-  set('vdDonutIncome',secret(stats.income));
-  set('vdDonutExpense',secret(stats.expense));
-  set('vdFlowCaption',new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'}));
-  const donut=$('vdDonut');
-  if(donut){
-    const pct=totalFlow>0?Math.max(0,Math.min(100,(Number(stats.income)||0)/totalFlow*100)):50;
-    donut.style.background=privacy
-      ?'conic-gradient(#24332b 0 100%)'
-      :totalFlow>0?`conic-gradient(var(--vd-green) 0 ${pct}%,var(--vd-gold) ${pct}% 100%)`:'conic-gradient(#24332b 0 100%)';
-  }
-  const avatar=$('vdAvatar');
-  if(avatar)avatar.textContent=(String(data.profileName||'V').trim().charAt(0)||'V').toLocaleUpperCase('pt-BR');
-  const privacyIcon=document.querySelector('#vdDashboard .vd-kpi-foot button use');
-  if(privacyIcon)privacyIcon.setAttribute('href',privacy?'#i-eyeoff':'#i-eye');
-
-  const chart=$('vdTrendChart');
-  if(chart){
-    if(privacy){
-      chart.innerHTML='<div class="vd-chart-locked">Gráfico oculto enquanto a privacidade estiver ativada.</div>';
-    }else{
-      const months=[];
-      const base=new Date();base.setDate(1);
-      for(let i=5;i>=0;i--){
-        const d=new Date(base.getFullYear(),base.getMonth()-i,1);
-        const mk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-        const st=monthStats(mk);
-        months.push({label:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),income:Number(st.income)||0,expense:Number(st.expense)||0});
-      }
-      const max=Math.max(1,...months.map(x=>Math.max(x.income,x.expense)));
-      const xAt=i=>48+i*(610/(months.length-1));
-      const yAt=v=>160-(v/max)*126;
-      const pathFor=k=>months.map((m,i)=>(i?'L':'M')+xAt(i).toFixed(1)+' '+yAt(m[k]).toFixed(1)).join(' ');
-      const incomePath=pathFor('income'),expensePath=pathFor('expense');
-      const area=incomePath+' L '+xAt(months.length-1).toFixed(1)+' 174 L '+xAt(0).toFixed(1)+' 174 Z';
-      const grid=[0,1,2,3].map(i=>`<line x1="42" y1="${34+i*43}" x2="672" y2="${34+i*43}" stroke="rgba(190,220,199,.09)" stroke-dasharray="3 5"/>`).join('');
-      const dots=(k,color)=>months.map((m,i)=>`<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(m[k]).toFixed(1)}" r="3.4" fill="${color}" stroke="#0b130f" stroke-width="2"/>`).join('');
-      const labels=months.map((m,i)=>`<text x="${xAt(i).toFixed(1)}" y="198" text-anchor="middle" fill="#74857a" font-size="10">${escapeHtml(m.label)}</text>`).join('');
-      chart.innerHTML=`<svg viewBox="0 0 710 210" role="img" aria-label="Comparativo mensal de entradas e despesas">
-        <defs><linearGradient id="vdIncomeArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#28e6a2" stop-opacity=".18"/><stop offset="1" stop-color="#28e6a2" stop-opacity="0"/></linearGradient></defs>
-        ${grid}<path d="${area}" fill="url(#vdIncomeArea)"/>
-        <path d="${incomePath}" fill="none" stroke="#28e6a2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${expensePath}" fill="none" stroke="#e8b65a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        ${dots('income','#28e6a2')}${dots('expense','#e8b65a')}${labels}
-      </svg>`;
-    }
-  }
-
-  const search=String($('vdSearchInput')?.value||'').trim().toLocaleLowerCase('pt-BR');
-  const all=allTransactions();
-  const filtered=all.filter(t=>{
-    if(!search)return true;
-    return [t._title,t._category,t.date,t._kind].some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(search));
-  }).slice(0,6);
-  const rows=$('vdRecentRows');
-  if(rows){
-    rows.innerHTML=filtered.length?filtered.map(t=>{
-      const income=t._kind==='income',transfer=t._kind==='transfer';
-      const kind=income?'Entrada':transfer?'Transferência':'Saída';
-      const icon=income?'arrowdown':transfer?'transfer':'arrowup';
-      const sign=income?'+':transfer?'':'−';
-      const amountText=privacy?'••••••':sign+money(t.value);
-      return `<div class="vd-transaction-row">
-        <div class="vd-transaction-name"><span class="vd-transaction-icon ${income?'':transfer?'transfer':'expense'}">${elIcon(icon)}</span><div><strong>${escapeHtml(t._title||'Movimentação')}</strong><small>${escapeHtml(kind)}</small></div></div>
-        <span class="vd-date">${escapeHtml(sortDate(t.date))}</span>
-        <span class="vd-category">${escapeHtml(t._category||'Geral')}</span>
-        <strong class="vd-transaction-value ${income?'positive':transfer?'neutral':'negative'}">${amountText}</strong>
-      </div>`;
-    }).join(''):(search?'<div class="vd-empty">Nenhuma movimentação encontrada para essa busca.</div>':'<div class="vd-empty">Ainda não há movimentações. Use “Adicionar” para registrar a primeira.</div>');
-  }
-
-  const goals=typeof v24Goals==='function'?v24Goals():[];
-  const usefulGoals=goals.filter(g=>Number(g.target)>0||Number(g.balance)>0).slice(0,3);
-  const goalList=$('vdGoalsList');
-  if(goalList){
-    goalList.innerHTML=usefulGoals.length?usefulGoals.map(g=>{
-      const balance=Math.max(0,Number(g.balance)||0),target=Math.max(0,Number(g.target)||0);
-      const pct=target>0?Math.max(0,Math.min(100,Math.round(balance/target*100))):0;
-      return `<div class="vd-goal-item"><span class="vd-goal-icon">${elIcon('target')}</span><div class="vd-goal-main">
-        <div class="vd-goal-title"><strong>${escapeHtml(g.name||'Minha meta')}</strong><span>${target?pct+'%':'—'}</span></div>
-        <span class="vd-goal-amount">${secret(balance)}${target?' de '+secret(target):' · Defina uma meta'}</span>
-        <div class="vd-goal-track"><span style="width:${target?pct:0}%"></span></div>
-      </div></div>`;
-    }).join(''):'<div class="vd-empty">Suas metas e Caixinhas aparecerão aqui quando você criar ou definir um objetivo.</div>';
-  }
-
-  const now=new Date();
-  const pending=connectedBills(now.getFullYear(),now.getMonth()).filter(b=>!b.paid&&Number(b.outstanding)>0);
-  set('vdPendingCount',String(pending.length));
-  set('vdPendingCaption',pending.length?pending.length+' pagamento(s) aguardando':'Nenhum pagamento pendente');
-  const forecastText=$('homeForecast')?.textContent||'';
-  const forecastNumber=Number(forecastText.replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'));
-  set('vdForecast',secret(Number.isFinite(forecastNumber)?forecastNumber:stats.net));
-}
-
 const veyraRenderBase=renderAll;
-renderAll=function(){veyraRenderBase();veyraRenderTimeline();vdRenderDashboard();};
+renderAll=function(){veyraRenderBase();veyraRenderTimeline();};
 
-v11Setup();for(const id of ['transactions','debts']){const bar=document.createElement('div');bar.className='v11-tabs';for(const [key,name] of [['transactions','Movimentações'],['debts','Contas'],['insights','Relatórios']]){const b=document.createElement('button');b.type='button';b.textContent=name;b.classList.toggle('active',id===key);b.onclick=()=>goto(key);bar.append(b)}$(id).prepend(bar)}applyTheme();goto('home');renderChat();v7MaybeGuide();
+v11Setup();for(const id of ['transactions','debts']){const bar=document.createElement('div');bar.className='v11-tabs';for(const [key,name] of [['transactions','Movimentações'],['debts','Contas'],['insights','Relatórios']]){const b=document.createElement('button');b.type='button';b.textContent=name;b.classList.toggle('active',id===key);b.onclick=()=>goto(key);bar.append(b)}$(id).prepend(bar)}applyTheme();goto('home');renderChat();v7MaybeGuide();if(!editorSnapshot)persistLocal();
 
 </script>
 <script>
-// Integração de autenticação: normaliza os dados antes de desenhar as telas.
-function veyraApplyState(incoming){
- data={...JSON.parse(JSON.stringify(DEFAULTS)),...JSON.parse(JSON.stringify(incoming||{}))};
- v6Init();v11Ready();privacy=!!data.v5Privacy;
- editorSnapshot=null;historyUnlocked=false;sessionChatHistory=[];chatProposal=null;lastChatIntent='';currentForm=null;filter='all';monthOffset=0;
- document.body.classList.remove('editor-on');
- if($('editorBanner'))$('editorBanner').classList.add('hidden');
- window.__FINANCIAS_WIPE__=false;
- renderAll();renderChat();goto('home');
-}
-window.veyraBridge={
+// Integração de autenticação sem alterar a lógica das telas.
+window.veyraBridge = {
  read:()=>JSON.parse(JSON.stringify(data)),
- load:veyraApplyState,
- clear:()=>veyraApplyState({}),
- persist:()=>veyraOriginalPersist()
+ load:(incoming)=>{data={...DEFAULTS,...incoming};v6Init();for(const k of ['debts','incomes','expenses','movements','pensei','reminders','boxes','fixedBills'])if(!Array.isArray(data[k]))data[k]=[];sessionChatHistory=Array.isArray(data.botMemory)?data.botMemory.slice(-45):[];renderAll();persistLocal()},
+ clear:()=>{data=JSON.parse(JSON.stringify(DEFAULTS));sessionChatHistory=[];v6Init();renderAll()},
 };
 const veyraOriginalPersist=persistLocal;
-persistLocal=function(){
- if(!window.veyraCloudUser||window.veyraLoadingCloud)return;
- veyraOriginalPersist();
- if(!window.__FINANCIAS_WIPE__&&!editorSnapshot)window.dispatchEvent(new Event('veyra-finance-changed'));
-};
+persistLocal=function(){veyraOriginalPersist();if(window.veyraCloudUser&&!window.veyraLoadingCloud&&!editorSnapshot){window.dispatchEvent(new Event('veyra-finance-changed'))}};
+// Bloqueia a aplicação enquanto a identidade é verificada.
 window.veyraCloudUser=null;
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {getFirestore, doc, getDocFromServer, setDoc, serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {getFirestore, doc, getDoc, setDoc, serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const config={apiKey:'AIzaSyDlyOs1eJ_i_hOg1NX3xo_CAioLUJ71RqI',authDomain:'veyra-1708.firebaseapp.com',projectId:'veyra-1708',storageBucket:'veyra-1708.firebasestorage.app',messagingSenderId:'500062900520',appId:'1:500062900520:web:87c958046c83f4dae3001d'};
 const auth=getAuth(initializeApp(config)), db=getFirestore(auth.app);
 const gate=document.getElementById('veyraAuth'), status=document.getElementById('vaStatus'), cloud=document.getElementById('veyraCloudStatus');
 const form=document.getElementById('vaForm'),userInput=document.getElementById('vaUser'),passInput=document.getElementById('vaPass'), submit=document.getElementById('vaSubmit'),switchButton=document.getElementById('vaSwitch');
-let registering=false, loaded=false, busy=false, dirty=false, saving=false, timer=null, session=0, lastSaved='', initialLocal=null, initialOwner=null, loadingTask=null, loadedUid=null, saveTask=null;
-const cacheOwnerKey='veyra_cache_owner_uid';
+let registering=false, loaded=false, busy=false, dirty=false, saving=false, timer=null, session=0, lastSaved='', initialLocal=null;
 const normalizedUser=()=>userInput.value.trim().toLowerCase();
 const syntheticEmail=(nick)=>nick+'@users.veyra.app';
 const hasRecords=(d)=>!!d&&(Number(d.cash)||Number(d.reserve)||Number(d.goal)||['debts','incomes','expenses','movements','boxes','fixedBills','v9Journal'].some(k=>Array.isArray(d[k])&&d[k].length));
@@ -1998,77 +1400,26 @@ const showStatus=(msg)=>{status.textContent=msg};
 function setMode(create){registering=create;submit.textContent=create?'Criar conta':'Entrar';switchButton.textContent=create?'Já tenho conta':'Criar uma conta';passInput.autocomplete=create?'new-password':'current-password';document.getElementById('vaTitle').textContent=create?'Escolha seu nick e sua senha.':'Seu dinheiro, no seu controle.';showStatus('')}
 switchButton.onclick=()=>setMode(!registering);
 function errorMessage(e){const c=e?.code||'';if(c==='auth/operation-not-allowed')return 'O Firebase ainda não permite login por senha. Ative E-mail/senha em Authentication > Método de login.';if(c==='auth/email-already-in-use')return 'Este nick já está cadastrado.';if(['auth/invalid-credential','auth/user-not-found','auth/wrong-password'].includes(c))return 'Usuário ou senha incorretos.';if(c==='auth/weak-password')return 'Crie uma senha mais forte, com pelo menos 6 caracteres.';if(c==='permission-denied')return 'O Firestore bloqueou o acesso. As regras precisam permitir users/{uid}/private/finance para o próprio usuário.';if(c==='auth/network-request-failed'||e?.message?.includes('offline'))return 'Sem conexão. Tente de novo quando estiver online.';return 'Não foi possível concluir: '+(e?.message||c||'erro desconhecido')}
-function deadline(promise,ms,message){let id;return Promise.race([promise,new Promise((_,reject)=>{id=setTimeout(()=>reject(new Error(message)),ms)})]).finally(()=>clearTimeout(id))}
-function lockForm(){submit.disabled=busy||!!loadingTask;switchButton.disabled=busy||!!loadingTask}
-const persistenceReady=setPersistence(auth,browserLocalPersistence).catch(e=>{console.warn('Persistência de login indisponível',e)});
-form.onsubmit=async(e)=>{
- e.preventDefault();if(busy||loadingTask)return;
- const username=normalizedUser();if(!/^[a-z0-9_]{3,25}$/.test(username)){showStatus('Use de 3 a 25 letras, números ou _.');return}
- busy=true;lockForm();showStatus('Autenticando…');
- try{
-  await deadline(persistenceReady,10000,'Não foi possível preparar o login. Tente novamente.');
-  const email=syntheticEmail(username);
-  const credential=await deadline(registering?createUserWithEmailAndPassword(auth,email,passInput.value):signInWithEmailAndPassword(auth,email,passInput.value),20000,'O login demorou demais. Confira a conexão e tente novamente.');
-  passInput.value='';
-  await ensureAccount(credential.user);
- }catch(err){console.error(err);showStatus(errorMessage(err))}
- finally{busy=false;lockForm()}
-};
-function writeNow(){
- if(saveTask)return saveTask;
- if(!loaded||!auth.currentUser||!dirty)return Promise.resolve();
- const token=session,currentUser=auth.currentUser,snapshot=window.veyraBridge.read(),json=JSON.stringify(snapshot);
- if(json===lastSaved){dirty=false;cloud.textContent='Salvo na nuvem';return Promise.resolve()}
- saving=true;cloud.textContent='Salvando…';
- saveTask=(async()=>{
-  try{
-   await setDoc(doc(db,'users',currentUser.uid,'private','finance'),{state:snapshot,updatedAt:serverTimestamp(),version:1});
-   if(token===session&&auth.currentUser?.uid===currentUser.uid){lastSaved=json;dirty=JSON.stringify(window.veyraBridge.read())!==json;cloud.textContent=dirty?'Alterações pendentes':'Salvo na nuvem'}
-  }catch(e){if(token===session){dirty=true;cloud.textContent='Não sincronizado';console.error(e);showStatus(errorMessage(e))}}
-  finally{saving=false;saveTask=null;if(dirty&&loaded){clearTimeout(timer);timer=setTimeout(writeNow,7000)}}
- })();return saveTask;
-}
-function queue(){if(!loaded||!auth.currentUser||auth.currentUser.uid!==loadedUid)return;dirty=true;cloud.textContent='Alterações pendentes';clearTimeout(timer);timer=setTimeout(writeNow,1000)}
+setPersistence(auth,browserLocalPersistence).catch(e=>showStatus(errorMessage(e)));
+form.onsubmit=async(e)=>{e.preventDefault();if(busy)return;const username=normalizedUser();if(!/^[a-z0-9_]{3,25}$/.test(username)){showStatus('Use de 3 a 25 letras, números ou _.');return}busy=true;submit.disabled=true;showStatus('Autenticando…');try{const email=syntheticEmail(username);if(registering)await createUserWithEmailAndPassword(auth,email,passInput.value);else await signInWithEmailAndPassword(auth,email,passInput.value);passInput.value='';}catch(err){showStatus(errorMessage(err))}finally{busy=false;submit.disabled=false}};
+async function writeNow(){if(!loaded||!auth.currentUser||saving||!dirty)return;const token=session;const currentUser=auth.currentUser, snapshot=window.veyraBridge.read();const json=JSON.stringify(snapshot);if(json===lastSaved){dirty=false;cloud.textContent='Salvo na nuvem';return}saving=true;cloud.textContent='Salvando…';try{await setDoc(doc(db,'users',currentUser.uid,'private','finance'),{state:snapshot,updatedAt:serverTimestamp(),version:1});if(token===session&&auth.currentUser?.uid===currentUser.uid){lastSaved=json;dirty=JSON.stringify(window.veyraBridge.read())!==json;cloud.textContent=dirty?'Alterações pendentes':'Salvo na nuvem'}}catch(e){dirty=true;cloud.textContent='Não sincronizado';console.error(e);showStatus(errorMessage(e))}finally{saving=false;if(dirty&&loaded&&auth.currentUser?.uid===currentUser.uid){clearTimeout(timer);timer=setTimeout(writeNow,7000)}}}
+function queue(){if(!loaded||!auth.currentUser)return;dirty=true;cloud.textContent='Alterações pendentes';clearTimeout(timer);timer=setTimeout(writeNow,1000)}
 window.addEventListener('veyra-finance-changed',queue);
-function ensureAccount(user){
- if(!user||auth.currentUser?.uid!==user.uid)return Promise.resolve();
- if(loaded&&loadedUid===user.uid)return Promise.resolve();
- if(loadingTask?.uid===user.uid)return loadingTask.promise;
- const task={uid:user.uid,promise:null};loadingTask=task;lockForm();
- task.promise=switchAccount(user).finally(()=>{if(loadingTask===task){loadingTask=null;lockForm()}});
- return task.promise;
+async function switchAccount(user){const token=++session;clearTimeout(timer);loaded=false;dirty=false;lastSaved='';window.veyraCloudUser=null;gate.hidden=false;showStatus('Carregando seus registros…');cloud.textContent='Sincronizando…';window.veyraLoadingCloud=true;
+try{const ref=doc(db,'users',user.uid,'private','finance');const result=await getDoc(ref);if(token!==session)return;
+if(result.exists()&&result.data()?.state){const state=result.data().state;window.veyraBridge.load(state);lastSaved=JSON.stringify(window.veyraBridge.read());cloud.textContent='Salvo na nuvem';}
+else{const existing=initialLocal||window.veyraBridge.read();if(hasRecords(existing)){
+ const importIt=window.confirm('Encontramos registros antigos neste navegador. Deseja vincular estes dados à sua nova conta?\n\nOK: enviar seus dados antigos para a conta.\nCancelar: iniciar uma conta vazia.');
+ if(importIt){window.veyraBridge.load(existing);dirty=true;cloud.textContent='Ainda não sincronizado';}
+ else{window.veyraBridge.clear();cloud.textContent='Conta vazia'}
+}else{window.veyraBridge.clear();cloud.textContent='Conta nova'}
 }
-async function switchAccount(user){
- const token=++session;clearTimeout(timer);loaded=false;loadedUid=null;dirty=false;lastSaved='';window.veyraCloudUser=null;gate.hidden=false;showStatus('Carregando seus registros…');cloud.textContent='Sincronizando…';window.veyraLoadingCloud=true;
- try{
-  const ref=doc(db,'users',user.uid,'private','finance');
-  const result=await deadline(getDocFromServer(ref),20000,'O carregamento demorou demais. Confira a conexão e entre novamente.');
-  if(token!==session||auth.currentUser?.uid!==user.uid)return;
-  if(result.exists()){
-   const state=result.data()?.state;
-   if(!state||typeof state!=='object'||Array.isArray(state))throw new Error('Os dados na nuvem estão em formato inesperado. Nenhum registro foi sobrescrito.');
-   window.veyraBridge.load(state);lastSaved=JSON.stringify(window.veyraBridge.read());cloud.textContent='Salvo na nuvem';
-  }else{
-   const existing=initialLocal;
-   if((!initialOwner||initialOwner===user.uid)&&hasRecords(existing)&&window.confirm('Encontramos registros antigos neste navegador. Deseja vincular estes dados à sua conta?\n\nOK: importar os registros.\nCancelar: iniciar uma conta vazia.')){window.veyraBridge.load(existing);dirty=true;cloud.textContent='Ainda não sincronizado'}
-   else{window.veyraBridge.clear();dirty=true;cloud.textContent='Conta nova'}
-  }
-  // Só grava o cache depois de confirmar que os dados pertencem à sessão atual.
-  loadedUid=user.uid;window.veyraCloudUser=user.uid;loaded=true;
-  try{localStorage.setItem(cacheOwnerKey,user.uid)}catch(_){}
-  window.veyraBridge.persist();initialLocal=null;initialOwner=user.uid;
-  gate.hidden=true;showStatus('');if(dirty)writeNow();
- }catch(err){if(token===session){console.error(err);loaded=false;loadedUid=null;gate.hidden=false;showStatus('Não foi possível carregar os dados da conta. '+errorMessage(err));cloud.textContent='Falha na conexão'}}
- finally{if(token===session)window.veyraLoadingCloud=false}
-}
-initialLocal=window.veyraBridge.read();try{initialOwner=localStorage.getItem(cacheOwnerKey)}catch(_){}
-onAuthStateChanged(auth,user=>{
- if(!user){session++;clearTimeout(timer);loaded=false;loadedUid=null;dirty=false;loadingTask=null;window.veyraCloudUser=null;window.veyraLoadingCloud=false;gate.hidden=false;cloud.textContent='Faça login';try{window.veyraBridge.clear()}catch(e){console.error(e)}if(!busy)showStatus('');lockForm();return}
- ensureAccount(user);
-},err=>{console.error(err);showStatus(errorMessage(err))});
-document.getElementById('veyraLogout').onclick=async()=>{
- try{if(dirty||saving){cloud.textContent='Salvando antes de sair…';await deadline(writeNow(),15000,'Não foi possível concluir o salvamento. Confira sua conexão.');if(dirty){alert('Seus dados ainda não foram enviados à nuvem. Confira sua conexão antes de sair.');return}}await signOut(auth)}catch(e){alert(errorMessage(e))}
-};
+window.veyraCloudUser=user.uid;loaded=true;gate.hidden=true;showStatus('');if(dirty)await writeNow();
+}catch(err){if(token===session){gate.hidden=false;showStatus('Não foi possível carregar os dados da conta. '+errorMessage(err));cloud.textContent='Falha na conexão';}}
+finally{window.veyraLoadingCloud=false}}
+initialLocal=window.veyraBridge.read();
+onAuthStateChanged(auth,async user=>{if(!user){session++;clearTimeout(timer);loaded=false;window.veyraCloudUser=null;window.veyraBridge.clear();gate.hidden=false;cloud.textContent='Faça login';showStatus('');return}await switchAccount(user)});
+document.getElementById('veyraLogout').onclick=async()=>{if(dirty||saving){showStatus('Salvando antes de sair…');await writeNow();if(dirty){alert('Seus dados ainda não foram enviados à nuvem. Confira sua conexão antes de sair.');return}}await signOut(auth)};
 window.addEventListener('online',()=>{if(dirty)writeNow()});
 window.addEventListener('pagehide',()=>{if(dirty&&auth.currentUser&&!saving)writeNow()});
 </script>
@@ -2078,355 +1429,5 @@ if ('serviceWorker' in navigator) {
   addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
 </script>
-
-<style id="veyra-dashboard-reference">
-:root{
-  --vd-bg:#070b09;
-  --vd-panel:#0d1511;
-  --vd-panel-2:#111c16;
-  --vd-line:rgba(196,231,211,.10);
-  --vd-green:#28e6a2;
-  --vd-green-soft:rgba(40,230,162,.12);
-  --vd-gold:#e8b65a;
-  --vd-red:#f07b86;
-  --vd-text:#f3f8f4;
-  --vd-muted:#8e9f94;
-}
-html,body{min-height:100%;background:var(--vd-bg)}
-body{
-  background:
-    radial-gradient(ellipse 900px 460px at 56% -240px,rgba(27,219,142,.16),transparent 72%),
-    radial-gradient(ellipse 520px 300px at 100% 45%,rgba(20,126,83,.055),transparent 72%),
-    var(--vd-bg)!important;
-  color:var(--vd-text);
-}
-.side-menu{
-  width:250px!important;
-  background:linear-gradient(180deg,#080e0b 0%,#070c09 100%)!important;
-  border-right:1px solid var(--vd-line)!important;
-  padding:26px 15px 20px!important;
-}
-.side-title{
-  display:flex!important;align-items:center;gap:2px;
-  padding:4px 10px 30px!important;
-  color:#f4faf6;font-size:21px!important;font-weight:850!important;
-  letter-spacing:-.8px;
-}
-.side-title:before{
-  width:35px!important;height:35px!important;border-radius:11px!important;
-  margin-right:9px!important;background:linear-gradient(145deg,#42f5b5,#14b982)!important;
-  box-shadow:0 7px 22px rgba(40,230,162,.17);
-}
-.side-title button{display:none!important}
-.vd-side-label{
-  color:#607168;font-size:9px;font-weight:800;letter-spacing:1.25px;
-  padding:0 12px 11px;margin-top:2px;
-}
-.side-item{
-  display:flex!important;align-items:center;gap:13px;
-  min-height:45px!important;padding:0 13px!important;margin:3px 0!important;
-  border-radius:11px!important;color:#a6b4aa!important;
-  font-size:12px!important;font-weight:650!important;
-  text-align:left;transition:all .18s ease;
-}
-.side-item .icon{width:17px;height:17px;color:#809287}
-.side-item span{flex:1}
-.side-item:hover{background:rgba(40,230,162,.065)!important;color:#effbf4!important}
-.side-item.active{
-  color:var(--vd-green)!important;background:rgba(40,230,162,.105)!important;
-  border:1px solid rgba(40,230,162,.13)!important;
-  box-shadow:inset 2px 0 0 var(--vd-green)!important;
-}
-.side-item.active .icon{color:var(--vd-green)}
-.vd-side-bottom{margin-top:auto;padding-top:18px}
-.vd-side-note{
-  display:flex;align-items:center;gap:10px;padding:13px 11px;margin:8px 0 15px;
-  border:1px solid var(--vd-line);border-radius:12px;background:rgba(255,255,255,.018);
-}
-.vd-side-note strong{display:block;font-size:10px;color:#dce8df}
-.vd-side-note small{display:block;margin-top:3px;font-size:9px;color:#718177}
-.vd-live-dot{width:8px;height:8px;border-radius:50%;background:var(--vd-green);box-shadow:0 0 12px rgba(40,230,162,.55);flex:none}
-.app-header{
-  position:sticky!important;top:0;z-index:70;
-  width:calc(100% - 250px)!important;margin-left:250px!important;
-  padding:15px 34px 13px!important;
-  background:rgba(7,12,9,.91)!important;border-bottom:1px solid var(--vd-line)!important;
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-}
-.app-header .shell{width:100%!important;max-width:1500px!important;margin:0 auto!important;padding:0!important}
-.vd-topbar{display:flex;align-items:center;gap:12px!important;max-width:none!important}
-.vd-topbar .brand{display:none}
-.vd-searchbox{
-  display:flex;align-items:center;gap:10px;width:min(440px,42vw);height:42px;
-  padding:0 13px;border:1px solid var(--vd-line);border-radius:11px;
-  background:#101813;color:#718278;
-}
-.vd-searchbox svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
-.vd-searchbox input{
-  width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--vd-text);
-  font-size:12px;
-}
-.vd-searchbox input::placeholder{color:#708076}
-.vd-searchbox kbd{
-  border:1px solid rgba(255,255,255,.10);border-radius:5px;padding:2px 5px;
-  color:#718177;font-size:9px;white-space:nowrap;
-}
-.vd-add-button{
-  display:flex;align-items:center;justify-content:center;gap:7px;margin-left:auto;
-  min-height:40px;padding:0 16px;border:0;border-radius:10px;
-  background:linear-gradient(135deg,#39f0ae,#17c88a);color:#062016;
-  font-size:11px;font-weight:850;box-shadow:0 7px 22px rgba(40,230,162,.14);
-}
-.vd-add-button span{font-size:18px;line-height:1}
-.vd-add-button:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.app-header .top-icon{
-  width:39px;height:39px;border-radius:11px;background:#101813!important;
-  border:1px solid var(--vd-line)!important;color:#c2d0c6!important;
-}
-.vd-avatar{
-  display:grid;place-items:center;width:37px;height:37px;border-radius:50%;
-  border:2px solid rgba(40,230,162,.45);background:#193c2d;color:#bfffe3;
-  font-size:13px;font-weight:850;cursor:pointer;
-}
-.app-header .eyebrow{margin-top:13px!important;color:var(--vd-green)!important;font-size:9px!important;letter-spacing:1.2px!important;font-weight:850}
-.app-header .page-title{font-size:22px!important;line-height:1.2!important;letter-spacing:-.65px!important;margin:4px 0 0!important;color:#f3f8f4!important}
-.app-header .page-sub{font-size:11px!important;margin-top:4px!important;color:#8e9f94!important}
-main.shell{
-  width:calc(100% - 250px)!important;max-width:none!important;
-  margin:0 0 0 250px!important;padding:25px 34px 58px!important;
-}
-#home>.vd-dashboard{display:block}
-#home>:not(#vdDashboard){display:none!important}
-.vd-dashboard{width:100%;max-width:1500px;margin:0 auto}
-.vd-dashboard-heading{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 19px;
-}
-.vd-dashboard-heading h2{font-size:18px;letter-spacing:-.55px;margin:4px 0 3px;font-weight:850}
-.vd-dashboard-heading p{margin:0;color:var(--vd-muted);font-size:11px}
-.vd-eyebrow{font-size:9px;font-weight:850;letter-spacing:1.2px;color:var(--vd-green)}
-.vd-period-pill{
-  display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--vd-line);
-  border-radius:9px;background:rgba(255,255,255,.018);font-size:10px;color:#b6c5ba;
-}
-.vd-period-dot{width:6px;height:6px;border-radius:50%;background:var(--vd-green)}
-.vd-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:14px}
-.vd-kpi{
-  min-width:0;min-height:116px;padding:16px 17px 13px;border:1px solid var(--vd-line);
-  border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.028),rgba(255,255,255,.008)),#0c1410;
-  box-shadow:0 9px 24px rgba(0,0,0,.13);display:flex;flex-direction:column;justify-content:space-between;
-}
-.vd-kpi-featured{
-  background:linear-gradient(135deg,#39f2ac 0%,#17cb8b 100%);
-  border-color:rgba(65,255,187,.65);color:#052318;box-shadow:0 10px 30px rgba(32,224,153,.13);
-}
-.vd-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#9baca1;font-size:10px;font-weight:650}
-.vd-kpi-featured .vd-kpi-top{color:rgba(3,39,25,.75)}
-.vd-kpi-icon{
-  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
-  background:rgba(255,255,255,.055);color:#d2e4d8;
-}
-.vd-kpi-icon .icon{width:15px;height:15px}
-.vd-kpi-icon.vd-green{color:var(--vd-green);background:rgba(40,230,162,.11)}
-.vd-kpi-icon.vd-red{color:var(--vd-red);background:rgba(240,123,134,.10)}
-.vd-kpi-icon.vd-gold{color:var(--vd-gold);background:rgba(232,182,90,.10)}
-.vd-kpi>strong{display:block;min-width:0;margin:9px 0 8px;font-size:clamp(19px,1.8vw,25px);line-height:1.1;letter-spacing:-.8px;overflow-wrap:anywhere;color:#f2f8f3}
-.vd-kpi-featured>strong{color:#042116;font-size:clamp(22px,2vw,28px)}
-.vd-kpi-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#718278;font-size:9px}
-.vd-kpi-featured .vd-kpi-foot{color:rgba(4,38,24,.75)}
-.vd-kpi-foot button{display:grid;place-items:center;border:0;background:transparent;color:inherit;padding:2px}
-.vd-kpi-foot button .icon{width:14px;height:14px}
-.vd-trend-up{color:var(--vd-green);font-style:normal;font-weight:900}
-.vd-quick-actions{display:flex;align-items:center;gap:8px;margin:0 0 16px}
-.vd-quick-actions button{
-  display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border:1px solid var(--vd-line);
-  border-radius:10px;background:rgba(255,255,255,.018);color:#d6e2d9;font-size:10px;font-weight:700;
-}
-.vd-quick-actions button:hover{border-color:rgba(40,230,162,.3);background:rgba(40,230,162,.055)}
-.vd-quick-icon{width:27px;height:27px;border-radius:8px;background:rgba(40,230,162,.10);color:var(--vd-green);display:grid;place-items:center}
-.vd-quick-icon .icon{width:15px;height:15px}
-.vd-analytics-grid{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.65fr);gap:13px;margin-bottom:13px}
-.vd-panel{
-  min-width:0;padding:17px;border:1px solid var(--vd-line);border-radius:13px;
-  background:linear-gradient(150deg,rgba(255,255,255,.022),rgba(255,255,255,.006)),#0b130f;
-  box-shadow:0 8px 25px rgba(0,0,0,.12);
-}
-.vd-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
-.vd-panel-heading h3{margin:0;color:#eff7f1;font-size:12px;font-weight:800;letter-spacing:-.1px}
-.vd-panel-heading p{margin:4px 0 0;color:#718278;font-size:9px}
-.vd-panel-more{color:#6e8075;letter-spacing:2px;font-size:13px}
-.vd-donut-layout{display:flex;align-items:center;justify-content:center;gap:19px;min-height:190px}
-.vd-donut{
-  width:158px;height:158px;border-radius:50%;display:grid;place-items:center;flex:none;
-  background:conic-gradient(var(--vd-green) 0 50%,var(--vd-gold) 50% 100%);
-  position:relative;box-shadow:0 0 28px rgba(40,230,162,.07);
-}
-.vd-donut:before{content:"";position:absolute;inset:15px;border-radius:50%;background:#0c1510;border:1px solid rgba(255,255,255,.035)}
-.vd-donut-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
-.vd-donut-center strong{font-size:16px;letter-spacing:-.55px;color:#f3f8f4}
-.vd-donut-center span{font-size:9px;color:#7e9084}
-.vd-legend-list{display:flex;flex-direction:column;gap:13px;min-width:0;flex:1}
-.vd-legend-list>div{display:grid;grid-template-columns:8px minmax(0,1fr);gap:6px 8px;align-items:center;color:#91a196;font-size:9px}
-.vd-legend-list>div strong{grid-column:2;font-size:12px;color:#e5eee7}
-.vd-legend-dot{width:7px;height:7px;border-radius:50%}
-.vd-legend-dot.income{background:var(--vd-green)}
-.vd-legend-dot.expense{background:var(--vd-gold)}
-.vd-legend-list small{font-size:8px;color:#607168;line-height:1.4}
-.vd-chart-legend{display:flex;align-items:center;gap:12px;color:#8fa095;font-size:9px}
-.vd-chart-legend span{display:flex;align-items:center;gap:5px}
-.vd-chart-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
-.vd-chart-legend i.income{background:var(--vd-green)}
-.vd-chart-legend i.expense{background:var(--vd-gold)}
-.vd-trend-chart{width:100%;min-height:190px;overflow:hidden}
-.vd-trend-chart svg{display:block;width:100%;height:auto;min-height:180px;overflow:visible}
-.vd-chart-locked{display:grid;place-items:center;min-height:180px;color:#819187;font-size:11px;text-align:center;padding:20px}
-.vd-bottom-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.82fr);gap:13px;margin-bottom:13px}
-.vd-text-link{border:0;background:transparent;color:var(--vd-green);font-size:9px;font-weight:800;white-space:nowrap;padding:3px}
-.vd-text-link span{font-size:12px;margin-left:3px}
-.vd-table-head,.vd-transaction-row{
-  display:grid;grid-template-columns:minmax(140px,1.3fr) minmax(70px,.65fr) minmax(90px,.85fr) minmax(90px,.75fr);
-  align-items:center;gap:10px;
-}
-.vd-table-head{padding:9px 9px;border-bottom:1px solid var(--vd-line);color:#65766b;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
-.vd-transaction-row{padding:11px 9px;border-bottom:1px solid rgba(255,255,255,.045);color:#a9b8ad;font-size:9px}
-.vd-transaction-row:last-child{border-bottom:0}
-.vd-transaction-name{display:flex;align-items:center;gap:9px;min-width:0}
-.vd-transaction-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(40,230,162,.09);color:var(--vd-green);flex:none}
-.vd-transaction-icon.expense{background:rgba(240,123,134,.09);color:var(--vd-red)}
-.vd-transaction-icon.transfer{background:rgba(232,182,90,.09);color:var(--vd-gold)}
-.vd-transaction-icon .icon{width:14px;height:14px}
-.vd-transaction-name strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e5eee7;font-size:9px;font-weight:750}
-.vd-transaction-name small{display:block;margin-top:3px;color:#68796e;font-size:8px}
-.vd-transaction-row .vd-transaction-value{text-align:right;font-weight:800;color:#e8f2eb;font-size:10px;white-space:nowrap}
-.vd-transaction-row .positive{color:var(--vd-green)}
-.vd-transaction-row .negative{color:var(--vd-red)}
-.vd-transaction-row .neutral{color:#d5c18e}
-.vd-empty{padding:28px 10px;text-align:center;color:#718177;font-size:10px}
-.vd-goals-list{display:flex;flex-direction:column;gap:15px;padding:2px 1px 13px}
-.vd-goal-item{display:grid;grid-template-columns:27px minmax(0,1fr);gap:9px;align-items:start}
-.vd-goal-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:rgba(40,230,162,.10);color:var(--vd-green)}
-.vd-goal-icon .icon{width:14px;height:14px}
-.vd-goal-main{min-width:0}
-.vd-goal-title{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.vd-goal-title strong{font-size:9px;color:#e5eee7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vd-goal-title span{font-size:9px;color:var(--vd-green);font-weight:800}
-.vd-goal-amount{display:block;margin-top:4px;color:#75867b;font-size:8px}
-.vd-goal-track{height:5px;border-radius:9px;background:#1a2820;margin-top:8px;overflow:hidden}
-.vd-goal-track span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#17c88a,#54f4b9)}
-.vd-goal-add{width:100%;min-height:37px;border:1px dashed rgba(40,230,162,.28);border-radius:9px;background:rgba(40,230,162,.035);color:#b6e9d1;font-size:9px;font-weight:750}
-.vd-goal-add span{font-size:15px;vertical-align:-1px;margin-right:4px}
-.vd-footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.vd-mini-panel{display:flex;align-items:center;gap:11px;padding:13px 15px}
-.vd-mini-icon{width:32px;height:32px;border-radius:10px;background:rgba(40,230,162,.09);color:var(--vd-green);display:grid;place-items:center;flex:none}
-.vd-mini-icon .icon{width:16px;height:16px}
-.vd-mini-panel>div:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.vd-mini-panel span{font-size:8px;color:#8a9a8f}
-.vd-mini-panel strong{font-size:15px;color:#eff7f1;line-height:1.1}
-.vd-mini-panel small{font-size:8px;color:#66776c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vd-mini-panel>button{width:27px;height:27px;border:1px solid var(--vd-line);border-radius:8px;background:transparent;color:#a6b8aa}
-#home .vd-dashboard .vd-kpi,#home .vd-dashboard .vd-panel{margin:0}
-#home .vd-dashboard .icon{stroke-width:1.8}
-body.light{
-  --vd-bg:#f2f7f4;--vd-panel:#fff;--vd-panel-2:#f6faf7;--vd-line:rgba(31,64,46,.12);
-  --vd-text:#17241b;--vd-muted:#64776a;
-  background:radial-gradient(ellipse 900px 460px at 56% -240px,rgba(27,219,142,.13),transparent 72%),#f2f7f4!important;
-}
-body.light .side-menu{background:linear-gradient(180deg,#fff,#f4f8f5)!important}
-body.light .side-title{color:#17241b}
-body.light .vd-side-note strong,body.light .vd-panel-heading h3,body.light .vd-transaction-name strong,body.light .vd-goal-title strong,body.light .vd-mini-panel strong{color:#17241b}
-body.light .vd-panel,body.light .vd-kpi:not(.vd-kpi-featured){background:#fff}
-body.light .vd-donut:before{background:#fff}
-body.light .vd-kpi>strong{color:#17241b}
-body.light .vd-kpi-foot,body.light .vd-kpi-top,body.light .vd-panel-heading p{color:#64776a}
-body.light .vd-searchbox{background:#fff;color:#64776a}
-body.light .vd-searchbox input{color:#17241b}
-body.light .vd-transaction-row{border-color:rgba(31,64,46,.08)}
-body.light .vd-transaction-name small,body.light .vd-transaction-row{color:#64776a}
-@media(min-width:1500px){
-  main.shell{padding-left:44px!important;padding-right:44px!important}
-  .vd-kpi{min-height:124px;padding:18px 20px 15px}
-  .vd-panel{padding:19px}
-}
-@media(max-width:1023px){
-  body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
-  .side-menu{width:min(300px,88vw)!important;transform:translateX(-105%);z-index:95}
-  .side-menu.open{transform:translateX(0)}
-  .side-shade{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:90}
-  .side-shade.open{display:block}
-  .app-header{width:100%!important;margin:0!important;padding:13px 22px 12px!important;position:relative!important}
-  .app-header .shell{max-width:900px!important;padding:0!important}
-  main.shell{width:100%!important;max-width:100%!important;margin:0!important;padding:22px 22px 35px!important}
-  .vd-topbar .brand{display:flex}
-  .vd-searchbox{width:min(360px,34vw)}
-  .vd-dashboard{max-width:900px}
-  .vd-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vd-analytics-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
-  .vd-bottom-grid{grid-template-columns:minmax(0,1.35fr) minmax(240px,.85fr)}
-  .bottom-nav{display:block!important}
-  .nav-items{max-width:900px}
-}
-@media(max-width:680px){
-  .app-header{padding:12px 15px 10px!important}
-  .app-header .shell{padding:0!important}
-  .vd-topbar{gap:8px!important;flex-wrap:wrap}
-  .vd-topbar .brand{font-size:16px;order:1}
-  .vd-topbar .menu-trigger{order:0}
-  .vd-searchbox{order:5;width:100%;height:39px}
-  .vd-searchbox kbd{display:none}
-  .vd-add-button{order:2;margin-left:auto;min-height:36px;padding:0 11px;font-size:10px}
-  .vd-topbar .top-icon{order:3;width:35px;height:35px}
-  .vd-avatar{order:4;width:34px;height:34px}
-  .app-header .eyebrow{margin-top:13px!important}
-  .app-header .page-title{font-size:20px!important}
-  main.shell{padding:17px 15px 27px!important}
-  .vd-dashboard-heading{align-items:flex-start;margin-bottom:14px}
-  .vd-dashboard-heading h2{font-size:17px}
-  .vd-dashboard-heading p{max-width:250px;font-size:10px}
-  .vd-period-pill{font-size:9px;padding:7px 8px}
-  .vd-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .vd-kpi{min-height:106px;padding:13px 12px 11px;border-radius:12px}
-  .vd-kpi-top{font-size:9px}
-  .vd-kpi-icon{width:25px;height:25px}
-  .vd-kpi>strong{font-size:clamp(17px,5vw,21px)}
-  .vd-kpi-featured>strong{font-size:clamp(19px,5.2vw,23px)}
-  .vd-kpi-foot{font-size:8px}
-  .vd-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
-  .vd-quick-actions button{justify-content:center;flex-direction:column;gap:5px;padding:7px 3px;font-size:8px}
-  .vd-quick-icon{width:29px;height:29px}
-  .vd-analytics-grid,.vd-bottom-grid{grid-template-columns:minmax(0,1fr);gap:10px}
-  .vd-panel{padding:14px;border-radius:12px}
-  .vd-donut-layout{min-height:165px;gap:24px}
-  .vd-donut{width:138px;height:138px}
-  .vd-donut:before{inset:13px}
-  .vd-trend-chart{min-height:165px}
-  .vd-trend-chart svg{min-height:160px}
-  .vd-footer-grid{grid-template-columns:minmax(0,1fr);gap:9px}
-  .vd-table-head{display:none}
-  .vd-transaction-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 9px;padding:10px 3px}
-  .vd-transaction-row>.vd-date{grid-column:1;grid-row:2;padding-left:37px}
-  .vd-transaction-row>.vd-category{display:none}
-  .vd-transaction-row>.vd-transaction-value{grid-column:2;grid-row:1/3}
-  .vd-transaction-name strong{font-size:10px}
-  .vd-transaction-name small{font-size:8px}
-  .vd-goal-title strong{font-size:10px}
-  .vd-goal-amount{font-size:9px}
-  .vd-mini-panel{padding:12px}
-}
-@media(max-width:380px){
-  .vd-kpi-grid{gap:7px}
-  .vd-kpi{padding:11px 9px}
-  .vd-kpi-top{font-size:8px}
-  .vd-kpi>strong{font-size:16px}
-  .vd-donut-layout{gap:14px}
-  .vd-donut{width:120px;height:120px}
-  .vd-donut:before{inset:11px}
-  .vd-donut-center strong{font-size:13px}
-  .vd-legend-list>div strong{font-size:11px}
-  .vd-quick-actions button{font-size:7px}
-}
-@media(prefers-reduced-motion:reduce){
-  .vd-kpi,.vd-panel,.vd-add-button,.vd-quick-actions button{transition:none!important}
-}
-</style>
-
 </body>
 </html>
