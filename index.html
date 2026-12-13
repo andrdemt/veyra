@@ -13,7 +13,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.cloudfunctions.net https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://firestore.googleapis.com wss://*.firebaseio.com wss://firestore.googleapis.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 
 <meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" name="viewport"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#0a1014" name="theme-color"/>
 <title>Veyra · Organize. Planeje. Evolua.</title>
 <style>
@@ -210,6 +210,349 @@ body{overflow-x:hidden}
 #veyraAuth[hidden]{display:none!important}#veyraAuth .va-card{width:min(100%,390px);background:#181b1a;border:1px solid #303633;border-radius:25px;padding:28px 23px;box-shadow:0 24px 90px #0005}#veyraAuth .va-mark{height:56px;width:56px;border-radius:19px;display:grid;place-items:center;background:#27d397;color:#06150f;font-weight:900;font-size:30px;margin-bottom:19px}#veyraAuth h1{font-size:29px;letter-spacing:-1px;margin:0 0 5px}#veyraAuth p{color:#a2aaa4;font-size:13px;line-height:1.5;margin:0 0 18px}#veyraAuth label{display:block;color:#cdd6d0;font-size:12px;font-weight:700;margin:14px 0 6px}#veyraAuth input{width:100%;padding:13px 14px;border:1px solid #39443f;border-radius:12px;background:#202523;color:white;font:inherit;font-size:15px;outline:none}#veyraAuth input:focus{border-color:#27d397}#veyraAuth button{width:100%;min-height:45px;border-radius:13px;border:0;background:#27d397;color:#07170f;font:inherit;font-weight:750;margin-top:16px;cursor:pointer}#veyraAuth button:disabled{opacity:.5}#veyraAuth .va-alt{color:#bfcfc5;background:transparent;border:1px solid #39443f;margin-top:9px}#veyraAuth #vaStatus{font-size:12px;color:#e6bd77;margin-top:14px;white-space:pre-wrap}#veyraAuth .va-caption{font-size:11px;margin:15px 0 0;color:#87978d}#veyraAuth .va-off{display:none}#veyraAuth .va-on{display:block}
 #veyraCloudStatus{font-size:11px;color:#a2aaa4;max-width:170px;text-align:right}#veyraLogout{background:transparent;color:var(--muted);border:1px solid var(--stroke);padding:6px 12px;border-radius:9px}
 </style>
+
+<!-- VEYRA RESPONSIVE REFRESH · desktop + mobile -->
+<style id="veyra-responsive-refresh">
+:root{
+  --bg:#090f13;
+  --surface:#111a20;
+  --surface2:#17232a;
+  --stroke:rgba(148,169,179,.16);
+  --accent:#2bd39a;
+  --accent-rgb:43,211,154;
+  --text:#f2f7f5;
+  --muted:#91a39f;
+  --shadow:0 12px 32px rgba(0,0,0,.16);
+  --radius:19px;
+}
+html{scroll-padding-top:100px}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -15%,rgba(var(--accent-rgb),.075),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  letter-spacing:.005em;
+}
+button,input,select,textarea{font-family:inherit}
+button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card,.stat-card,.settings-quick,.settings-accordion{
+  border-color:var(--stroke);
+  box-shadow:0 8px 26px rgba(0,0,0,.10);
+}
+.card{border-radius:20px}
+.card h3{letter-spacing:-.35px}
+.section-head{margin-top:25px}
+.section-head h2{font-size:16px;letter-spacing:-.35px;font-weight:780}
+.btn{border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.btn:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.secondary,.btn.ghost{box-shadow:none}
+.field{min-height:46px;border-radius:13px;font-size:15px}
+.field:focus{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.11)}
+.progress{height:8px}
+.tag{letter-spacing:.02em}
+
+/* Auth screen */
+#veyraAuth{
+  background:
+    radial-gradient(ellipse at 50% 5%,rgba(43,211,154,.12),transparent 42%),
+    #080e12;
+  padding:clamp(18px,4vw,42px);
+}
+#veyraAuth .va-card{
+  width:min(100%,420px);
+  padding:clamp(24px,4vw,34px);
+  border-radius:26px;
+  border-color:rgba(160,185,174,.17);
+  background:linear-gradient(155deg,#17211f 0%,#111817 65%,#101615 100%);
+  box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 0 1px rgba(43,211,154,.025);
+}
+#veyraAuth .va-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#37e2a9,#1fbd88);box-shadow:0 9px 25px rgba(43,211,154,.16)}
+#veyraAuth h1{font-size:30px;letter-spacing:-1.15px}
+#veyraAuth p{line-height:1.6}
+#veyraAuth input{min-height:49px;border-radius:13px;background:#1b2522;border-color:#35443d;font-size:16px}
+#veyraAuth button{min-height:48px;border-radius:13px;margin-top:15px}
+#veyraAuth button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#veyraAuth .va-alt{margin-top:9px}
+#veyraAuth #vaStatus{line-height:1.55}
+
+/* Drawer / shared navigation */
+.side-menu{
+  background:linear-gradient(180deg,#121d21 0%,#0e171b 100%);
+  border-right:1px solid var(--stroke);
+}
+.side-title{font-size:21px;letter-spacing:-.8px;font-weight:850}
+.side-title::before{
+  content:"V";
+  display:inline-grid;
+  place-items:center;
+  width:38px;height:38px;
+  margin-right:9px;
+  border-radius:12px;
+  color:#06150f;
+  background:linear-gradient(145deg,#39e3ae,#1dbb87);
+  font-size:21px;font-weight:950;
+  vertical-align:middle;
+}
+.side-item{min-height:46px;border:1px solid transparent;font-size:13px;letter-spacing:.005em}
+.side-item:hover{background:rgba(var(--accent-rgb),.075);border-color:rgba(var(--accent-rgb),.12)}
+.side-item.active{background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.18);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.side-shade{backdrop-filter:blur(3px)}
+
+/* Desktop: fixed sidebar + wide workspace */
+@media(min-width:1024px){
+  body{padding-bottom:28px}
+  .side-menu{
+    width:264px;
+    padding:30px 17px 22px;
+    transform:none;
+    box-shadow:none;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+  }
+  .side-title{display:flex;align-items:center;padding:2px 10px 28px;white-space:nowrap}
+  .side-title::before{flex:none}
+  .side-title button{display:none!important}
+  .side-item{padding:12px 14px;border-radius:13px;margin:2px 0}
+  .side-menu::after{
+    content:"Seu dinheiro, no seu controle.";
+    display:block;
+    margin-top:auto;
+    padding:18px 10px 5px;
+    border-top:1px solid var(--stroke);
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.5;
+  }
+  .side-shade{display:none!important}
+  .menu-trigger{display:none!important}
+  .app-header{
+    position:sticky;top:0;z-index:50;
+    width:calc(100% - 264px);
+    margin-left:264px;
+    padding:18px clamp(28px,3vw,48px) 20px;
+    background:rgba(9,15,19,.91)!important;
+    border-bottom:1px solid var(--stroke);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+  }
+  .app-header .shell{
+    width:100%;max-width:1480px;margin:0 auto;padding:0;
+  }
+  .app-header .topbar{max-width:1480px}
+  .app-header .topbar .brand{margin-right:auto}
+  .app-header .topbar .top-icon{margin-left:8px!important}
+  .app-header.home-header #greeting{
+    margin-top:16px;font-size:12px;line-height:1.3;
+    letter-spacing:1.15px;text-transform:uppercase;color:var(--accent);
+  }
+  .app-header.home-header #pageTitle{
+    margin-top:7px;font-size:clamp(25px,2.1vw,32px);
+    line-height:1.18;letter-spacing:-1px;font-weight:820;color:var(--text);
+  }
+  .app-header.home-header #pageSubtitle{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+  main.shell{
+    width:calc(100% - 264px);max-width:none;
+    margin:0 0 0 264px;
+    padding:28px clamp(28px,3vw,48px) 64px;
+  }
+  #v10HomeModules{
+    display:grid!important;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    align-items:stretch;gap:18px;
+  }
+  #v10HomeModules>.v10-home-module{min-width:0;margin:0}
+  #v10HomeModules>#v5HomeBalanceWrap{grid-column:span 7}
+  #v10HomeModules>#v24Actions{
+    grid-column:span 5;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    align-content:center;gap:12px;margin:0;padding:18px;
+    border:1px solid var(--stroke);border-radius:20px;background:var(--surface);
+  }
+  #home #v24Actions button{
+    min-width:0;min-height:94px;padding:13px 8px;
+    border:1px solid var(--stroke);border-radius:16px;
+    background:var(--surface2);color:var(--text);
+    font-size:13px;font-weight:720;
+  }
+  #home #v24Actions button:hover{border-color:rgba(var(--accent-rgb),.4);background:rgba(var(--accent-rgb),.08);transform:translateY(-2px)}
+  #home #v24Actions button span{width:42px;height:42px;border-radius:14px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.12)}
+  #v10HomeModules>#v24Overview{
+    grid-column:span 6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;
+  }
+  #home #v24Overview button{
+    min-height:132px;padding:17px;border-radius:18px;
+    background:var(--surface);border-color:var(--stroke);
+    box-shadow:0 8px 22px rgba(0,0,0,.08);
+  }
+  #home #v24Overview button:hover{border-color:rgba(var(--accent-rgb),.38);transform:translateY(-2px)}
+  #home #v24Overview button strong{font-size:clamp(17px,1.6vw,22px)}
+  #v10HomeModules>#v24Favorite{grid-column:span 6;min-width:0}
+  #v10HomeModules>#v5HomeSummaryWrap{grid-column:span 6;min-width:0}
+  #v10HomeModules>#v5HomeBillsWrap{grid-column:1/-1;min-width:0}
+  #v10HomeModules>#v5HomeForecastWrap{grid-column:1/-1;min-width:0}
+  #v10HomeModules>#v5HomeActivityWrap{grid-column:1/-1;min-width:0}
+  #v5HomeBalanceWrap .balance-card{
+    height:100%;min-height:225px;padding:25px 28px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  #v5HomeBalanceWrap .money-xl{font-size:clamp(38px,3.7vw,49px);margin:15px 0}
+  #v5HomeBalanceWrap .v24-summary-in{margin-top:19px!important}
+  #v5HomeBalanceWrap .v24-summary-in .report-mini{gap:10px}
+  #v5HomeBalanceWrap .v24-summary-in .report-mini>div{padding:11px 13px;border-radius:13px;background:var(--surface2)}
+  #v24Favorite .card{height:calc(100% - 40px);display:flex;align-items:center}
+  #v24Favorite .v24-fav-body{width:100%;min-height:90px}
+  #v5HomeActivityWrap .card{margin-bottom:0}
+  .screen:not(#home){max-width:1280px;margin:0 auto}
+  #debtCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  #debtCards>*{min-width:0;margin:0}
+  .fixedBillList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .fixedBillList>*{min-width:0}
+  .veyra-boxes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .settings-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fab{right:32px;bottom:28px}
+  .bottom-nav{display:none!important}
+}
+
+/* Tablet: drawer navigation, roomy two-column dashboard */
+@media(min-width:620px) and (max-width:1023px){
+  .shell{max-width:850px;padding-left:24px;padding-right:24px}
+  .app-header{padding:22px 0 18px}
+  .app-header .shell{max-width:850px;padding:0 24px}
+  main.shell{max-width:850px;padding:20px 24px 42px}
+  #v10HomeModules{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+  #v10HomeModules>.v10-home-module{min-width:0;margin:0}
+  #v10HomeModules>#v5HomeBalanceWrap,#v10HomeModules>#v24Actions,#v10HomeModules>#v5HomeActivityWrap{grid-column:1/-1}
+  #v10HomeModules>#v24Overview,#v10HomeModules>#v24Favorite,#v10HomeModules>#v5HomeSummaryWrap,#v10HomeModules>#v5HomeBillsWrap,#v10HomeModules>#v5HomeForecastWrap{grid-column:span 1}
+  #home #v24Actions{grid-template-columns:repeat(4,minmax(0,1fr));padding:13px;gap:9px}
+  #home #v24Actions button{min-height:83px;font-size:12px}
+  #home #v24Overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #debtCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .veyra-boxes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Mobile + tablet navigation */
+@media(max-width:1023px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .side-menu{
+    z-index:90;
+    width:min(320px,88vw);
+    transform:translateX(-105%);
+    padding:calc(22px + env(safe-area-inset-top,0px)) 16px 22px;
+    box-shadow:18px 0 55px rgba(0,0,0,.42);
+  }
+  .side-menu.open{transform:translateX(0)}
+  .side-title{padding:5px 8px 24px}
+  .side-title button{display:grid;place-items:center;float:none!important;margin-left:auto}
+  .side-item{min-height:48px}
+  .side-shade{z-index:85}
+  .side-shade.open{display:block}
+  .menu-trigger{display:grid;width:40px;height:40px;border-radius:13px}
+  .app-header{width:100%;margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) 0 16px;position:relative}
+  .app-header .shell{width:100%;max-width:820px;margin:0 auto;padding:0 20px}
+  .app-header .topbar{gap:10px}
+  .app-header .brand{font-size:17px}
+  .app-header .top-icon{width:38px;height:38px}
+  .app-header.home-header #greeting{font-size:12px;margin-top:20px;letter-spacing:.25px;color:var(--muted)}
+  .app-header.home-header #pageTitle{font-size:clamp(22px,5.6vw,27px);line-height:1.16;letter-spacing:-.75px;margin-top:5px}
+  .app-header.home-header #pageSubtitle{display:block;font-size:12px;margin-top:6px}
+  main.shell{width:100%;max-width:820px;margin:0 auto;padding:16px 20px 35px}
+  .bottom-nav{
+    display:block!important;left:0;right:0;bottom:0;z-index:80;
+    padding:7px 0 calc(6px + env(safe-area-inset-bottom,0px));
+    background:rgba(12,19,23,.94);
+    border-top:1px solid var(--stroke);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  }
+  .nav-items{width:100%;max-width:820px;margin:0 auto;padding:0 9px;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  .nav-btn{min-width:0;min-height:51px;padding:5px 2px;font-size:10px;gap:4px;border-radius:12px}
+  .nav-btn .icon{width:19px;height:19px}
+  .nav-btn.active{background:rgba(var(--accent-rgb),.085)}
+  .fab{bottom:calc(88px + env(safe-area-inset-bottom,0px));right:18px}
+  .v7-add-button{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .overlay{padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .sheet{width:100%;max-height:92dvh;border-radius:23px 23px 16px 16px}
+  .sheet-body{padding:16px 17px 22px}
+}
+
+/* Phone layout */
+@media(max-width:619px){
+  .shell{padding-left:16px;padding-right:16px}
+  .app-header .shell{padding-left:16px;padding-right:16px}
+  main.shell{padding:14px 16px 28px}
+  #v10HomeModules{display:grid!important;grid-template-columns:minmax(0,1fr);gap:13px}
+  #v10HomeModules>.v10-home-module{grid-column:1/-1!important;min-width:0;margin:0}
+  #home #v24Actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0;margin:1px 0 2px;background:transparent;border:0}
+  #home #v24Actions button{min-width:0;min-height:77px;padding:8px 3px;border-radius:14px;background:var(--surface);border:1px solid var(--stroke);font-size:11px;gap:6px}
+  #home #v24Actions button span{width:38px;height:38px;border-radius:12px}
+  #home #v24Overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+  #home #v24Overview button{min-width:0;min-height:112px;padding:12px;border-radius:16px;gap:5px}
+  #home #v24Overview button strong{font-size:clamp(14px,4.2vw,18px);overflow-wrap:anywhere}
+  #home #v24Overview button small{font-size:10px}
+  #v5HomeBalanceWrap .balance-card{padding:18px;min-height:0}
+  #v5HomeBalanceWrap .money-xl{font-size:clamp(29px,8vw,37px);letter-spacing:-1px;margin:12px 0}
+  #v5HomeBalanceWrap .v24-summary-in{margin-top:14px!important}
+  #v5HomeBalanceWrap .v24-summary-in .report-mini{gap:8px}
+  #v5HomeBalanceWrap .v24-summary-in .report-mini>div{padding:10px 9px;border-radius:12px}
+  #v5HomeBalanceWrap .v24-summary-in #homeIncome,#v5HomeBalanceWrap .v24-summary-in #homeExpense{font-size:clamp(13px,4vw,17px)}
+  #v24Favorite .card{padding:15px}
+  .card{padding:15px;margin-bottom:10px;border-radius:17px}
+  .stat-grid{gap:9px}
+  .stat-card{padding:13px;border-radius:15px}
+  .stat-card strong{font-size:16px;overflow-wrap:anywhere}
+  .section-head{margin:20px 0 10px;gap:8px}
+  .section-head h2{font-size:15px}
+  .section-head .btn{min-height:36px}
+  .money-large{font-size:22px}
+  .entry-sum{min-width:72px;font-size:12px}
+  .entry-icon{width:36px;height:36px}
+  .form-cols,.v5grid,.v6layout,.v9-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .field{font-size:16px;min-width:0}
+  .actions-row{gap:8px}
+  .actions-row .btn{padding:10px 8px;font-size:12px}
+  .report-mini{gap:9px}
+  .report-mini strong{font-size:15px}
+  .settings-quick-grid{gap:8px}
+  .settings-quick{min-height:96px;padding:12px}
+  .settings-accordion>summary{padding:15px 13px}
+  .settings-accordion-content{padding:13px}
+  .v11-kpis{gap:6px}
+  .v11-kpis>div{padding:9px 7px}
+  .v11-kpis strong{font-size:13px}
+  .veyra-report-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chart-line{grid-template-columns:75px minmax(0,1fr) 65px;gap:6px}
+  .sheet-header{padding:14px 16px}
+  .sheet-title{font-size:16px}
+  .chat-body{padding:14px 12px}
+  .chat-controls{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+}
+
+@media(max-width:380px){
+  .app-header .top-icon{width:35px;height:35px}
+  .app-header .brand{font-size:16px;gap:7px}
+  .brand-mark{width:33px;height:33px}
+  .nav-btn{font-size:9px}
+  .nav-btn .icon{width:18px;height:18px}
+  #home #v24Actions button{font-size:10px}
+  #home #v24Overview button{padding:10px}
+  .form-cols,.v5grid,.v6layout,.v9-grid{grid-template-columns:minmax(0,1fr)}
+  .actions-row{flex-wrap:wrap}
+  .actions-row .btn{flex:1 1 42%}
+}
+
+body.light{
+  background:radial-gradient(900px 500px at 85% -15%,rgba(var(--accent-rgb),.07),transparent 60%),var(--bg);
+}
+body.light .side-menu{background:linear-gradient(180deg,#fff 0%,#f5f8f8 100%)}
+body.light .app-header{background:rgba(244,247,248,.92)!important}
+body.light .bottom-nav{background:rgba(255,255,255,.94)}
+body.light #home #v24Actions button{background:var(--surface)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
 <div id="veyraAuth" role="dialog" aria-modal="true" aria-label="Acessar Veyra">
  <div class="va-card"><div class="va-mark">V</div><h1>Veyra<span style="color:#27d397">.</span></h1><p id="vaTitle">Seu dinheiro, no seu controle.</p>
   <form id="vaForm" autocomplete="on"><label for="vaUser">Nome de usuário</label><input id="vaUser" name="username" type="text" minlength="3" maxlength="25" autocapitalize="none" spellcheck="false" autocomplete="username" pattern="[a-zA-Z0-9_]{3,25}" placeholder="Seu nick" required>
@@ -396,7 +739,7 @@ body{overflow-x:hidden}
   <p class="settings-footer">Veyra Web · Dados locais + sincronização na nuvem.</p>
 </section>
 </main>
-<nav aria-label="Navegação principal" class="bottom-nav hidden"><div class="nav-items">
+<nav aria-label="Navegação principal" class="bottom-nav"><div class="nav-items">
 <button class="nav-btn active" data-tab="home" onclick="goto('home')"><svg class="icon"><use href="#i-home"></use></svg>Início</button>
 <button class="nav-btn" data-tab="transactions" onclick="goto('transactions')"><svg class="icon"><use href="#i-list"></use></svg>Movimentações</button>
 <button class="nav-btn" data-tab="debts" onclick="goto('debts')"><svg class="icon"><use href="#i-credit"></use></svg>Contas</button>
