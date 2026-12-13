@@ -1225,19 +1225,7 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
     <button class="settings-quick" onclick="v7StartGuide()"><span class="settings-quick-icon">?</span><strong>Como usar</strong><small>Guia rápido</small></button>
   </div>
 
-  <div class="settings-group-title">Planejamento de salário</div><details class="card settings-card"><summary class="settings-row-title">Organizador de salário</summary><div style="padding:12px 0"><label class="field-label">Valor mensal esperado (R$)</label><input id="v8SalaryAmount" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Dia do recebimento (1–31)</label><input id="v8SalaryDay" class="field" type="number" min="1" max="31" value="5"/><label class="field-label">Separar para contas (R$)</label><input id="v8SalaryBills" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Separar para Caixinhas (R$)</label><input id="v8SalaryBoxes" class="field" inputmode="decimal" placeholder="0,00"/><button class="btn full" style="margin-top:10px" onclick="v8SaveSalary()">Salvar planejamento</button><div class="v8-hint" id="v8SalarySummary"></div><p class="small">Isso é um planejamento: nenhum valor será debitado ou transferido automaticamente.</p></div></details><div class="settings-group-title">Perfil e aparência</div>
-  <div class="card settings-card">
-    <div class="settings-row-title">Seu perfil</div>
-    <div class="profile-photo-wrap"><img id="profilePhotoPreview" class="profile-photo-preview" alt="Foto do perfil"/><div><strong>Foto de perfil</strong><p class="small muted">Escolha uma imagem da sua galeria.</p><label class="btn sm secondary" for="profilePhotoInput">Escolher foto</label><input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleProfilePhoto(this.files?.[0])"/><button type="button" class="link-button" onclick="removeProfilePhoto()">Remover foto</button></div></div>
-    <div class="form-row"><label class="field-label" for="profileName">Seu nome</label><input class="field" id="profileName" maxlength="36" placeholder="Como prefere ser chamado(a)"/></div>
-    <div class="form-row"><label class="field-label" for="assistantName">Nome do assistente</label><input class="field" id="assistantName" maxlength="36" placeholder="Assistente Veyra"/></div>
-    <button class="btn full secondary" onclick="saveProfile()">Salvar perfil</button>
-    <div class="settings-divider"></div>
-    <div class="settings-row-title">Aparência</div>
-    <div class="settings-row-title" style="margin-top:14px">Tema do aplicativo</div>
-    <div id="themeGalleryAnchor"></div>
-  </div>
-
+  
   <div class="settings-group-title">Preferências</div>
   <details class="settings-accordion"><summary><span>⌂ &nbsp; Personalizar tela inicial</span><span class="settings-chevron">⌄</span></summary>
     <div class="settings-accordion-content"><p class="small muted">Escolha os cartões que aparecem no Início.</p>
