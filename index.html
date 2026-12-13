@@ -1025,7 +1025,7 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
 <symbol id="i-spark" viewbox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"></path></symbol>
 <symbol id="i-calendar" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 2v6m10-6v6M3 11h18"></path></symbol>
 <symbol id="i-veyra" viewBox="0 0 100 100"><path d="M13 22H35L51 61L67 22H89L59 84H43Z" fill="currentColor" stroke="none"/><path d="M73 8L78 17L87 22L78 27L73 36L68 27L59 22L68 17Z" fill="currentColor" stroke="none" opacity=".65"/></symbol></defs></svg>
-<div aria-hidden="true" id="entrySplash"><div class="splashLogo"><svg class="icon lg"><use href="#i-veyra"></use></svg></div><strong>Veyra</strong><span class="muted"></span></div>
+<div aria-hidden="true" id="entrySplash"><div class="splashLogo"><svg class="icon lg"><use href="#i-veyra"></use></svg></div><strong>Veyra</strong><span class="muted">Planeje seu futuro.</span></div>
 <div class="editor-banner hidden" id="editorBanner"><div class="flex"><strong>● MODO EDITOR ATIVO</strong><span class="small">Alterações ainda não confirmadas</span></div><div class="actions-row" style="margin-top:8px"><button class="btn" onclick="exitEditor(true)" type="button">Salvar e sair</button><button class="btn cancel" onclick="exitEditor(false)" type="button">Sair e cancelar</button></div></div>
 <div class="side-shade" id="sideShade" onclick="toggleMenu(false)"></div>
 <aside aria-label="Menu lateral" class="side-menu" id="sideMenu">
@@ -1119,7 +1119,7 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
     </article>
 
     <article class="vd-panel vd-trend-panel">
-      <div class="vd-panel-heading vd-trend-heading"><div><h3>Estatísticas</h3><p>Comparativo dos últimos seis meses</p></div><div class="vd-chart-legend"><span><i class="income"></i> Entradas</span><span><i class="expense"></i> Despesas</span></div></div>
+      <div class="vd-panel-heading vd-trend-heading"><div><h3>Estatísticas</h3><p>Comparativo dos últimos 7 dias</p></div><div class="vd-chart-legend"><span><i class="income"></i> Entradas</span><span><i class="expense"></i> Despesas</span></div></div>
       <div id="vdTrendChart" class="vd-trend-chart" aria-label="Gráfico de entradas e despesas"></div>
     </article>
   </div>
@@ -1225,11 +1225,12 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
     <button class="settings-quick" onclick="v7StartGuide()"><span class="settings-quick-icon">?</span><strong>Como usar</strong><small>Guia rápido</small></button>
   </div>
 
-<div class="settings-group-title">Planejamento de salário</div><details class="card settings-card"><summary class="settings-row-title">Organizador de salário</summary><div style="padding:12px 0"><label class="field-label">Valor mensal esperado (R$)</label><input id="v8SalaryAmount" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Dia do recebimento (1–31)</label><input id="v8SalaryDay" class="field" type="number" min="1" max="31" value="5"/><label class="field-label">Separar para contas (R$)</label><input id="v8SalaryBills" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Separar para Caixinhas (R$)</label><input id="v8SalaryBoxes" class="field" inputmode="decimal" placeholder="0,00"/><button class="btn full" style="margin-top:10px" onclick="v8SaveSalary()">Salvar planejamento</button><div class="v8-hint" id="v8SalarySummary"></div><p class="small">Isso é um planejamento: nenhum valor será debitado ou transferido automaticamente.</p></div></details><div class="settings-group-title">Perfil e aparência</div>
+  <div class="settings-group-title">Planejamento de salário</div><details class="card settings-card"><summary class="settings-row-title">Organizador de salário</summary><div style="padding:12px 0"><label class="field-label">Valor mensal esperado (R$)</label><input id="v8SalaryAmount" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Dia do recebimento (1–31)</label><input id="v8SalaryDay" class="field" type="number" min="1" max="31" value="5"/><label class="field-label">Separar para contas (R$)</label><input id="v8SalaryBills" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Separar para Caixinhas (R$)</label><input id="v8SalaryBoxes" class="field" inputmode="decimal" placeholder="0,00"/><button class="btn full" style="margin-top:10px" onclick="v8SaveSalary()">Salvar planejamento</button><div class="v8-hint" id="v8SalarySummary"></div><p class="small">Isso é um planejamento: nenhum valor será debitado ou transferido automaticamente.</p></div></details><div class="settings-group-title">Perfil e aparência</div>
   <div class="card settings-card">
     <div class="settings-row-title">Seu perfil</div>
     <div class="profile-photo-wrap"><img id="profilePhotoPreview" class="profile-photo-preview" alt="Foto do perfil"/><div><strong>Foto de perfil</strong><p class="small muted">Escolha uma imagem da sua galeria.</p><label class="btn sm secondary" for="profilePhotoInput">Escolher foto</label><input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleProfilePhoto(this.files?.[0])"/><button type="button" class="link-button" onclick="removeProfilePhoto()">Remover foto</button></div></div>
     <div class="form-row"><label class="field-label" for="profileName">Seu nome</label><input class="field" id="profileName" maxlength="36" placeholder="Como prefere ser chamado(a)"/></div>
+    <div class="form-row"><label class="field-label" for="assistantName">Nome do assistente</label><input class="field" id="assistantName" maxlength="36" placeholder="Assistente Veyra"/></div>
     <button class="btn full secondary" onclick="saveProfile()">Salvar perfil</button>
     <div class="settings-divider"></div>
     <div class="settings-row-title">Aparência</div>
@@ -1237,7 +1238,6 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
     <div id="themeGalleryAnchor"></div>
   </div>
 
-  
   <div class="settings-group-title">Preferências</div>
   <details class="settings-accordion"><summary><span>⌂ &nbsp; Personalizar tela inicial</span><span class="settings-chevron">⌄</span></summary>
     <div class="settings-accordion-content"><p class="small muted">Escolha os cartões que aparecem no Início.</p>
@@ -2436,24 +2436,26 @@ function vdRenderDashboard(){
     if(privacy){
       chart.innerHTML='<div class="vd-chart-locked">Gráfico oculto enquanto a privacidade estiver ativada.</div>';
     }else{
-      const months=[];
-      const base=new Date();base.setDate(1);
-      for(let i=5;i>=0;i--){
-        const d=new Date(base.getFullYear(),base.getMonth()-i,1);
-        const mk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-        const st=monthStats(mk);
-        months.push({label:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),income:Number(st.income)||0,expense:Number(st.expense)||0});
+      const days=[];
+      const today=new Date();
+      for(let i=6;i>=0;i--){
+        const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()-i);
+        const dayKey=localDay(d);
+        const income=amount(data.incomes.filter(t=>t.date===dayKey).reduce((sum,t)=>sum+cents(t.value),0));
+        const expense=amount(data.expenses.filter(t=>t.date===dayKey).reduce((sum,t)=>sum+cents(t.value),0));
+        const weekday=d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
+        days.push({label:weekday+' '+String(d.getDate()).padStart(2,'0'),income,expense});
       }
-      const max=Math.max(1,...months.map(x=>Math.max(x.income,x.expense)));
-      const xAt=i=>48+i*(610/(months.length-1));
+      const max=Math.max(1,...days.map(x=>Math.max(x.income,x.expense)));
+      const xAt=i=>48+i*(610/(days.length-1));
       const yAt=v=>160-(v/max)*126;
-      const pathFor=k=>months.map((m,i)=>(i?'L':'M')+xAt(i).toFixed(1)+' '+yAt(m[k]).toFixed(1)).join(' ');
+      const pathFor=k=>days.map((m,i)=>(i?'L':'M')+xAt(i).toFixed(1)+' '+yAt(m[k]).toFixed(1)).join(' ');
       const incomePath=pathFor('income'),expensePath=pathFor('expense');
-      const area=incomePath+' L '+xAt(months.length-1).toFixed(1)+' 174 L '+xAt(0).toFixed(1)+' 174 Z';
+      const area=incomePath+' L '+xAt(days.length-1).toFixed(1)+' 174 L '+xAt(0).toFixed(1)+' 174 Z';
       const grid=[0,1,2,3].map(i=>`<line x1="42" y1="${34+i*43}" x2="672" y2="${34+i*43}" stroke="rgba(190,220,199,.09)" stroke-dasharray="3 5"/>`).join('');
-      const dots=(k,color)=>months.map((m,i)=>`<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(m[k]).toFixed(1)}" r="3.4" fill="${color}" stroke="#0b130f" stroke-width="2"/>`).join('');
-      const labels=months.map((m,i)=>`<text x="${xAt(i).toFixed(1)}" y="198" text-anchor="middle" fill="#74857a" font-size="10">${escapeHtml(m.label)}</text>`).join('');
-      chart.innerHTML=`<svg viewBox="0 0 710 210" role="img" aria-label="Comparativo mensal de entradas e despesas">
+      const dots=(k,color)=>days.map((m,i)=>`<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(m[k]).toFixed(1)}" r="3.4" fill="${color}" stroke="#0b130f" stroke-width="2"/>`).join('');
+      const labels=days.map((m,i)=>`<text x="${xAt(i).toFixed(1)}" y="198" text-anchor="middle" fill="#74857a" font-size="10">${escapeHtml(m.label)}</text>`).join('');
+      chart.innerHTML=`<svg viewBox="0 0 710 210" role="img" aria-label="Comparativo semanal de entradas e despesas">
         <defs><linearGradient id="vdIncomeArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#28e6a2" stop-opacity=".18"/><stop offset="1" stop-color="#28e6a2" stop-opacity="0"/></linearGradient></defs>
         ${grid}<path d="${area}" fill="url(#vdIncomeArea)"/>
         <path d="${incomePath}" fill="none" stroke="#28e6a2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
