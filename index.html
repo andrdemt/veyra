@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="application-name" content="Veyra"/>
-<meta name="description" content="Seu dinheiro em ordem. Controle financeiro privado."/>
+<meta name="description" content="Seu dinheiro em ordem. Controle financeiro privado e offline."/>
 <meta name="referrer" content="no-referrer"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.cloudfunctions.net https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://firestore.googleapis.com wss://*.firebaseio.com wss://firestore.googleapis.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 
@@ -1277,7 +1277,7 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
 </div></nav>
 
 <div class="overlay" id="modal" onclick="dismissOutside(event)"><div aria-labelledby="modalTitle" aria-modal="true" class="sheet" role="dialog"><div class="sheet-header"><div><div class="sheet-title" id="modalTitle">Nova movimentação</div><div class="sheet-sub" id="modalSubtitle">Preencha os detalhes.</div></div><button aria-label="Fechar" class="sheet-close" onclick="closeModal()"><svg class="icon"><use href="#i-close"></use></svg></button></div><div class="sheet-body" id="modalContent"></div></div></div>
-<div class="overlay" id="chatModal" onclick="dismissOutside(event)"><div aria-labelledby="chatTitle" aria-modal="true" class="sheet assistant-sheet" role="dialog"><div class="sheet-header"><div class="end"><span class="brand-mark" style="width:36px;height:36px"><svg class="icon"><use href="#i-robot"></use></svg></span><div><div class="sheet-title" id="chatTitle">Assistente Veyra</div><div class="sheet-sub">Respostas automáticas · Funciona offline</div></div></div><button aria-label="Fechar" class="sheet-close" onclick="closeAssistant()"><svg class="icon"><use href="#i-close"></use></svg></button></div><h3 class="organize-heading">Sugestões rápidas</h3><div class="v6quick" id="v6QuickChat"></div><div class="chat-body" id="chatMessages"></div><div class="hidden" id="chatProposal" style="padding:0 14px"></div><div class="chat-controls"><div class="chat-examples"><button onclick="askQuick('Quanto tenho de saldo?')">Meu saldo</button><button onclick="askQuick('Quanto gastei este mês?')">Gastos do mês</button><button onclick="askQuick('Como estão minhas dívidas?')">Minhas dívidas</button><button onclick="askQuick('Me dá uma motivação')">Motivação</button></div><div class="chat-input-row"><input class="field" id="chatInput" maxlength="260" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}" placeholder="Escreva sua mensagem..." type="text"/><button aria-label="Enviar" class="btn chat-send" onclick="sendChat()"><svg class="icon"><use href="#i-arrowup"></use></svg></button></div></div></div></div>
+<div class="overlay" id="chatModal" onclick="dismissOutside(event)"><div aria-labelledby="chatTitle" aria-modal="true" class="sheet assistant-sheet" role="dialog"><div class="sheet-header"><div class="end"><span class="brand-mark" style="width:36px;height:36px"><svg class="icon"><use href="#i-robot"></use></svg></span><div><div class="sheet-title" id="chatTitle">Assistente Veyra</div><div class="sheet-sub">Assistente pessoal · Memória da sua conta</div></div></div><button aria-label="Fechar" class="sheet-close" onclick="closeAssistant()"><svg class="icon"><use href="#i-close"></use></svg></button></div><h3 class="organize-heading">Sugestões rápidas</h3><div class="v6quick" id="v6QuickChat"></div><div class="chat-body" id="chatMessages"></div><div class="hidden" id="chatProposal" style="padding:0 14px"></div><div class="chat-controls"><div class="chat-examples"><button onclick="askQuick('Quanto tenho de saldo?')">Meu saldo</button><button onclick="askQuick('Quanto gastei este mês?')">Gastos do mês</button><button onclick="askQuick('Como estão minhas dívidas?')">Minhas dívidas</button><button onclick="askQuick('Estou pensando em comprar algo')">Analisar compra</button></div><div class="chat-input-row"><input class="field" id="chatInput" maxlength="260" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}" placeholder="Escreva sua mensagem..." type="text"/><button aria-label="Enviar" class="btn chat-send" onclick="sendChat()"><svg class="icon"><use href="#i-arrowup"></use></svg></button></div></div></div></div>
 <div class="v7-guide" id="v7Guide" aria-modal="true" role="dialog" aria-label="Conheça o Veyra" style="display:none">
   <div class="v7-guide-card"><span class="v7-step" id="v7GuideStep">1 de 3</span><div class="v7-guide-icon" id="v7GuideIcon">↙</div><h2 id="v7GuideTitle">Receba dinheiro</h2><p id="v7GuideText">Registre salário, extras ou qualquer entrada pelo botão Adicionar.</p><div class="actions-row"><button class="btn secondary" onclick="v7CloseGuide()">Pular</button><button class="btn" onclick="v7NextGuide()" id="v7GuideNext">Próximo</button></div></div>
 </div>
@@ -1803,7 +1803,88 @@ function renderChat(){const entries=sessionChatHistory;
 
 function renderChatProposal(){const el=$('chatProposal');if(!chatProposal){el.classList.add('hidden');el.innerHTML='';return}el.classList.remove('hidden');el.innerHTML=`<div class="confirm-chat"><strong class="small">Confirmar ${chatProposal.kind==='income'?'entrada':'gasto'}</strong><p class="small">${escapeHtml(chatProposal.title)} · ${money(chatProposal.value)}</p><div class="chat-btns"><button class="btn sm" onclick="confirmChatProposal()">Confirmar</button><button class="btn sm secondary" onclick="cancelChatProposal()">Cancelar</button></div></div>`}
 function askQuick(text){$('chatInput').value=text;sendChat()}
-function sendChat(){const input=$('chatInput'),s=input.value.trim();if(!s)return;input.value='';chatAppend('user',s);const v5Answer=v5Assistant(s);if(v5Answer){chatAppend('bot',v5Answer);return}const proposal=proposalFromText(s);if(proposal){if(proposal.needValue){chatAppend('bot','Entendi que você quer registrar uma movimentação. Qual é o valor? Exemplo: “gastei 25,50 com lanche”.');return}chatProposal=proposal;renderChatProposal();chatAppend('bot','Preparei um lançamento de '+money(proposal.value)+'. Confira a descrição abaixo e toque em Confirmar para registrar.');return}const card=v10ChatCardIntent(s);if(card){sessionChatHistory.push({role:'card',key:card});renderChat();return}const answer=programmedAnswer(s);chatAppend('bot',answer)}
+function sendChat(){
+ const input=$('chatInput'),s=input.value.trim();if(!s)return;input.value='';chatAppend('user',s);
+ const personal=v11AssistantReply(s);if(personal){chatAppend('bot',personal);return}
+ const v5Answer=v5Assistant(s);if(v5Answer){chatAppend('bot',v5Answer);return}
+ const proposal=proposalFromText(s);if(proposal){if(proposal.needValue){chatAppend('bot','Entendi que você quer registrar uma movimentação. Qual é o valor? Exemplo: “gastei 25,50 com lanche”.');return}chatProposal=proposal;renderChatProposal();chatAppend('bot','Preparei um lançamento de '+money(proposal.value)+'. Confira a descrição abaixo e toque em Confirmar para registrar.');return}
+ const card=v10ChatCardIntent(s);if(card){sessionChatHistory.push({role:'card',key:card});renderChat();return}
+ const answer=programmedAnswer(s);chatAppend('bot',answer)
+}
+
+// Camada pessoal da VeyraIA: memória explícita, contexto curto e análise de compras.
+// Não usa API externa. A memória fica no estado da conta e sincroniza pelo fluxo normal do Veyra.
+function v11AssistantState(){
+ if(!data.v11Assistant||typeof data.v11Assistant!=='object'||Array.isArray(data.v11Assistant))data.v11Assistant={facts:[],pending:null};
+ if(!Array.isArray(data.v11Assistant.facts))data.v11Assistant.facts=[];
+ return data.v11Assistant;
+}
+function v11AssistantExtractMoney(text){
+ const t=String(text||'');
+ const m=t.match(/R\$\s*([\d.,]+)/i)||t.match(/(?:por|de|uns|aproximadamente|cerca de|valor de)\s+([\d.,]+)/i)||t.match(/\b(\d{2,}(?:[.,]\d{1,2})?)\b/i);
+ if(!m)return NaN;const value=parseMoney(m[1]);return Number.isFinite(value)&&value>0?value:NaN;
+}
+function v11AssistantRemember(text){
+ const state=v11AssistantState(),fact=String(text||'').trim().replace(/[.\s]+$/,'').slice(0,180);
+ if(!fact)return 'Me diga exatamente o que você quer que eu lembre.';
+ const duplicate=state.facts.some(x=>norm(x.text)===norm(fact));
+ if(!duplicate)state.facts.push({id:uid('memory'),text:fact,date:new Date().toISOString()});
+ state.facts=state.facts.slice(-20);saved();
+ return duplicate?'Isso já está na minha memória. Vou continuar considerando essa informação.':'Anotado! Vou guardar isso na memória da sua conta e considerar nas próximas conversas.';
+}
+function v11AssistantPurchaseAdvice(value){
+ lastChatIntent='purchase';
+ const cash=Number(data.cash)||0,projection=projectedMonth(),stats=monthStats(v5Month());
+ const after=amount(cents(cash)-cents(value)),afterBills=amount(cents(projection.free)-cents(value));
+ const lines=['Você está pensando em gastar '+money(value)+'.'];
+ if(value>cash){lines.push('Esse valor é maior que seu saldo disponível de '+money(cash)+'. Eu evitaria contar com esse dinheiro antes de ele entrar.');}
+ else if(afterBills<0){lines.push('Depois da compra, sobrariam '+money(after)+' no saldo, mas os compromissos previstos deste mês somam '+money(amount(cents(projection.fixed)+cents(projection.debts)))+'. Isso deixaria uma diferença de '+money(Math.abs(afterBills))+' para cobrir esses compromissos.');}
+ else{lines.push('Depois da compra, sobrariam '+money(after)+' no saldo. Considerando as contas fixas e parcelas previstas para este mês, ainda restariam aproximadamente '+money(afterBills)+'.');}
+ if(Number(data.spendingLimit)>0){const remaining=amount(cents(data.spendingLimit)-cents(stats.expense));if(value>remaining)lines.push('Atenção: seu limite mensal é '+money(data.spendingLimit)+' e você já registrou '+money(stats.expense)+' em gastos. Essa compra ultrapassaria o limite em '+money(value-remaining)+'.');else lines.push('Ela também ficaria dentro do limite mensal configurado, com '+money(amount(cents(remaining)-cents(value)))+' de limite restante.');}
+ lines.push('Isso é uma simulação: não registrei nenhuma movimentação. Confira também se existem gastos que ainda não foram anotados.');
+ return lines.join(' ');
+}
+function v11AssistantReply(text){
+ const q=norm(text),state=v11AssistantState();
+ const remember=text.match(/^\s*(?:lembre|lembra|guarde|guarda|salve|salva|anote|anota|memorize|memoriza)(?:-se)?(?:\s+que)?\s+(.+)$/i);
+ if(remember)return v11AssistantRemember(remember[1]);
+ if(/(esquece|esquecer|apaga|apagar|limpa|limpar).*(memoria|lembrancas|preferencias|o que voce lembra)/.test(q)){
+  state.facts=[];state.pending=null;if(data.v5Preferences)data.v5Preferences.note='';saved();return 'Pronto, apaguei as informações que estavam salvas na minha memória pessoal. O histórico da conversa continua separado.';
+ }
+ if(/(o que voce lembra|o que sabe sobre mim|minhas memorias|minha memoria|o que voce guardou)/.test(q)){
+  const facts=state.facts.map(x=>x.text).filter(Boolean);
+  if(data.v5Preferences?.note)facts.unshift(data.v5Preferences.note);
+  return facts.length?'Lembro destas informações que você me pediu para guardar:\n'+facts.slice(-12).map((x,i)=>(i+1)+'. '+x).join('\n'):'Ainda não tenho informações pessoais salvas. Você pode dizer “lembre que...” para guardar algo importante.';
+ }
+ if(/(apaga|apagar|limpa|limpar).*(historico|conversa)/.test(q)){
+  sessionChatHistory=[];data.botMemory=[];state.pending=null;chatProposal=null;saved();return 'Histórico da conversa apagado. Sua memória pessoal continua salva.';
+ }
+ if(state.pending?.kind==='purchase'){
+  if(/^(cancelar|cancela|deixa|deixa pra la|nao|não)$/i.test(q)){state.pending=null;saved();return 'Tudo bem, cancelei a análise da compra.';}
+  const value=v11AssistantExtractMoney(text);
+  if(Number.isFinite(value)){state.pending=null;saved();return v11AssistantPurchaseAdvice(value);}
+  return 'Sem problema. Me diga o valor aproximado em reais, por exemplo: 250 ou R$ 250,00. Se preferir, diga “cancelar”.';
+ }
+ if(lastChatIntent==='purchase'&&/(e se|fosse|for|outro valor|mais barato|mais caro)/.test(q)){
+  const value=v11AssistantExtractMoney(text);if(Number.isFinite(value))return v11AssistantPurchaseAdvice(value);
+ }
+ const purchaseIntent=/(quero comprar|queria comprar|pensando em comprar|pensando em gastar|pretendo comprar|pretendo gastar|vou comprar|vou gastar|posso comprar|posso gastar|vale a pena comprar|se eu gastar|quero gastar|to querendo comprar|estou querendo comprar|tô querendo comprar|quero pegar)/.test(q);
+ if(purchaseIntent){
+  const value=v11AssistantExtractMoney(text);
+  if(Number.isFinite(value))return v11AssistantPurchaseAdvice(value);
+  state.pending={kind:'purchase',createdAt:new Date().toISOString()};saved();return 'Vamos conferir antes. Quanto você pretende gastar, mais ou menos? Pode mandar só o valor.';
+ }
+ if(/(analisa|analise|como estao|como tao|como vai).*(minhas financas|meu dinheiro|meu mes|minha situacao financeira)/.test(q)){
+  const stats=monthStats(v5Month()),projection=projectedMonth(),facts=state.facts.length;
+  const parts=['Neste mês, você registrou '+money(stats.income)+' em entradas e '+money(stats.expense)+' em despesas.','Seu saldo disponível é '+money(data.cash)+'.','As contas fixas e parcelas previstas que ainda faltam neste mês somam '+money(amount(cents(projection.fixed)+cents(projection.debts)))+'.'];
+  if(projection.free<0)parts.push('Pelos registros atuais, o saldo não cobre todos esses compromissos. Vale segurar gastos não essenciais até revisar as contas.');
+  else parts.push('Depois desses compromissos previstos, a estimativa é que sobrem '+money(projection.free)+'.');
+  if(Number(data.spendingLimit)>0)parts.push('Seu limite mensal é '+money(data.spendingLimit)+'.');
+  if(facts)parts.push('Também tenho '+facts+' informação(ões) que você pediu para eu lembrar.');
+  return parts.join(' ');
+ }
+ return null;
+}
 function proposalFromText(text){const q=norm(text),spend=/\b(gastei|comprei|gastou|registra(r)? (um )?gasto|lan(c|ç)a(r)? (um )?gasto|anota(r)? (um )?gasto|paguei)\b/.test(q),get=/\b(recebi|ganhei|registrar (uma )?entrada|registra (uma )?entrada|anota(r)? (uma )?entrada|entrou dinheiro)\b/.test(q);if(!spend&&!get)return null;
  const match=text.match(/(?:R\$\s*)?(-?\d[\d.,]*)/i);const v=match?parseMoney(match[1]):NaN;if(!Number.isFinite(v)||v<=0)return{needValue:true};if(v>1000000000)return{needValue:true};
  const rest=text.match(/(?:com|de|por|em|do|da)\s+([\p{L}\p{N}\s-]{2,65})\s*$/iu);let desc=rest?rest[1].trim():spend?'Gasto pelo assistente':'Entrada pelo assistente';desc=desc.slice(0,70);
@@ -1813,7 +1894,7 @@ function confirmChatProposal(){if(!chatProposal)return;const p=chatProposal;cons
 function cancelChatProposal(){chatProposal=null;chatAppend('bot','Tudo bem, não registrei nenhum valor.')}
 const REPLIES={
  hello:['Oi! O que você quer organizar hoje?','Olá! Posso conferir suas entradas, saídas e metas.','E aí! Quer consultar alguma informação do Veyra?','Estou pronto para ajudar com seu planejamento.','Olá! Me diga o que você quer verificar.'],
- help:['Posso mostrar saldo, despesas, entradas, reserva, dívidas, metas e hábitos. Para registrar, experimente “recebi 80 de venda” ou “gastei 12 com lanche”. Eu sempre peço confirmação antes de salvar.','Eu entendo comandos básicos, mas não sou uma IA online. Minhas respostas são programadas usando seus dados locais.','Pergunte “quanto gastei?”, “minhas dívidas”, “minha reserva”, “resumo do mês” ou peça uma mensagem de motivação.'],
+ help:['Posso mostrar saldo, despesas, entradas, reserva, dívidas, metas e hábitos. Para registrar, experimente “recebi 80 de venda” ou “gastei 12 com lanche”. Eu sempre peço confirmação antes de salvar.','Sou uma assistente pessoal do Veyra. Consigo consultar seus dados, lembrar informações que você pedir e analisar compras. Não uso uma API externa.','Pergunte “quanto gastei?”, “minhas dívidas”, “minha reserva”, “resumo do mês” ou peça uma mensagem de motivação.'],
  thanks:['Por nada! Manter seus registros em dia ajuda bastante.','Disponha! Você pode conferir tudo no Extrato.','Fechado! Quer revisar mais alguma coisa?','Tudo certo por aqui.'],
  motivation:['Um pequeno progresso repetido vale mais que uma meta impossível.','Organizar dinheiro não exige perfeição; exige atenção e constância.','Você não precisa guardar muito de uma vez. Comece com o que for viável.','Cada anotação deixa seu planejamento mais claro.','Priorize suas necessidades, e vá construindo seus objetivos no seu ritmo.','Seu controle financeiro melhora a cada decisão consciente.','Planejar hoje pode evitar um gasto inesperado amanhã.','Um mês difícil não apaga o progresso que você já fez.','Concentre-se nos hábitos que você consegue manter.','Anotar um gasto já é um passo para entender o seu dinheiro.'],
  budget:['Comece separando contas importantes, gastos do dia a dia e objetivos. Depois revise o Extrato toda semana.','Defina um valor realista para gastos variáveis. Você pode ajustar o plano conforme seu mês.','Antes de pensar em uma compra, olhe seu saldo, as contas pendentes e sua reserva.','Não precisa de uma regra fixa para todo mundo. Seu orçamento deve combinar com sua realidade.','Registre primeiro seus recebimentos e despesas. Assim você descobre quanto pode planejar.'],
@@ -1825,7 +1906,7 @@ const REPLIES={
  reminders:['Crie lembretes em Ajustes para cobranças, tarefas e mensagens motivacionais.','Os lembretes são registrados, mas notificações automáticas ainda não estão disponíveis nesta versão web.','Notificações automáticas ainda não estão disponíveis nesta versão web.','Você pode marcar um aviso único ou uma mensagem diária.'],
  safety:['Se lançou um valor errado, vá a Ajustes, digite “confirmar” e abra o Extrato para editar ou cancelar.','O histórico fica bloqueado normalmente para reduzir alterações sem querer.','Você pode exportar os dados em Ajustes e guardar o backup em um lugar seguro.','Se alguma conta foi registrada incorretamente, use Editar em Contas.'],
  habits:['Uma revisão rápida do Extrato no fim da semana já ajuda a perceber padrões.','Experimente anotar os gastos no dia em que eles acontecem.','Compare seus gastos por categoria para entender onde o dinheiro foi.','Use a Lista de desejos para pensar antes de comprar.','Tenha um momento no mês para revisar as dívidas e planejar o próximo período.'],
- fallback:['Posso ajudar com saldo, dívidas, reserva, metas, extrato e lembretes. Qual deles você quer ver?','Ainda não tenho uma resposta programada específica para isso. Experimente perguntar sobre suas finanças.','Pode me explicar de outro jeito? Eu entendo perguntas simples sobre os dados do Veyra.','Sou um assistente local. Não entendo todas as frases, mas consigo consultar seus números e ajudar a registrar entradas e gastos.','Quer conversar sobre organização financeira, revisar seus valores ou preparar um lançamento?','Se quiser, posso mostrar suas dívidas pendentes e quanto você já pagou.','Experimente “resumo do mês”, “minha reserva” ou “como economizar?”.']
+ fallback:['Posso ajudar com saldo, dívidas, reserva, metas, extrato e lembretes. Qual deles você quer ver?','Ainda não entendi essa mensagem. Posso consultar seu saldo, analisar uma compra, revisar suas contas ou guardar uma informação que você pedir.','Pode me explicar de outro jeito? Eu entendo perguntas simples sobre os dados do Veyra.','Sou um assistente local. Não entendo todas as frases, mas consigo consultar seus números e ajudar a registrar entradas e gastos.','Quer conversar sobre organização financeira, revisar seus valores ou preparar um lançamento?','Se quiser, posso mostrar suas dívidas pendentes e quanto você já pagou.','Experimente “resumo do mês”, “minha reserva” ou “como economizar?”.']
 };
 function variant(key,q){const arr=REPLIES[key]||REPLIES.fallback;let seed=sessionChatHistory.length;for(let i=0;i<q.length;i++)seed+=q.charCodeAt(i)*(i%3+1);return arr[seed%arr.length]}
 function programmedAnswer(text){let q=norm(text);const now=localDay().slice(0,7),thisMonth=monthStats(now),paid=data.debts.reduce((s,d)=>s+cents(d.paidAmount),0)/100;
@@ -1902,6 +1983,10 @@ function v5Ready(){
  for(const k of ['actions','overview','favorite'])if(typeof data.v5Home[k]!=='boolean')data.v5Home[k]=true;
  if(!data.v5Preferences||typeof data.v5Preferences!=='object')data.v5Preferences={};
  if(!data.v5Notifications||typeof data.v5Notifications!=='object')data.v5Notifications={budget:true,goals:true,bills:true};
+ // Memória pessoal simples, salva junto aos dados da conta no Firestore.
+ if(!data.v11Assistant||typeof data.v11Assistant!=='object'||Array.isArray(data.v11Assistant))data.v11Assistant={};
+ if(!Array.isArray(data.v11Assistant.facts))data.v11Assistant.facts=[];
+ if(data.v11Assistant.pending&&typeof data.v11Assistant.pending!=='object')data.v11Assistant.pending=null;
 }
 v5Ready();
 function v5SafeId(s){return String(s||'').replace(/[^a-zA-Z0-9_-]/g,'')}
@@ -2070,7 +2155,7 @@ function v10OpenBoxTransfer(){const options=v9BoxOptions();if(options.length<2)r
  $('v9BoxTo').selectedIndex=1;
 }
 function v10ContextSuggestions(){const box=$('v6QuickChat');if(!box)return;
- const map={home:['Quanto tenho disponível?','Como está minha reserva?','Quanto gastei este mês?'],debts:['Quais dívidas estão pendentes?','Quando termino de pagar?','Quanto falta pagar?'],caixinha:['Como estão minhas Caixinhas?','Quanto tenho guardado?','Quais são minhas metas?'],transactions:['Qual o resumo do mês?','Quanto recebi?','Quanto gastei?'],insights:['Como estão minhas finanças?','Quanto gastei este mês?','Quais são meus compromissos?'],settings:['Como funciona o Modo Editor?','Como posso fazer backup?']};
+ const map={home:['Quanto tenho disponível?','Como está minha reserva?','Estou pensando em comprar algo','Analisa minhas finanças'],debts:['Quais dívidas estão pendentes?','Quando termino de pagar?','Quanto falta pagar?'],caixinha:['Como estão minhas Caixinhas?','Quanto tenho guardado?','Quais são minhas metas?'],transactions:['Qual o resumo do mês?','Quanto recebi?','Quanto gastei?'],insights:['Como estão minhas finanças?','Quanto gastei este mês?','Estou pensando em comprar algo'],settings:['O que você lembra sobre mim?','Como funciona o assistente?']};
  const prompts=map[tab]||map.home;box.innerHTML=prompts.map(q=>`<button class="v10-chat-chip" type="button" onclick="askQuick('${escapeHtml(q)}')">${escapeHtml(q)}</button>`).join('');
 }
 function v10ChatCardIntent(q){const s=norm(q);if(/saldo|disponivel|quanto tenho/.test(s))return 'cash';if(/caixinha|guardad|reserva/.test(s))return 'reserve';if(/divida|devo|falta pagar|pendente/.test(s))return 'debts';if(/gastei|despesa|gasto/.test(s))return 'expenses';return null;}
