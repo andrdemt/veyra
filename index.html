@@ -1048,18 +1048,6 @@ if (!data.v9Allocation ||
     goalPct: 0
   };
 }
-function v6Init(){
-  // Inicializa os dados aditivos da versão 6 sem sobrescrever informações existentes.
-  for(const key of ['v6Accounts','v6Transfers','v6Installments','v6Trash','v6Backups']){
-    if(!Array.isArray(data[key])) data[key]=[];
-  }
-  if(!data.v6Weekly || typeof data.v6Weekly!=='object' || Array.isArray(data.v6Weekly)) data.v6Weekly={limit:0};
-  if(!data.v6Theme || typeof data.v6Theme!=='object' || Array.isArray(data.v6Theme)) data.v6Theme={density:'comfortable',radius:20};
-  if(!Number.isFinite(Number(data.v6Weekly.limit)) || Number(data.v6Weekly.limit)<0) data.v6Weekly.limit=0;
-  if(!['comfortable','compact'].includes(data.v6Theme.density)) data.v6Theme.density='comfortable';
-  const radius=Number(data.v6Theme.radius);
-  data.v6Theme.radius=Number.isFinite(radius)?Math.min(32,Math.max(12,radius)):20;
-}
 function v6Safe(s){return escapeHtml(String(s||''))}
 function v6Balance(){return amount(cents(data.cash)-data.v6Accounts.reduce((s,a)=>s+cents(a.balance),0))}
 function v6SetBalance(accountId,delta){if(accountId==='main')return true;const a=data.v6Accounts.find(a=>a.id===accountId);if(!a)return false;if(cents(a.balance)+cents(delta)<0)return false;a.balance=amount(cents(a.balance)+cents(delta));return true}
