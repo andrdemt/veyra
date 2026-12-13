@@ -1025,7 +1025,7 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
 <symbol id="i-spark" viewbox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"></path></symbol>
 <symbol id="i-calendar" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 2v6m10-6v6M3 11h18"></path></symbol>
 <symbol id="i-veyra" viewBox="0 0 100 100"><path d="M13 22H35L51 61L67 22H89L59 84H43Z" fill="currentColor" stroke="none"/><path d="M73 8L78 17L87 22L78 27L73 36L68 27L59 22L68 17Z" fill="currentColor" stroke="none" opacity=".65"/></symbol></defs></svg>
-<div aria-hidden="true" id="entrySplash"><div class="splashLogo"><svg class="icon lg"><use href="#i-veyra"></use></svg></div><strong>Veyra</strong><span class="muted">Mais controle. Mais possibilidades.</span></div>
+<div aria-hidden="true" id="entrySplash"><div class="splashLogo"><svg class="icon lg"><use href="#i-veyra"></use></svg></div><strong>Veyra</strong><span class="muted">Mais controle. Mais possibilidades</span></div>
 <div class="editor-banner hidden" id="editorBanner"><div class="flex"><strong>● MODO EDITOR ATIVO</strong><span class="small">Alterações ainda não confirmadas</span></div><div class="actions-row" style="margin-top:8px"><button class="btn" onclick="exitEditor(true)" type="button">Salvar e sair</button><button class="btn cancel" onclick="exitEditor(false)" type="button">Sair e cancelar</button></div></div>
 <div class="side-shade" id="sideShade" onclick="toggleMenu(false)"></div>
 <aside aria-label="Menu lateral" class="side-menu" id="sideMenu">
@@ -1037,7 +1037,7 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
   <button class="side-item" data-side="caixinha" onclick="sideGo('caixinha')"><svg class="icon"><use href="#i-target"></use></svg><span>Caixinhas e metas</span></button>
   <button class="side-item" data-side="insights" onclick="sideGo('insights')"><svg class="icon"><use href="#i-spark"></use></svg><span>Relatórios</span></button>
   <div class="vd-side-bottom">
-    <div class="vd-side-note"><span class="vd-live-dot"></span><div><strong>Seu controle financeiro</strong><small>ais controle. Mais possibilidades.</small></div></div>
+    <div class="vd-side-note"><span class="vd-live-dot"></span><div><strong>Seu controle financeiro</strong><small>Mais controle. Mais possibilidades.</small></div></div>
     <button class="side-item" data-side="settings" onclick="sideGo('settings')"><svg class="icon"><use href="#i-settings"></use></svg><span>Configurações</span></button>
   </div>
 </aside>
@@ -1223,6 +1223,18 @@ body.light .vd-transaction-name small{color:var(--vd-muted)!important}
     <button class="settings-quick" onclick="togglePrivacy()"><span class="settings-quick-icon">◉</span><strong id="settingsPrivacyLabel">Ocultar valores</strong><small>Privacidade</small></button>
     <button class="settings-quick" onclick="v7SettingsSummary()"><span class="settings-quick-icon">▤</span><strong>Meu resumo</strong><small>Visão geral</small></button>
     <button class="settings-quick" onclick="v7StartGuide()"><span class="settings-quick-icon">?</span><strong>Como usar</strong><small>Guia rápido</small></button>
+  </div>
+
+<div class="settings-group-title">Planejamento de salário</div><details class="card settings-card"><summary class="settings-row-title">Organizador de salário</summary><div style="padding:12px 0"><label class="field-label">Valor mensal esperado (R$)</label><input id="v8SalaryAmount" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Dia do recebimento (1–31)</label><input id="v8SalaryDay" class="field" type="number" min="1" max="31" value="5"/><label class="field-label">Separar para contas (R$)</label><input id="v8SalaryBills" class="field" inputmode="decimal" placeholder="0,00"/><label class="field-label">Separar para Caixinhas (R$)</label><input id="v8SalaryBoxes" class="field" inputmode="decimal" placeholder="0,00"/><button class="btn full" style="margin-top:10px" onclick="v8SaveSalary()">Salvar planejamento</button><div class="v8-hint" id="v8SalarySummary"></div><p class="small">Isso é um planejamento: nenhum valor será debitado ou transferido automaticamente.</p></div></details><div class="settings-group-title">Perfil e aparência</div>
+  <div class="card settings-card">
+    <div class="settings-row-title">Seu perfil</div>
+    <div class="profile-photo-wrap"><img id="profilePhotoPreview" class="profile-photo-preview" alt="Foto do perfil"/><div><strong>Foto de perfil</strong><p class="small muted">Escolha uma imagem da sua galeria.</p><label class="btn sm secondary" for="profilePhotoInput">Escolher foto</label><input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleProfilePhoto(this.files?.[0])"/><button type="button" class="link-button" onclick="removeProfilePhoto()">Remover foto</button></div></div>
+    <div class="form-row"><label class="field-label" for="profileName">Seu nome</label><input class="field" id="profileName" maxlength="36" placeholder="Como prefere ser chamado(a)"/></div>
+    <button class="btn full secondary" onclick="saveProfile()">Salvar perfil</button>
+    <div class="settings-divider"></div>
+    <div class="settings-row-title">Aparência</div>
+    <div class="settings-row-title" style="margin-top:14px">Tema do aplicativo</div>
+    <div id="themeGalleryAnchor"></div>
   </div>
 
   
